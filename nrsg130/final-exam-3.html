@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NRSG130 Quiz Bank — Final Exam 3</title>
+<style>[hidden]{display:none!important} img{max-width:100%}</style>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  :root {
+    --paper: #F6F8FA;
+    --card: #FFFFFF;
+    --ink: #1B2A41;
+    --ink-soft: #4A5A70;
+    --ink-faint: #8593A6;
+    --rule: #D9DFE7;
+    --rule-strong: #B8C2CF;
+    --teal: #0F7B8A;
+    --teal-ink: #0B5F6B;
+    --teal-wash: #E3F1F3;
+    --mark: #F9D65C;
+    --mark-wash: #FFF6D2;
+    --good: #2E8B57;
+    --good-wash: #E4F3EA;
+    --bad: #C8463A;
+    --bad-wash: #FBE7E4;
+    --plum: #6B4E9B;
+    --plum-wash: #EEE9F7;
+    --focus: #0F7B8A;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #12181F;
+      --card: #1A222B;
+      --ink: #E7ECF2;
+      --ink-soft: #B3BFCD;
+      --ink-faint: #7C8A9B;
+      --rule: #2C3743;
+      --rule-strong: #3E4B5A;
+      --teal: #3FB2C1;
+      --teal-ink: #6FCBD7;
+      --teal-wash: #16323A;
+      --mark: #E8C64A;
+      --mark-wash: #3A3316;
+      --good: #4FBF7F;
+      --good-wash: #16321F;
+      --bad: #E8746A;
+      --bad-wash: #3D1F1B;
+      --plum: #B49BE0;
+      --plum-wash: #2A2138;
+      --focus: #3FB2C1;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #12181F;
+    --card: #1A222B;
+    --ink: #E7ECF2;
+    --ink-soft: #B3BFCD;
+    --ink-faint: #7C8A9B;
+    --rule: #2C3743;
+    --rule-strong: #3E4B5A;
+    --teal: #3FB2C1;
+    --teal-ink: #6FCBD7;
+    --teal-wash: #16323A;
+    --mark: #E8C64A;
+    --mark-wash: #3A3316;
+    --good: #4FBF7F;
+    --good-wash: #16321F;
+    --bad: #E8746A;
+    --bad-wash: #3D1F1B;
+    --plum: #B49BE0;
+    --plum-wash: #2A2138;
+    --focus: #3FB2C1;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    padding-block: 0 64px;
+    padding-inline: clamp(16px, 4vw, 40px);
+  }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif; text-wrap: balance; margin: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .wrap { max-width: 860px; margin: 0 auto; }
+
+  /* Header */
+  header { padding-block: 28px 20px; border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+  .eyebrow { font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-ink); font-weight: 700; }
+  h1 { font-size: clamp(28px, 4.5vw, 40px); font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; margin-top: 6px; }
+  .sub { color: var(--ink-soft); margin: 6px 0 0; max-width: 60ch; }
+
+  /* Deck tabs */
+  .decks { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+  .deck-tab {
+    flex: 1 1 240px; text-align: left; background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
+    padding: 14px 16px; display: grid; gap: 2px; transition: border-color .15s, background .15s;
+  }
+  .deck-tab .eyebrow { color: var(--ink-faint); }
+  .deck-tab strong { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; font-size: 18px; font-weight: 700; line-height: 1.2; }
+  .deck-tab small { color: var(--ink-soft); font-size: 14px; }
+  .deck-tab[aria-selected="true"] { border-color: var(--teal); background: var(--teal-wash); box-shadow: inset 0 0 0 1px var(--teal); }
+  .deck-tab[aria-selected="true"] .eyebrow { color: var(--teal-ink); }
+
+  /* Toolbar */
+  .toolbar {
+    position: sticky; top: 0; z-index: 5; background: var(--paper);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+    padding-block: 14px; border-bottom: 1px solid var(--rule); margin-top: 8px;
+  }
+  .score { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
+  .score b { font-family: "Bricolage Grotesque", sans-serif; font-size: 26px; font-weight: 700; line-height: 1; }
+  .score span { color: var(--ink-soft); font-size: 14px; }
+  .bar { flex: 1 1 160px; height: 8px; border-radius: 99px; background: var(--rule); overflow: hidden; display: flex; min-width: 120px; }
+  .bar i { display: block; height: 100%; transition: width .25s; }
+  .bar .g { background: var(--good); }
+  .bar .b { background: var(--bad); }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+  .btn { border: 1px solid var(--rule-strong); background: var(--card); border-radius: 8px; padding: 7px 12px; font-size: 14.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+  .btn:hover { border-color: var(--teal); }
+  .btn.on { background: var(--mark-wash); border-color: var(--mark); }
+  .btn .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rule-strong); }
+  .btn.on .dot { background: var(--mark); }
+  .btn.ghost { border-color: transparent; background: transparent; color: var(--ink-soft); }
+  .btn.ghost:hover { color: var(--bad); }
+  .btn.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .btn.primary:hover { background: var(--teal-ink); border-color: var(--teal-ink); }
+
+  /* Sections */
+  section { margin-top: 40px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: 22px; font-weight: 700; }
+  .sec-head .hint { color: var(--ink-soft); font-size: 14.5px; }
+  .sec-tally { font-variant-numeric: tabular-nums; color: var(--ink-soft); font-size: 14.5px; }
+  section.ext .sec-head { border-bottom-color: var(--plum); }
+  section.ext .sec-head h2 { color: var(--plum); }
+  .ext-note {
+    margin-top: 14px; padding: 12px 16px; border-radius: 10px; background: var(--plum-wash); color: var(--ink);
+    border-left: 3px solid var(--plum); font-size: 15px; line-height: 1.45;
+  }
+  .ext-note b { color: var(--plum); }
+
+  .q { display: grid; grid-template-columns: 44px 1fr; gap: 6px 14px; padding-block: 20px; border-bottom: 1px solid var(--rule); }
+  .q .num { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 18px; color: var(--ink-faint); font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .q.right .num { color: var(--good); }
+  .q.wrong .num { color: var(--bad); }
+  .q .body { display: grid; gap: 12px; min-width: 0; }
+  .q .stem { font-size: 17.5px; line-height: 1.45; margin: 0; }
+  .q .ref { font-size: 12.5px; color: var(--ink-faint); letter-spacing: .04em; text-transform: uppercase; }
+  .ref.src { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--plum); }
+  .ref.src::before { content: "Outside source · "; font-weight: 700; }
+
+  .opts { display: grid; gap: 8px; }
+  .opt {
+    text-align: left; background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+    padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; line-height: 1.35;
+    transition: border-color .12s, background .12s;
+  }
+  .opt:hover { border-color: var(--teal); }
+  .opt .key { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--rule-strong); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+  .opt.picked { border-color: var(--teal); background: var(--teal-wash); }
+  .opt.is-right { border-color: var(--good); background: var(--good-wash); }
+  .opt.is-right .key { background: var(--good); border-color: var(--good); color: #fff; }
+  .opt.is-wrong { border-color: var(--bad); background: var(--bad-wash); }
+  .opt.is-wrong .key { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .opt.dim { opacity: .6; }
+  .locked .opt { cursor: default; }
+  .locked .opt:hover { border-color: var(--rule); }
+  .locked .opt.is-right:hover { border-color: var(--good); }
+  .locked .opt.is-wrong:hover { border-color: var(--bad); }
+
+  .verdict { font-size: 15px; display: flex; gap: 8px; align-items: flex-start; }
+  .verdict b { flex: 0 0 auto; }
+  .verdict.ok b { color: var(--good); }
+  .verdict.no b { color: var(--bad); }
+  .verdict .why { color: var(--ink-soft); }
+
+  /* Short answer */
+  .sa-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .answer {
+    background: var(--mark-wash); border-left: 3px solid var(--mark); padding: 10px 14px; border-radius: 0 8px 8px 0;
+    font-size: 16px; line-height: 1.45;
+  }
+  .answer ul, .answer ol { margin: 4px 0 0; padding-left: 20px; }
+  .answer li { margin: 2px 0; }
+  .grade { display: flex; gap: 8px; flex-wrap: wrap; }
+  .grade .opt { padding: 8px 12px; }
+  .grade .opt.g-yes.picked { border-color: var(--good); background: var(--good-wash); }
+  .grade .opt.g-no.picked { border-color: var(--bad); background: var(--bad-wash); }
+
+  /* Answer-key mode */
+  .keymode .answer[hidden] { display: block !important; }
+  .keymode .opt.correct-key { border-color: var(--mark); background: var(--mark-wash); }
+  .keymode .opt.correct-key .key { background: var(--mark); border-color: var(--mark); color: #1B2A41; }
+
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--ink-faint); font-size: 13.5px; }
+  footer p { margin: 6px 0; }
+
+  /* Name field */
+  .who { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-soft); }
+  .who input { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule-strong); border-radius: 8px; padding: 6px 10px; width: 9ch; }
+  .who input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+
+  /* Past rounds */
+  .rounds-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; flex-wrap: wrap; }
+  .rounds-head h2 { font-size: 22px; font-weight: 700; }
+  .rounds-empty { color: var(--ink-faint); padding: 18px 0; font-size: 15.5px; }
+  .round { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding-block: 14px; border-bottom: 1px solid var(--rule); align-items: start; }
+  .round .r-top { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+  .round .r-name { font-weight: 700; }
+  .round .r-date { color: var(--ink-soft); font-size: 14.5px; }
+  .round .r-score { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums; text-align: right; line-height: 1.1; }
+  .round .r-score small { display: block; font-family: "Source Sans 3", sans-serif; font-weight: 600; font-size: 13px; color: var(--ink-soft); }
+  .round .r-missed { grid-column: 1 / -1; font-size: 15px; color: var(--ink-soft); }
+  .round details summary { cursor: pointer; color: var(--teal-ink); font-weight: 600; }
+  .round details ul { margin: 6px 0 0; padding-left: 20px; }
+  .round details li { margin: 3px 0; color: var(--ink); }
+  .round .r-actions { grid-column: 1 / -1; display: flex; gap: 8px; }
+  .round .r-actions .btn { font-size: 13px; padding: 4px 9px; }
+  .log-box { margin-top: 18px; padding: 14px 16px; border: 1px dashed var(--rule-strong); border-radius: 10px; display: grid; gap: 8px; }
+  .log-box label { font-weight: 600; font-size: 15px; }
+  .log-box p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+  .log-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .log-row input { flex: 1 1 240px; font: inherit; font-size: 14px; color: var(--ink); background: var(--card); border: 1px solid var(--rule-strong); border-radius: 8px; padding: 8px 10px; }
+  .log-msg { font-size: 14px; min-height: 1.2em; }
+  .log-msg.ok { color: var(--good); } .log-msg.no { color: var(--bad); }
+  .trend { display: flex; gap: 6px; align-items: flex-end; height: 44px; margin-top: 12px; }
+  .trend i { flex: 0 0 18px; background: var(--teal); border-radius: 3px 3px 0 0; opacity: .85; position: relative; }
+  .trend i.g { background: var(--plum); }
+  .trend i span { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--ink-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Finish-round dialog */
+  .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(10, 16, 24, .55); display: grid; place-items: center; padding: 16px; }
+  .modal-bg[hidden] { display: none; }
+  .modal { background: var(--card); color: var(--ink); border-radius: 14px; width: min(640px, 100%); max-height: 92vh; overflow: auto; padding: 22px 24px 20px; box-shadow: 0 20px 60px rgba(0,0,0,.25); display: grid; gap: 14px; }
+  .modal h2 { font-size: 24px; }
+  .modal .m-score { display: flex; align-items: baseline; gap: 10px; }
+  .modal .m-score b { font-family: "Bricolage Grotesque", sans-serif; font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .modal .m-score span { color: var(--ink-soft); }
+  .modal textarea { width: 100%; min-height: 150px; font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; resize: vertical; }
+  .modal .m-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .modal .m-note { font-size: 14px; color: var(--ink-soft); margin: 0; }
+  .modal .m-msg { font-size: 14px; color: var(--good); min-height: 1.2em; }
+
+  /* Presenter mode — one question, big type, for screen sharing */
+  body.presenting { overflow: hidden; }
+  .present {
+    position: fixed; inset: 0; z-index: 50; background: var(--paper); color: var(--ink);
+    display: grid; grid-template-rows: auto 1fr auto; padding: clamp(16px, 3vw, 36px) clamp(16px, 5vw, 72px);
+  }
+  .present[hidden], .btn[hidden] { display: none; }
+  .p-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .p-top .eyebrow { font-size: clamp(13px, 1.3vw, 17px); }
+  .p-top .eyebrow.is-ext { color: var(--plum); }
+  .p-top .p-deck { color: var(--ink-faint); font-weight: 600; font-size: clamp(13px, 1.3vw, 17px); }
+  .p-score { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: clamp(18px, 2vw, 26px); font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 12px; }
+  .p-score .btn { font-size: clamp(13px, 1.2vw, 16px); }
+  .p-body { display: grid; align-content: center; gap: clamp(18px, 3vh, 36px); max-width: 1200px; width: 100%; margin: 0 auto; min-height: 0; overflow: auto; }
+  .p-stem { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; font-weight: 500; font-size: clamp(26px, 3.6vw, 48px); line-height: 1.2; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+  .p-opts { display: grid; gap: clamp(8px, 1.4vh, 14px); }
+  .p-opts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p-opts .opt { font-size: clamp(19px, 2.2vw, 30px); padding: clamp(12px, 1.8vh, 18px) clamp(14px, 1.6vw, 22px); border-radius: 12px; gap: 14px; }
+  .p-opts .opt .key { width: 1.35em; height: 1.35em; font-size: .7em; border-radius: 8px; }
+  .p-answer { font-size: clamp(19px, 2.1vw, 28px); padding: clamp(14px, 2vh, 22px) clamp(18px, 2vw, 28px); }
+  .p-answer .lead { font-weight: 700; display: block; margin-bottom: 4px; }
+  .p-answer ol, .p-answer ul { columns: 1; }
+  @media (min-width: 900px) { .p-answer ol.two, .p-answer ul.two { columns: 2; column-gap: 40px; } }
+  .p-verdict { font-size: clamp(19px, 2.1vw, 28px); }
+  .p-verdict.ok b { color: var(--good); } .p-verdict.no b { color: var(--bad); }
+  .p-verdict .why { color: var(--ink-soft); }
+  .p-wait { color: var(--ink-faint); font-size: clamp(17px, 1.8vw, 24px); font-style: italic; }
+  .p-body .ref { font-size: clamp(13px, 1.2vw, 15px); }
+  .p-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 12px; }
+  .p-nav .btn { font-size: clamp(15px, 1.4vw, 19px); padding: 10px 18px; }
+  .p-keys { color: var(--ink-faint); font-size: clamp(12px, 1.1vw, 14px); }
+  .p-keys kbd { font-family: inherit; border: 1px solid var(--rule-strong); border-radius: 4px; padding: 0 5px; margin: 0 2px; background: var(--card); }
+  .p-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--rule); }
+  .p-progress i { display: block; height: 100%; background: var(--teal); transition: width .2s; }
+
+  @media (max-width: 480px) {
+    .q { grid-template-columns: 34px 1fr; }
+    .tools { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">NRSG130 · Fundamentals in Nursing · AdventHealth University</div>
+      <h1>NRSG130 Quiz Bank</h1>
+      <p class="sub">Multiple choice and short answer sets built from each week's slides, plus a clearly marked “Beyond the Slides” section drawn from outside nursing sources. Tap an answer to check it, or turn on the answer key to read aloud.</p>
+    </div>
+  </header>
+
+  <div class="decks" role="tablist" aria-label="Choose a presentation" id="decks"></div>
+
+  <div class="toolbar">
+    <div class="score"><b id="score-num">0 / 0</b><span id="score-txt">answered</span></div>
+    <div class="bar" aria-hidden="true"><i class="g" id="bar-g" style="width:0%"></i><i class="b" id="bar-b" style="width:0%"></i></div>
+    <div class="tools">
+      <label class="who">Answering as <input id="who" type="text" placeholder="name" maxlength="24" autocomplete="off"></label>
+      <button class="btn primary" id="present-btn">Present one at a time</button>
+      <button class="btn" id="key-toggle" aria-pressed="false"><span class="dot"></span>Answer key</button>
+      <button class="btn" id="finish-btn">Finish round</button>
+      <button class="btn ghost" id="reset-btn">Clear without saving</button>
+    </div>
+  </div>
+
+  <main id="quiz"></main>
+
+  <section id="rounds"></section>
+
+  <footer>
+    <p>Slide references point to the slide number in the matching PowerPoint so she can go back and re-read anything she missed. Answers and past rounds are saved in this browser only — use <b>Finish round</b> to get a summary and code you can text to someone else, and <b>Log a round</b> to add theirs to your history.</p>
+    <p>“Beyond the Slides” questions were not taken from the class presentations. They come from published nursing references (CDC, American Heart Association, NCSBN, StatPearls/NCBI, and open nursing textbooks from OpenStax and Pressbooks) chosen to match the slide topics. Where a source differs from the slides, the slide value is treated as the class answer and the difference is pointed out.</p>
+  </footer>
+</div>
+
+<div class="present" id="present" hidden role="dialog" aria-label="Presenter mode">
+  <div class="p-top">
+    <div>
+      <div class="eyebrow" id="p-section"></div>
+      <div class="p-deck" id="p-deck"></div>
+    </div>
+    <div class="p-score"><span id="p-score"></span><button class="btn" id="p-exit">Exit (Esc)</button></div>
+  </div>
+  <div class="p-body" id="p-body"></div>
+  <div class="p-nav">
+    <button class="btn" id="p-prev">← Previous</button>
+    <span class="p-keys"><kbd>←</kbd><kbd>→</kbd> move · <kbd>A</kbd>–<kbd>D</kbd> her answer · <kbd>Space</kbd> reveal / next · <kbd>Y</kbd>/<kbd>N</kbd> grade short answer</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="p-reveal">Reveal answer (Space)</button>
+      <button class="btn primary" id="p-next">Next →</button>
+    </div>
+  </div>
+  <div class="p-progress" aria-hidden="true"><i id="p-bar" style="width:0%"></i></div>
+</div>
+
+<div class="modal-bg" id="finish" hidden role="dialog" aria-label="Finish round">
+  <div class="modal">
+    <h2 id="f-title">Round finished</h2>
+    <div class="m-score"><b id="f-score"></b><span id="f-sub"></span></div>
+    <p class="m-note">Copy or share this summary — the code at the bottom lets someone else add this round to their history with <b>Log a round</b>.</p>
+    <textarea id="f-text" readonly></textarea>
+    <div class="m-actions">
+      <button class="btn" id="f-copy">Copy summary</button>
+      <button class="btn" id="f-share">Share…</button>
+      <button class="btn primary" id="f-save">Save round &amp; start fresh</button>
+      <button class="btn ghost" id="f-cancel">Back</button>
+    </div>
+    <div class="m-msg" id="f-msg"></div>
+  </div>
+</div>
+
+<script>
+const DECKS = {"exam3":{"title":"Final Exam 3","short":"Final Exam 3 · Fundamentals + 12 dosage · 50 questions","mc":[{"q":"During a heat wave, an older adult who has been drinking very little has trouble keeping body temperature normal. Which function of water explains this?","o":["Water helps maintain normal body temperature","Water acts as a tissue lubricant","Water facilitates digestion","Water transports hormones"],"a":0,"ref":"Fluids & Electrolytes · Slide 5","why":"One function of water on the slide is to help maintain normal body temperature, so a fluid deficit makes heat control harder. Lubrication and digestion are also water functions but do not explain temperature."},{"q":"Before starting an IV on a client who is visually impaired, which action reflects the planning priorities on the slide?","o":["Ask the family to explain it later","Work quickly so the client has less time to worry","Explain the procedure only after it is finished","Explain the procedure before doing it and reassure the client"],"a":3,"ref":"Sensory (NRSG125) · Slide 20","why":"Patient care and teaching includes explaining procedures before performing them, reassuring, and guiding. Clients with vision or hearing impairment are at risk for low health literacy, so explanation matters more, not less."},{"q":"A nurse joins a community group working with other health professionals to reduce health disparities in the neighborhood. Which ANA Code provision does this reflect?","o":["Provision 3","Provision 8","Provision 9","Provision 1"],"a":1,"ref":"Stress, Legal & Ethics · Slide 44","why":"Provision 8 obliges nurses to collaborate with other health professionals and the public to protect human rights and reduce health disparities. Provision 3 is about protecting the rights, health and safety of the individual patient."},{"q":"Which statement by a client most suggests fluid volume deficit?","o":["\"My ankles are so swollen my shoes don't fit.\"","\"I have to sleep on three pillows to breathe.\"","\"I'm very thirsty, and I feel dizzy when I stand up.\"","\"I've gained 4 pounds this week.\""],"a":2,"ref":"Fluids & Electrolytes · Slides 15 and 17","why":"Extreme thirst and dizziness are signs of fluid volume deficit. Edema, orthopnea and weight gain fit fluid volume excess."},{"q":"Thirty minutes into a transfusion, a client develops fever, chills and a general ill feeling, with no hives, back pain or shortness of breath. Which reaction does this fit?","o":["Allergic reaction","Circulatory overload","Febrile reaction","Hemolytic transfusion reaction"],"a":2,"ref":"Fluids & Electrolytes · Slide 55","why":"Fever, chills and malaise make up the febrile reaction on the slide. A hemolytic reaction adds shock, facial flushing and lower back pain, and an allergic reaction shows hives and itching."},{"q":"A toddler is ordered a medication that comes only as a soft capsule. Which approach follows the class guidance?","o":["Give the whole capsule to swallow with a sip of juice","Add it to a full bottle of formula","Cut the capsule and let the child chew the pieces","Empty the soft capsule and mix it with a small amount of pudding"],"a":3,"ref":"Oral Medications · Slide 12","why":"For young children, the nurse may crush uncoated tablets or empty a soft capsule and mix it with a small amount of food such as pudding. A full bottle risks the child not taking the whole dose."},{"q":"A client in panic-level anxiety is pacing, shaking and saying, \"I'm going to die.\" What does the nurse do first?","o":["Explain the full procedure in detail","Stay with the client, keep the client safe and speak in short, simple sentences","Ask the client to list every trigger for the anxiety","Leave the client alone to calm down"],"a":1,"ref":"Stress, Legal & Ethics · Slides 15 and 22","why":"Panic means loss of control with dread and terror, so the nurse identifies the level and keeps the client safe and supported. Detailed teaching cannot be taken in at this level."},{"q":"A client who has trouble swallowing has several oral medications due. Which one must the nurse NOT crush?","o":["An extended-release tablet","An uncoated tablet the pharmacist confirms may be crushed","A scored, uncoated tablet","An uncoated tablet that will be mixed in applesauce"],"a":0,"ref":"Oral Medications · Slides 8, 11","why":"Extended-release (and enteric-coated) forms must not be crushed; doing so can cause toxic peaks and low troughs. Uncoated tablets can usually be crushed and mixed in food after checking with the pharmacist when unsure."},{"q":"A client says food has had no smell for 2 weeks and that the nose has been congested the whole time. According to the smell guidelines, the nurse should advise the client to:","o":["See a provider about the congestion and change in smell","Wait, because smell always returns on its own","Use strong perfume to test the sense of smell at home","Stop eating foods that have no smell"],"a":0,"ref":"Sensory (NRSG130) · Slide 10","why":"The smell guidelines say to visit a provider when experiencing nasal congestion or changes in smell. Strong perfumes are discouraged, and assuming recovery delays care."},{"q":"The nurse reviews a client's medication list. Which medication increases the risk of hyperkalemia?","o":["Furosemide (Lasix)","An ACE inhibitor","An antacid","An expectorant"],"a":1,"ref":"Fluids & Electrolytes · Slides 23-24","why":"ACE inhibitors are on the slide's list of hyperkalemia causes, along with renal failure, potassium chloride, heparin and NSAIDs. Furosemide is a diuretic that lowers potassium."},{"q":"A client is suddenly restless and tachycardic, and the nurse suspects hypoxia. Which tool gives the nurse the quickest data at the bedside?","o":["Chest X-ray","Sputum cytology","Pulse oximetry","Thoracentesis"],"a":2,"ref":"Oxygenation · Slides 6 and 20","why":"Pulse oximetry measures oxygen saturation right away and gives evidence to document. A chest X-ray and cytology take time and do not measure oxygen directly."},{"q":"Before giving medications, which set of information should the nurse gather?","o":["Insurance coverage and the pharmacy's hours","Allergies only, since the rest is the provider's role","Vital signs only, taken after the medication is given","Health status, laboratory results, known drug allergies, and religious or cultural practices"],"a":3,"ref":"Oral Medications · Slide 2","why":"The slide lists health status, current and past illnesses, lab results, known allergies, and religious or cultural practices, with assessment continuing during and after administration."},{"q":"A school nurse is setting up a sensory room for children who need calming input. Which item appears on the class sensory room activities list?","o":["A weighted blanket","A loud alarm clock","A strong perfume diffuser","Strobe lights"],"a":0,"ref":"Sensory (NRSG130) · Slide 13","why":"The list includes a weighted blanket, rocking chair, bean bag chair, balance beam and similar activities. Strobe lights, loud alarms and strong scents are triggers, not calming input."},{"q":"A client with chronic lung disease becomes short of breath walking to the bathroom. Which instruction helps the client control breathing?","o":["\"Breathe quickly through your mouth until it passes.\"","\"Breathe in through your mouth and blow out hard through your nose.\"","\"Hold your breath for as long as you can.\"","\"Breathe in through your nose for about 2 seconds, then breathe out slowly through puckered lips.\""],"a":3,"ref":"Oxygenation · Slide 17","why":"Pursed-lip breathing prolongs expiration and reduces airway resistance: in through the nose, out slowly through puckered lips. Fast mouth breathing or breath holding worsens the work of breathing."},{"q":"A client with several days of vomiting has an ABG of pH 7.50, PaCO2 40, HCO3 31. What is the interpretation?","o":["Metabolic acidosis","Respiratory alkalosis","Metabolic alkalosis","Respiratory acidosis"],"a":2,"ref":"Fluids & Electrolytes · Slides 30-31 and 39","why":"The pH is above 7.45 (alkalosis), the PaCO2 is normal and the HCO3 is above 26, so it is metabolic alkalosis, as expected with acid lost from vomiting. Respiratory alkalosis would show a low PaCO2."},{"q":"Urge incontinence is caused mainly by:","o":["A weak urinary sphincter that leaks with coughing","An overactive detrusor muscle that contracts suddenly","An obstructed bladder that overflows","Inability to reach the toilet because of a walker"],"a":1,"ref":"Urinary & Bowel Elimination · Slides 42, 47","why":"Urge incontinence comes from an overactive detrusor, with a sudden need to void that cannot be postponed. A weak sphincter is stress incontinence, and obstruction causes overflow."},{"q":"A client receives an oil retention enema. What should the nurse ask the client to do?","o":["Expel the solution right away","Hold the solution for 30 to 60 minutes if able","Walk the halls during the infusion","Drink 1 liter of water before the enema"],"a":1,"ref":"Urinary & Bowel Elimination · Slide 25","why":"Oil lubricates the stool and mucosa and is used as a retention enema, so the client holds it 30 to 60 minutes if possible. Cleansing enemas, not retention enemas, are expelled soon after."},{"q":"A client with a large pleural effusion and suspected lung cancer is scheduled for a thoracentesis. Which explanation by the nurse is accurate?","o":["\"It is an X-ray picture of your lungs and heart.\"","\"It measures the carbon dioxide you breathe out.\"","\"A needle removes fluid from around your lung to ease your breathing, and the fluid can be checked for cancer cells.\"","\"It is a breathing test where you blow into a tube as hard as you can.\""],"a":2,"ref":"Oxygenation · Slides 11 and 14","why":"Thoracentesis pulls fluid out of the pleural space for symptom relief and for testing, such as examining cells for cancer. Blowing into a tube describes spirometry or peak flow."},{"q":"The IV tubing disconnects from a client's central line, and the client suddenly becomes short of breath and cyanotic. What is the nurse's first action?","o":["Pinch off the catheter to stop more air from entering","Raise the head of the bed to 90 degrees","Restart the IV in the other arm","Document the event in an incident report"],"a":0,"ref":"Fluids & Electrolytes · Slide 47","why":"With a suspected air embolus, the first step is to pinch off the catheter, then place the client on the left side in Trendelenburg and call for help. Sitting the client upright is not the slide's position."},{"q":"The daughter of a client with dementia says she is exhausted and cannot keep up with his care and her own family. How does the nurse interpret this?","o":["Local adaptation syndrome","A psychosomatic illness","The resistance stage of general adaptation","Family stress with caregiver burden"],"a":3,"ref":"Stress, Legal & Ethics · Slide 21","why":"Stress that affects one person also affects family members, and caregiver burden is named on the slide. A psychosomatic illness is a physical illness caused partly by psychological factors."},{"q":"Nurses must count opioids with a witness at shift change and account for every dose. Which law most directly drives this practice?","o":["HIPAA","The Controlled Substances Act","OSHA","The Americans with Disabilities Act"],"a":1,"ref":"Stress, Legal & Ethics · Slide 28","why":"The Controlled Substances Act governs handling of controlled drugs such as opioids. HIPAA protects health information privacy, and OSHA covers worker safety."},{"q":"A nurse notices a client's blood pressure climbing over the shift but does not tell the provider, and the client has a stroke. How is this classified?","o":["An intentional tort","A misdemeanor","Defamation of character","An unintentional tort, failure to communicate"],"a":3,"ref":"Stress, Legal & Ethics · Slide 30","why":"Failure to communicate, assess or follow the standards of practice are unintentional torts. Defamation is an intentional tort about damaging someone's reputation."},{"q":"A client has frequent bowel incontinence with no clear pattern. Which measure from the slide may help reduce the incontinence?","o":["Limit fluid intake to 500 mL a day","Begin disposable pads before trying anything else","Confer with the provider about a suppository or daily cleansing enema to empty the lower colon regularly","Offer the bedpan only when the client asks"],"a":2,"ref":"Urinary & Bowel Elimination · Slide 29","why":"Regularly emptying the lower colon with a suppository or cleansing enema often decreases incontinence, and toileting can be offered at regular intervals. Pads come only after other measures."},{"q":"A hospitalized client has not had a bowel movement for 3 days and says, 'I can't go with people walking in and out.' Which action best promotes regular bowel habits?","o":["Provide privacy, help the client into a sitting position, and allow uninterrupted time","Give a large-volume enema right away","Ask the client to wait until a family member arrives","Restrict fluids until the client has a bowel movement"],"a":0,"ref":"Urinary & Bowel Elimination · Slides 10, 19","why":"Promoting regular habits includes timing, positioning, privacy, hygiene, nutrition and exercise; sitting adds downward pressure on the rectum. An enema is not the first measure, and limiting fluids worsens constipation."},{"q":"How does the nurse determine the correct site for an intramuscular injection?","o":["By choosing the area the client prefers","By picking the area with the most fat tissue","By using anatomical landmarks","By injecting wherever the skin looks healthiest"],"a":2,"ref":"Urinary & Bowel Elimination · Slide 62","why":"The slide states that the correct muscle site is found using anatomical landmarks. A fatty area is a subcutaneous site, which absorbs slowly because it has few blood vessels."},{"q":"In the case study discussion of dehydration, which simple check does the class note for detecting fluid loss in an infant?","o":["Bowel sounds","Skin turgor","Pupil size","Deep tendon reflexes"],"a":1,"ref":"Urinary & Bowel Elimination · Slide 52","why":"The slide notes point to skin turgor as a sign of extracellular fluid loss in infants. Infants are especially vulnerable to fluid loss, as with diarrhea."},{"q":"A client breathing through a tracheostomy bypasses the upper airway. Which function must the nurse replace by adding humidity to the oxygen?","o":["Gas exchange in the alveoli","Production of surfactant","Movement of the diaphragm","Warming, filtering and humidifying the air"],"a":3,"ref":"Oxygenation · Slide 4","why":"The upper airway (nose, pharynx, larynx) warms, filters and humidifies air, so bypassing it dries the airway. Surfactant comes from the lower airway and is not affected by a tracheostomy."},{"q":"After a stroke, a client can see printed words clearly but cannot make sense of them. Which condition for a sensory experience is impaired?","o":["The brain must receive and translate the impulse into a sensation","A receptor or sense organ must receive the stimulus","The nerve impulse must travel from the receptor to the brain","A stimulus must be present"],"a":0,"ref":"Sensory (NRSG125) · Slide 5","why":"The eyes receive the words and the signal reaches the brain, but the damaged brain cannot translate it into meaningful information. That is the fourth condition of a sensory experience."},{"q":"A client is very drowsy after receiving sedation, and an oral medication is now due. What is the nurse's best action?","o":["Hold the oral medication, because sedation is a contraindication, and notify the provider","Crush the tablet and give it in pudding","Give the tablet with extra water to help it go down","Leave the tablet at the bedside for when the client wakes"],"a":0,"ref":"Oral Medications · Slide 7","why":"Sedation is a listed contraindication to oral medications because of aspiration risk. Crushing does not remove the risk, and medications are never left at the bedside."},{"q":"A soapsuds enema is ordered. Which teaching point from Table 39.4 should the nurse follow?","o":["Any hand soap may be used if it is diluted","Use only castile soap, because other soaps can irritate or damage the rectal mucosa","Use 70 to 130 mL of soap solution","Mix the soap with mineral oil"],"a":1,"ref":"Urinary & Bowel Elimination · Slide 25","why":"The table warns that only castile soap is used in a soap enema; other soaps cause significant mucosal irritation. 70 to 130 mL is the hypertonic volume."},{"q":"Four clients are assessed. Which client has the LOWEST level of consciousness?","o":["Wakes to voice or gentle shaking and is oriented x3","Needs vigorous stimulation to wake and stays awake for minutes","Is restless, agitated and disoriented","Moves very little, groans, and wakes briefly only with repeated stimulation"],"a":3,"ref":"Sensory (NRSG130) · Slide 3","why":"Groaning and brief waking only with repeated stimulation is stupor, deeper than obtundation (vigorous stimulation), lethargy, or confusion. Only coma is lower."},{"q":"Which assessment best tracks a client's fluid status from day to day when fluid volume excess is suspected?","o":["A weekly body mass index","A daily calorie count","A daily weight on the same scale at the same time","A temperature every 4 hours"],"a":2,"ref":"Fluids & Electrolytes · Slide 13","why":"Daily weights, along with I&O, lung sounds and edema, are the slide's nursing management for fluid volume excess. Weight changes reflect fluid shifts faster than BMI or calorie counts."},{"q":"How much water does the nurse use to flush a child's feeding tube before and after giving a medication?","o":["1 to 2 mL","5 to 10 mL","15 to 30 mL","50 to 60 mL"],"a":1,"ref":"Oral Medications · Slide 15","why":"Children's tubes are flushed with 5 to 10 mL of water before and after each medication; 15 to 30 mL is the adult amount. Flushing keeps the tube patent."},{"q":"A client with kidney failure has metabolic acidosis. Which electrolyte imbalance does the nurse watch for?","o":["Hypokalemia","Hypernatremia","Hypercalcemia","Hyperkalemia"],"a":3,"ref":"Fluids & Electrolytes · Slides 24 and 39","why":"Metabolic acidosis is shown with hyperkalemia, and renal failure is also a cause of high potassium. Hypokalemia goes with vomiting, suction and diuretics."},{"q":"Which client statement about ear care shows correct understanding?","o":["I will have any ear pain checked by my provider.","Loud concerts are fine as long as they are short.","Some hearing loss is normal, so there is no need to report it.","I clean deep inside my ears with cotton swabs every day."],"a":0,"ref":"Sensory (NRSG125) · Slide 17","why":"Hearing teaching includes having ear pain evaluated and reporting signs of hearing loss. Objects in the ear, excessive cleaning and loud noise are all to be avoided."},{"q":"A client has expiratory wheezing from narrowed airways. Which medication class does the nurse expect to be ordered to open the airways?","o":["Expectorant","Cough suppressant","Bronchodilator","Lozenge"],"a":2,"ref":"Oxygenation · Slides 10 and 23","why":"Wheezes come from constricted airways, and bronchodilators open narrowed airways. Expectorants thin secretions and do not dilate the airway."},{"q":"An older adult has new urinary incontinence. Which finding is a reversible cause on the DIAPPERS list?","o":["Wearing loose clothing","Normal aging of the bladder","Stool impaction","Drinking 8 glasses of water a day"],"a":2,"ref":"Urinary & Bowel Elimination · Slide 47","why":"DIAPPERS stands for delirium, infection, atrophic vaginitis, pharmaceuticals, psychological disorders, excessive urine output, reduced mobility, and stool impaction. Treating an impaction can resolve the incontinence."},{"q":"A student who failed an exam says, \"The questions were unfair, so nobody could have passed.\" Which defense mechanism is this?","o":["Rationalization","Regression","Repression","Compensation"],"a":0,"ref":"Stress, Legal & Ethics · Slide 16","why":"Rationalization is making excuses to explain a situation instead of taking responsibility for it. Compensation is making up for a weakness through hard work or extreme effort."},{"q":"Order: guaifenesin 2 tsp po q4h prn cough. How many mL do you pour into the medicine cup?","o":["30 mL","10 mL","0.4 mL","60 mL"],"a":1,"ref":"Med Math · Slides 6 & 8","why":"2 tsp x 5 mL/tsp = 10 mL. 30 mL used the tablespoon factor (15 mL), and 0.4 mL is the inverted fraction (2/5)."},{"q":"A client's weight is recorded as 58.5 kg. A family member asks for it in pounds. What is it, rounded to tenths?","o":["26.6 lb","117 lb","1287 lb","128.7 lb"],"a":3,"ref":"Med Math · Slide 6","why":"kg to lb: multiply by 2.2, so 58.5 x 2.2 = 128.7 lb. 26.6 divided by 2.2 (the lb to kg step), and 117 used 2 lb per kg."},{"q":"Order: lisinopril 2.5 mg po daily. On hand: 5 mg scored tablets. How many tablets do you give?","o":["2 tablets","0.5 tablet","1 tablet","0.05 tablet"],"a":1,"ref":"Med Math · Slides 10 & 11","why":"D/H x S = 2.5 / 5 x 1 tablet = 0.5 tablet; it is scored, so it may be split. 2 tablets is the inverted fraction (5/2.5), and 1 tablet would double the dose."},{"q":"Order: amoxicillin oral suspension 300 mg po q8h. Supply: 250 mg/5 mL. How many mL do you give?","o":["1.2 mL","4.2 mL","0.6 mL","6 mL"],"a":3,"ref":"Med Math · Slides 3 & 13","why":"D/H x S = 300 / 250 x 5 mL = 6 mL. 1.2 mL forgot that the supply is 5 mL, and 4.2 mL is the inverted fraction (250/300 x 5)."},{"q":"Order: promethazine 12.5 mg IM q6h prn nausea. Supply: 25 mg/mL. How many mL do you inject?","o":["2 mL","0.5 mL","0.05 mL","312.5 mL"],"a":1,"ref":"Med Math · Slide 15","why":"D/H x S = 12.5 / 25 x 1 mL = 0.5 mL. 2 mL is the inverted fraction (25/12.5), and 312.5 multiplied the order by the strength."},{"q":"Order: heparin 5000 units subcutaneous q8h. The vial on hand is labeled 20,000 units/mL. How many mL do you inject? (Round a volume under 1 mL to hundredths.)","o":["4 mL","0.3 mL","2.5 mL","0.25 mL"],"a":3,"ref":"Med Math · Slide 14","why":"D/H x S = 5000 / 20,000 x 1 mL = 0.25 mL in a 1 mL syringe. 4 mL is the inverted fraction, and 0.3 mL rounded to tenths when the dose is under 1 mL."},{"q":"Order: oxacillin 500 mg IV q6h. A 2 g vial is reconstituted to yield 250 mg/1.5 mL. How many mL do you withdraw?","o":["2 mL","3 mL","0.75 mL","12 mL"],"a":1,"ref":"Med Math · Slides 22 & 23","why":"D/H x S = 500 / 250 x 1.5 mL = 3 mL. 2 mL treated the supply as 1 mL, and 12 mL is the whole 2 g vial, not the ordered dose."},{"q":"Order: 100 mL 0.9% NaCl IV over 45 minutes. Available: infusion pump. What rate do you set? (Round to the nearest whole number.)","o":["2.2 mL/hour","75 mL/hour","0.75 mL/hour","133 mL/hour"],"a":3,"ref":"Med Math · Slide 17","why":"45 minutes = 0.75 hour (divide by 60); 100 / 0.75 = 133.3, rounded to 133 mL/hour. 2.2 mL/hour is the per-minute rate, and 75 multiplied by 0.75 instead of dividing."},{"q":"Order: 240 mL D5 1/2 NS IV over 4 hours. Available: microdrip tubing, 60 gtt/mL. What is the drip rate?","o":["1 gtt/min","60 gtt/min","3600 gtt/min","15 gtt/min"],"a":1,"ref":"Med Math · Slides 16 & 20","why":"240 x 60 / 240 minutes = 60 gtt/min; with microdrip tubing gtt/min equals mL/hour (240 / 4 = 60). 3600 forgot to divide by minutes, and 15 used a 15 gtt/mL macrodrip factor."},{"q":"At 1615 you start 1000 mL NS at 125 mL/hour. At what time will it finish (24-hour time)?","o":["2415","1215","0215 the next day","0015 the next day"],"a":3,"ref":"Med Math · Slide 19","why":"1000 / 125 = 8 hours; 1615 + 8 hours = 0015 the next day. 2415 does not exist (after 2359 the clock restarts at 0000), and 0215 divided by 100 instead of 125."},{"q":"Order: levofloxacin 750 mg IVPB in 150 mL D5W. No infusion time is given, so use the adult general rule. The tubing drop factor is 20 gtt/mL. What is the drip rate? (Round to the nearest whole number.)","o":["100 gtt/min","33 gtt/min","50 gtt/min","3000 gtt/min"],"a":1,"ref":"Med Math · Slide 21","why":"Adult rule: 30 minutes per 50 mL, so 150 mL runs 90 minutes; 150 x 20 / 90 = 33.3, rounded to 33 gtt/min. 100 used 30 minutes for the whole bag, and 50 used 60 minutes."},{"q":"A client weighs 132 lb. The heparin protocol orders a bolus of 80 units/kg, then an infusion of 18 units/kg/hour. The bag is heparin 25,000 units in 500 mL D5W. What are the bolus dose and the starting pump rate? (Do not round the heparin rate.)","o":["10,560 units bolus; 47.52 mL/hour","4800 units bolus; 22 mL/hour","1080 units bolus; 21.6 mL/hour","4800 units bolus; 21.6 mL/hour"],"a":3,"ref":"Med Math · Slide 26","why":"132 / 2.2 = 60 kg; bolus 80 x 60 = 4800 units; infusion 18 x 60 = 1080 units/hour / 50 units/mL = 21.6 mL/hour. 10,560 units used pounds, 22 mL/hour rounded a heparin rate, and 1080 units is the hourly dose, not the bolus."}],"sa":[],"ext":[]}};
+
+const DECK_ORDER = ["exam3"];
+const LS_KEY = "nrsg130-quiz-bank-v1";
+let state = load();
+let deck = DECKS[state.deck] ? state.deck : DECK_ORDER[0];
+let keyMode = false;
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { return {}; }
+}
+function save() {
+  try { state.deck = deck; localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function ans(d) { state[d] = state[d] || {}; return state[d]; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+/* Sections for a deck: each item carries its own kind ("mc" | "sa") and a stable id */
+function sections(d) {
+  const D = DECKS[d];
+  return [
+    { key: "mc", title: "Multiple Choice", hint: "Pick one answer.", items: D.mc.map((it, i) => ({ ...it, kind: "mc", id: "mc" + i })) },
+    { key: "sa", title: "Short Answer", hint: "Let her answer out loud, reveal, then mark it.", items: D.sa.map((it, i) => ({ ...it, kind: "sa", id: "sa" + i })) },
+    { key: "ex", title: "Beyond the Slides", hint: "Outside sources — not from the class deck", ext: true, items: (D.ext || []).map((it, i) => ({ ...it, id: "ex" + i })) }
+  ];
+}
+function allItems(d) { return sections(d).flatMap(s => s.items.map(it => ({ ...it, secTitle: s.title, ext: !!s.ext }))); }
+function isRight(item, got) { return item.kind === "sa" ? got === true : got === item.a; }
+
+function refLine(item) {
+  return item.src ? `<div class="ref src">${esc(item.src)}</div>` : `<div class="ref">${esc(item.ref || "")}</div>`;
+}
+
+function renderDeckTabs() {
+  document.getElementById("decks").innerHTML = DECK_ORDER.map(d => `
+    <button class="deck-tab" role="tab" id="tab-${d}" aria-selected="${String(d === deck)}" data-deck="${d}">
+      <span class="eyebrow">${esc(DECKS[d].short)}</span>
+      <strong>${esc(DECKS[d].title.replace(/\s*\(.*\)$/, ""))}</strong>
+      <small id="count-${d}"></small>
+    </button>`).join("");
+  document.querySelectorAll(".deck-tab").forEach(t => t.addEventListener("click", () => {
+    deck = t.dataset.deck; save(); render(); window.scrollTo({ top: 0 });
+  }));
+}
+
+function render() {
+  const A = ans(deck);
+  const main = document.getElementById("quiz");
+  document.querySelectorAll(".deck-tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.deck === deck)));
+  let n = 0;
+  const parts = [];
+  const letters = "ABCD";
+
+  sections(deck).forEach(sec => {
+    if (!sec.items.length) return;
+    parts.push(`<section class="${sec.ext ? "ext" : ""}"><div class="sec-head"><h2>${sec.title}</h2><span class="hint">${sec.hint}</span><span class="sec-tally" id="tally-${sec.key}"></span></div>
+      ${sec.ext ? `<div class="ext-note"><b>Heads up:</b> the questions below were <b>not</b> taken from the class slides. They come from published nursing references on the same topics — the kind of related material that could show up on an exam. Each one names its source.</div>` : ""}</section>`);
+
+    sec.items.forEach(item => {
+      n++; const id = item.id; const got = A[id];
+      if (item.kind === "mc") {
+        const locked = got !== undefined;
+        const cls = locked ? (got === item.a ? "right" : "wrong") : "";
+        const opts = item.o.map((o, k) => {
+          let c = "opt";
+          if (locked) { if (k === item.a) c += " is-right"; else if (k === got) c += " is-wrong"; else c += " dim"; }
+          if (keyMode && k === item.a) c += " correct-key";
+          return `<button class="${c}" data-q="${id}" data-v="${k}" ${locked ? "disabled" : ""}><span class="key">${letters[k]}</span><span>${esc(o)}</span></button>`;
+        }).join("");
+        parts.push(`<div class="q ${cls} ${locked ? "locked" : ""}" id="q-${id}">
+          <div class="num">${n}</div>
+          <div class="body">
+            <p class="stem">${esc(item.q)}</p>
+            <div class="opts">${opts}</div>
+            ${locked ? verdict(got === item.a, item.why) : ""}
+            ${refLine(item)}
+          </div></div>`);
+      } else {
+        const revealed = (state.revealed && state.revealed[deck + id]) || got !== undefined;
+        const cls = got === undefined ? "" : (got ? "right" : "wrong");
+        const tag = item.ordered ? "ol" : "ul";
+        const list = `<${tag}>${item.a.map(x => `<li>${esc(x)}</li>`).join("")}</${tag}>`;
+        parts.push(`<div class="q ${cls}" id="q-${id}">
+          <div class="num">${n}</div>
+          <div class="body">
+            <p class="stem">${esc(item.q)}</p>
+            <div class="sa-row">
+              ${revealed ? "" : `<button class="btn" data-reveal="${id}">Reveal answer</button>`}
+              <div class="grade">
+                <button class="opt g-yes ${got === true ? "picked" : ""}" data-q="${id}" data-v="yes"><span class="key">✓</span><span>She got it</span></button>
+                <button class="opt g-no ${got === false ? "picked" : ""}" data-q="${id}" data-v="no"><span class="key">✕</span><span>Missed it</span></button>
+              </div>
+            </div>
+            <div class="answer" ${revealed ? "" : "hidden"}>${list}</div>
+            ${refLine(item)}
+          </div></div>`);
+      }
+    });
+  });
+
+  main.innerHTML = parts.join("");
+  main.classList.toggle("keymode", keyMode);
+  updateScore();
+  renderRounds();
+}
+
+function verdict(ok, why) {
+  return `<div class="verdict ${ok ? "ok" : "no"}"><b>${ok ? "Correct." : "Not quite."}</b>${why ? `<span class="why">${esc(why)}</span>` : ""}</div>`;
+}
+
+function updateScore() {
+  const A = ans(deck);
+  let right = 0, wrong = 0, total = 0;
+  sections(deck).forEach(sec => {
+    let r = 0, d = 0;
+    sec.items.forEach(it => { total++; const g = A[it.id]; if (g === undefined) return; d++; if (isRight(it, g)) { r++; right++; } else wrong++; });
+    const el = document.getElementById("tally-" + sec.key);
+    if (el) el.textContent = d ? `${r} of ${d} · ${sec.items.length} questions` : `${sec.items.length} questions`;
+  });
+  const done = right + wrong;
+  document.getElementById("score-num").textContent = `${right} / ${done}`;
+  document.getElementById("score-txt").textContent = done ? `correct · ${total - done} left` : `answered of ${total}`;
+  document.getElementById("bar-g").style.width = (right / total * 100) + "%";
+  document.getElementById("bar-b").style.width = (wrong / total * 100) + "%";
+  DECK_ORDER.forEach(d => {
+    const DD = DECKS[d]; const ext = (DD.ext || []).length;
+    const t = DD.mc.length + DD.sa.length + ext;
+    const a = Object.keys(ans(d)).length;
+    const el = document.getElementById("count-" + d);
+    if (el) el.textContent = `${t} questions · ${DD.mc.length} MC, ${DD.sa.length ? DD.sa.length + " short answer, " : ""}${ext} beyond the slides${a ? ` · ${a} answered` : ""}`;
+  });
+}
+
+document.getElementById("quiz").addEventListener("click", e => {
+  const rev = e.target.closest("[data-reveal]");
+  if (rev) {
+    state.revealed = state.revealed || {}; state.revealed[deck + rev.dataset.reveal] = true; save();
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+    return;
+  }
+  const b = e.target.closest("button[data-q]");
+  if (!b || b.disabled) return;
+  const id = b.dataset.q, v = b.dataset.v;
+  const A = ans(deck);
+  const item = allItems(deck).find(x => x.id === id);
+  if (!item) return;
+  if (item.kind === "mc") A[id] = Number(v); else A[id] = v === "yes";
+  save();
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+});
+
+document.getElementById("key-toggle").addEventListener("click", function () {
+  keyMode = !keyMode; this.classList.toggle("on", keyMode); this.setAttribute("aria-pressed", String(keyMode));
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+});
+
+let armedClear = 0;
+document.getElementById("reset-btn").addEventListener("click", function () {
+  if (Object.keys(ans(deck)).length && Date.now() - armedClear > 4000) {
+    armedClear = Date.now(); this.textContent = "Really clear? Click again";
+    setTimeout(() => { this.textContent = "Clear without saving"; }, 4000);
+    return;
+  }
+  armedClear = 0; this.textContent = "Clear without saving";
+  clearDeck(deck); render(); window.scrollTo({ top: 0 });
+});
+function clearDeck(d) {
+  state[d] = {};
+  if (state.revealed) for (const k in state.revealed) if (k.startsWith(d)) delete state.revealed[k];
+  save();
+}
+
+/* ---------- Name ---------- */
+const whoEl = document.getElementById("who");
+whoEl.value = state.who || "";
+whoEl.addEventListener("change", () => { state.who = whoEl.value.trim(); save(); });
+function whoName() { return (state.who || "").trim() || "Someone"; }
+
+/* ---------- Rounds: summary, code, history ---------- */
+const CODE_TAG = "NQB1.";
+function b64e(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function b64d(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return decodeURIComponent(escape(atob(s))); }
+
+function roundFromCurrent() {
+  const A = ans(deck); const items = allItems(deck);
+  const answers = {}; let right = 0, done = 0;
+  items.forEach(it => { const g = A[it.id]; if (g === undefined) return; answers[it.id] = g; done++; if (isRight(it, g)) right++; });
+  return { deck, name: whoName(), t: Date.now(), right, done, total: items.length, answers };
+}
+function missedList(r) {
+  const items = allItems(r.deck); const out = [];
+  items.forEach((it, i) => { const g = r.answers[it.id]; if (g !== undefined && !isRight(it, g)) out.push({ n: i + 1, q: it.q, ext: it.ext }); });
+  return out;
+}
+function fmtDate(t) { return new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); }
+function pct(r) { return r.done ? Math.round(r.right / r.done * 100) : 0; }
+
+function summaryText(r) {
+  const D = DECKS[r.deck]; const missed = missedList(r);
+  const lines = [
+    `NRSG130 Quiz — ${D.title}`,
+    `${r.name} · ${fmtDate(r.t)} · ${r.right}/${r.done} correct (${pct(r)}%)${r.done < r.total ? ` · ${r.total - r.done} unanswered` : ""}`,
+    missed.length ? `Missed (${missed.length}): ${missed.map(m => "#" + m.n).join(", ")}` : "Missed: none!",
+    ...missed.slice(0, 40).map(m => `  ${m.n}. ${m.q.length > 90 ? m.q.slice(0, 87) + "…" : m.q}`),
+    "",
+    "Code: " + CODE_TAG + b64e(JSON.stringify({ d: r.deck, n: r.name, t: r.t, a: r.answers }))
+  ];
+  return lines.join("\n");
+}
+function parseCode(text) {
+  const m = String(text).match(/NQB1\.([A-Za-z0-9_-]+)/);
+  if (!m) throw new Error("No code found — paste the whole summary or the line that starts with “Code:”.");
+  const o = JSON.parse(b64d(m[1]));
+  if (!DECKS[o.d] || typeof o.a !== "object") throw new Error("That code doesn't match this quiz.");
+  const items = allItems(o.d); let right = 0, done = 0; const answers = {};
+  items.forEach(it => { const g = o.a[it.id]; if (g === undefined) return; answers[it.id] = g; done++; if (isRight(it, g)) right++; });
+  return { deck: o.d, name: String(o.n || "Someone").slice(0, 24), t: Number(o.t) || Date.now(), right, done, total: items.length, answers, imported: true };
+}
+function saveRound(r) {
+  state.rounds = state.rounds || [];
+  r.id = r.id || (r.t + "-" + Math.random().toString(36).slice(2, 7));
+  if (state.rounds.some(x => x.t === r.t && x.name === r.name && x.deck === r.deck)) return false;
+  state.rounds.push(r); state.rounds.sort((a, b) => b.t - a.t);
+  if (state.rounds.length > 60) state.rounds.length = 60;
+  save(); return true;
+}
+
+function renderRounds() {
+  const rounds = (state.rounds || []).filter(r => r.deck === deck);
+  const el = document.getElementById("rounds");
+  const trend = rounds.slice().reverse().slice(-12);
+  el.innerHTML = `
+    <div class="rounds-head"><h2>Past rounds</h2><span class="sec-tally">${rounds.length ? `${rounds.length} saved for this set` : "nothing saved yet"}</span></div>
+    ${trend.length > 1 ? `<div class="trend" aria-label="Score trend">${trend.map(r => `<i class="${r.imported ? "g" : ""}" style="height:${Math.max(6, pct(r) * .44)}px" title="${esc(r.name)} · ${fmtDate(r.t)} · ${pct(r)}%"><span>${pct(r)}%</span></i>`).join("")}</div>` : ""}
+    ${rounds.length ? rounds.map(r => {
+      const missed = missedList(r);
+      return `<div class="round">
+        <div class="r-top"><span class="r-name">${esc(r.name)}</span><span class="r-date">${fmtDate(r.t)}${r.imported ? " · logged from a code" : ""}</span></div>
+        <div class="r-score">${r.right}/${r.done}<small>${pct(r)}% correct${r.done < r.total ? ` · ${r.total - r.done} skipped` : ""}</small></div>
+        <div class="r-missed">${missed.length ? `<details><summary>Missed ${missed.length} — show</summary><ul>${missed.map(m => `<li>#${m.n} · ${esc(m.q)}${m.ext ? " <em>(beyond the slides)</em>" : ""}</li>`).join("")}</ul></details>` : "Nothing missed."}</div>
+        <div class="r-actions"><button class="btn ghost" data-del-round="${r.id}">Remove</button></div>
+      </div>`;
+    }).join("") : `<div class="rounds-empty">When a round is finished, its score and missed questions land here. Rounds logged from someone else's code show up too.</div>`}
+    <div class="log-box">
+      <label for="log-input">Log a round from a code</label>
+      <p>Paste the summary (or just the “Code:” line) that the student texted you. Their score and missed questions are added to this list.</p>
+      <div class="log-row"><input id="log-input" type="text" placeholder="Paste here…" autocomplete="off"><button class="btn" id="log-btn">Add round</button></div>
+      <div class="log-msg" id="log-msg"></div>
+    </div>`;
+}
+
+document.getElementById("rounds").addEventListener("click", e => {
+  const del = e.target.closest("[data-del-round]");
+  if (del) { state.rounds = (state.rounds || []).filter(r => r.id !== del.dataset.delRound); save(); renderRounds(); return; }
+  if (e.target.closest("#log-btn")) {
+    const inp = document.getElementById("log-input"), msg = document.getElementById("log-msg");
+    try {
+      const r = parseCode(inp.value);
+      const added = saveRound(r);
+      if (r.deck !== deck) { deck = r.deck; save(); render(); window.scrollTo({ top: document.getElementById("rounds").offsetTop - 80 }); }
+      else renderRounds();
+      const m2 = document.getElementById("log-msg"); m2.className = "log-msg ok";
+      m2.textContent = added ? `Added ${r.name}'s round — ${r.right}/${r.done} (${pct(r)}%).` : "That round is already in the list.";
+    } catch (err) { msg.className = "log-msg no"; msg.textContent = err.message; }
+  }
+});
+
+/* Finish-round dialog */
+const fin = document.getElementById("finish");
+let pendingRound = null;
+document.getElementById("finish-btn").addEventListener("click", function () {
+  const r = roundFromCurrent();
+  if (!r.done) { this.textContent = "Answer something first"; setTimeout(() => { this.textContent = "Finish round"; }, 2500); return; }
+  pendingRound = r;
+  document.getElementById("f-title").textContent = `${r.name} — ${DECKS[r.deck].short}`;
+  document.getElementById("f-score").textContent = `${r.right} / ${r.done}`;
+  document.getElementById("f-sub").textContent = `${pct(r)}% correct${r.done < r.total ? ` · ${r.total - r.done} of ${r.total} unanswered` : ""}`;
+  document.getElementById("f-text").value = summaryText(r);
+  document.getElementById("f-msg").textContent = "";
+  document.getElementById("f-share").hidden = !navigator.share;
+  fin.hidden = false;
+});
+document.getElementById("f-cancel").addEventListener("click", () => { fin.hidden = true; });
+fin.addEventListener("click", e => { if (e.target === fin) fin.hidden = true; });
+document.getElementById("f-copy").addEventListener("click", async () => {
+  const ta = document.getElementById("f-text"), msg = document.getElementById("f-msg");
+  try { await navigator.clipboard.writeText(ta.value); msg.textContent = "Copied — paste it into a text or email."; }
+  catch (e) { ta.select(); msg.textContent = "Select the text above and copy it."; }
+});
+document.getElementById("f-share").addEventListener("click", async () => {
+  try { await navigator.share({ title: "NRSG130 quiz results", text: document.getElementById("f-text").value }); }
+  catch (e) { /* user cancelled */ }
+});
+document.getElementById("f-save").addEventListener("click", () => {
+  if (!pendingRound) return;
+  saveRound(pendingRound); clearDeck(deck); pendingRound = null; fin.hidden = true;
+  render(); window.scrollTo({ top: document.getElementById("rounds").offsetTop - 80, behavior: "smooth" });
+});
+
+renderDeckTabs();
+render();
+
+/* ---------- Presenter mode ---------- */
+const P = { on: false, i: 0, revealed: false };
+const pEl = document.getElementById("present");
+
+function startPresent() {
+  const qs = allItems(deck); const A = ans(deck);
+  let first = qs.findIndex(q => A[q.id] === undefined); if (first < 0) first = 0;
+  P.on = true; P.i = first; P.revealed = false;
+  document.body.classList.add("presenting"); pEl.hidden = false;
+  renderPresent();
+}
+function exitPresent() {
+  P.on = false; document.body.classList.remove("presenting"); pEl.hidden = true;
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+}
+
+function renderPresent() {
+  const qs = allItems(deck); const q = qs[P.i]; const A = ans(deck); const got = A[q.id];
+  const answered = got !== undefined;
+  const show = P.revealed || answered;
+  const secEl = document.getElementById("p-section");
+  const kindLabel = q.kind === "mc" ? "Multiple choice" : "Short answer";
+  secEl.textContent = q.ext ? `Beyond the Slides · ${kindLabel} · Question ${P.i + 1} of ${qs.length}` : `${q.secTitle} · Question ${P.i + 1} of ${qs.length}`;
+  secEl.classList.toggle("is-ext", !!q.ext);
+  document.getElementById("p-deck").textContent = DECKS[deck].title;
+  const letters = "ABCD";
+  let html = `<p class="p-stem">${esc(q.q)}</p>`;
+
+  if (q.kind === "mc") {
+    html += `<div class="p-opts">` + q.o.map((label, k) => {
+      let c = "opt";
+      if (show) { if (k === q.a) c += " is-right"; else if (answered && k === got) c += " is-wrong"; else c += " dim"; }
+      return `<button class="${c}" data-pv="${k}" ${answered ? "disabled" : ""}><span class="key">${letters[k]}</span><span>${esc(label)}</span></button>`;
+    }).join("") + `</div>`;
+    if (answered) html += `<div class="p-verdict ${got === q.a ? "ok" : "no"}"><b>${got === q.a ? "Correct." : "Not quite."}</b> ${q.why ? `<span class="why">${esc(q.why)}</span>` : ""}</div>`;
+    else if (show) html += `<div class="p-verdict ok"><b>Answer shown.</b> ${q.why ? `<span class="why">${esc(q.why)}</span>` : ""}</div>`;
+    else html += `<div class="p-wait">Let her answer — then press her letter to check it, or Space to reveal.</div>`;
+  } else {
+    if (show) {
+      const tag = q.ordered ? "ol" : "ul";
+      const two = q.a.length > 5 ? "two" : "";
+      html += `<div class="answer p-answer"><span class="lead">Answer</span><${tag} class="${two}">${q.a.map(x => `<li>${esc(x)}</li>`).join("")}</${tag}></div>`;
+      html += `<div class="p-opts two grade">
+        <button class="opt g-yes ${got === true ? "picked" : ""}" data-pv="yes"><span class="key">✓</span><span>She got it</span></button>
+        <button class="opt g-no ${got === false ? "picked" : ""}" data-pv="no"><span class="key">✕</span><span>Missed it</span></button>
+      </div>`;
+    } else {
+      html += `<div class="p-wait">Let her answer out loud, then press Space to reveal.</div>`;
+    }
+  }
+  html += refLine(q);
+  document.getElementById("p-body").innerHTML = html;
+
+  let right = 0, done = 0;
+  qs.forEach(x => { const g = A[x.id]; if (g === undefined) return; done++; if (isRight(x, g)) right++; });
+  document.getElementById("p-score").textContent = `${right} / ${done} correct`;
+  document.getElementById("p-bar").style.width = ((P.i + 1) / qs.length * 100) + "%";
+  document.getElementById("p-prev").disabled = P.i === 0;
+  document.getElementById("p-next").textContent = P.i === qs.length - 1 ? "Finish" : "Next →";
+  document.getElementById("p-reveal").hidden = show;
+}
+
+function pAnswer(v) {
+  const q = allItems(deck)[P.i]; const A = ans(deck);
+  if (q.kind === "mc") A[q.id] = Number(v); else A[q.id] = v === "yes";
+  save(); renderPresent();
+}
+function pMove(d) {
+  const qs = allItems(deck); const n = P.i + d;
+  if (n < 0) return;
+  if (n >= qs.length) { exitPresent(); if (Object.keys(ans(deck)).length) document.getElementById("finish-btn").click(); return; }
+  P.i = n; P.revealed = false; renderPresent();
+}
+
+document.getElementById("present-btn").addEventListener("click", startPresent);
+document.getElementById("p-exit").addEventListener("click", exitPresent);
+document.getElementById("p-prev").addEventListener("click", () => pMove(-1));
+document.getElementById("p-next").addEventListener("click", () => pMove(1));
+document.getElementById("p-reveal").addEventListener("click", () => { P.revealed = true; renderPresent(); });
+document.getElementById("p-body").addEventListener("click", e => {
+  const b = e.target.closest("button[data-pv]"); if (!b || b.disabled) return; pAnswer(b.dataset.pv);
+});
+
+document.addEventListener("keydown", e => {
+  if (!P.on) return;
+  if (e.target.matches("input, textarea")) return;
+  const q = allItems(deck)[P.i]; const A = ans(deck); const answered = A[q.id] !== undefined;
+  const k = e.key;
+  if (k === "Escape") { exitPresent(); }
+  else if (k === "ArrowRight" || k === "PageDown") { pMove(1); }
+  else if (k === "ArrowLeft" || k === "PageUp") { pMove(-1); }
+  else if (k === " " || k === "Enter") { e.preventDefault(); if (P.revealed || answered) pMove(1); else { P.revealed = true; renderPresent(); } }
+  else if (q.kind === "mc" && !answered && /^[a-d1-4]$/i.test(k)) { const idx = /\d/.test(k) ? Number(k) - 1 : "abcd".indexOf(k.toLowerCase()); if (idx < q.o.length) pAnswer(String(idx)); }
+  else if (q.kind === "sa" && (P.revealed || answered) && /^[yn]$/i.test(k)) { pAnswer(k.toLowerCase() === "y" ? "yes" : "no"); }
+  else return;
+  e.preventDefault();
+});
+</script>
+
+</body>
+</html>
