@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NRSG106 Quiz Bank — Final Exam 2</title>
+<style>[hidden]{display:none!important} img{max-width:100%}</style>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  :root {
+    --paper: #F6F8FA;
+    --card: #FFFFFF;
+    --ink: #1B2A41;
+    --ink-soft: #4A5A70;
+    --ink-faint: #8593A6;
+    --rule: #D9DFE7;
+    --rule-strong: #B8C2CF;
+    --teal: #0F7B8A;
+    --teal-ink: #0B5F6B;
+    --teal-wash: #E3F1F3;
+    --mark: #F9D65C;
+    --mark-wash: #FFF6D2;
+    --good: #2E8B57;
+    --good-wash: #E4F3EA;
+    --bad: #C8463A;
+    --bad-wash: #FBE7E4;
+    --plum: #6B4E9B;
+    --plum-wash: #EEE9F7;
+    --focus: #0F7B8A;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #12181F;
+      --card: #1A222B;
+      --ink: #E7ECF2;
+      --ink-soft: #B3BFCD;
+      --ink-faint: #7C8A9B;
+      --rule: #2C3743;
+      --rule-strong: #3E4B5A;
+      --teal: #3FB2C1;
+      --teal-ink: #6FCBD7;
+      --teal-wash: #16323A;
+      --mark: #E8C64A;
+      --mark-wash: #3A3316;
+      --good: #4FBF7F;
+      --good-wash: #16321F;
+      --bad: #E8746A;
+      --bad-wash: #3D1F1B;
+      --plum: #B49BE0;
+      --plum-wash: #2A2138;
+      --focus: #3FB2C1;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #12181F;
+    --card: #1A222B;
+    --ink: #E7ECF2;
+    --ink-soft: #B3BFCD;
+    --ink-faint: #7C8A9B;
+    --rule: #2C3743;
+    --rule-strong: #3E4B5A;
+    --teal: #3FB2C1;
+    --teal-ink: #6FCBD7;
+    --teal-wash: #16323A;
+    --mark: #E8C64A;
+    --mark-wash: #3A3316;
+    --good: #4FBF7F;
+    --good-wash: #16321F;
+    --bad: #E8746A;
+    --bad-wash: #3D1F1B;
+    --plum: #B49BE0;
+    --plum-wash: #2A2138;
+    --focus: #3FB2C1;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    padding-block: 0 64px;
+    padding-inline: clamp(16px, 4vw, 40px);
+  }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif; text-wrap: balance; margin: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .wrap { max-width: 860px; margin: 0 auto; }
+
+  /* Header */
+  header { padding-block: 28px 20px; border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+  .eyebrow { font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-ink); font-weight: 700; }
+  h1 { font-size: clamp(28px, 4.5vw, 40px); font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; margin-top: 6px; }
+  .sub { color: var(--ink-soft); margin: 6px 0 0; max-width: 60ch; }
+
+  /* Deck tabs */
+  .decks { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+  .deck-tab {
+    flex: 1 1 240px; text-align: left; background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
+    padding: 14px 16px; display: grid; gap: 2px; transition: border-color .15s, background .15s;
+  }
+  .deck-tab .eyebrow { color: var(--ink-faint); }
+  .deck-tab strong { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; font-size: 18px; font-weight: 700; line-height: 1.2; }
+  .deck-tab small { color: var(--ink-soft); font-size: 14px; }
+  .deck-tab[aria-selected="true"] { border-color: var(--teal); background: var(--teal-wash); box-shadow: inset 0 0 0 1px var(--teal); }
+  .deck-tab[aria-selected="true"] .eyebrow { color: var(--teal-ink); }
+
+  /* Toolbar */
+  .toolbar {
+    position: sticky; top: 0; z-index: 5; background: var(--paper);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+    padding-block: 14px; border-bottom: 1px solid var(--rule); margin-top: 8px;
+  }
+  .score { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
+  .score b { font-family: "Bricolage Grotesque", sans-serif; font-size: 26px; font-weight: 700; line-height: 1; }
+  .score span { color: var(--ink-soft); font-size: 14px; }
+  .bar { flex: 1 1 160px; height: 8px; border-radius: 99px; background: var(--rule); overflow: hidden; display: flex; min-width: 120px; }
+  .bar i { display: block; height: 100%; transition: width .25s; }
+  .bar .g { background: var(--good); }
+  .bar .b { background: var(--bad); }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+  .btn { border: 1px solid var(--rule-strong); background: var(--card); border-radius: 8px; padding: 7px 12px; font-size: 14.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+  .btn:hover { border-color: var(--teal); }
+  .btn.on { background: var(--mark-wash); border-color: var(--mark); }
+  .btn .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rule-strong); }
+  .btn.on .dot { background: var(--mark); }
+  .btn.ghost { border-color: transparent; background: transparent; color: var(--ink-soft); }
+  .btn.ghost:hover { color: var(--bad); }
+  .btn.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .btn.primary:hover { background: var(--teal-ink); border-color: var(--teal-ink); }
+
+  /* Sections */
+  section { margin-top: 40px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: 22px; font-weight: 700; }
+  .sec-head .hint { color: var(--ink-soft); font-size: 14.5px; }
+  .sec-tally { font-variant-numeric: tabular-nums; color: var(--ink-soft); font-size: 14.5px; }
+  section.ext .sec-head { border-bottom-color: var(--plum); }
+  section.ext .sec-head h2 { color: var(--plum); }
+  .ext-note {
+    margin-top: 14px; padding: 12px 16px; border-radius: 10px; background: var(--plum-wash); color: var(--ink);
+    border-left: 3px solid var(--plum); font-size: 15px; line-height: 1.45;
+  }
+  .ext-note b { color: var(--plum); }
+
+  .q { display: grid; grid-template-columns: 44px 1fr; gap: 6px 14px; padding-block: 20px; border-bottom: 1px solid var(--rule); }
+  .q .num { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 18px; color: var(--ink-faint); font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .q.right .num { color: var(--good); }
+  .q.wrong .num { color: var(--bad); }
+  .q .body { display: grid; gap: 12px; min-width: 0; }
+  .q .stem { font-size: 17.5px; line-height: 1.45; margin: 0; }
+  .q .ref { font-size: 12.5px; color: var(--ink-faint); letter-spacing: .04em; text-transform: uppercase; }
+  .ref.src { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--plum); }
+  .ref.src::before { content: "Outside source · "; font-weight: 700; }
+
+  .opts { display: grid; gap: 8px; }
+  .opt {
+    text-align: left; background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+    padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; line-height: 1.35;
+    transition: border-color .12s, background .12s;
+  }
+  .opt:hover { border-color: var(--teal); }
+  .opt .key { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--rule-strong); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+  .opt.picked { border-color: var(--teal); background: var(--teal-wash); }
+  .opt.is-right { border-color: var(--good); background: var(--good-wash); }
+  .opt.is-right .key { background: var(--good); border-color: var(--good); color: #fff; }
+  .opt.is-wrong { border-color: var(--bad); background: var(--bad-wash); }
+  .opt.is-wrong .key { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .opt.dim { opacity: .6; }
+  .locked .opt { cursor: default; }
+  .locked .opt:hover { border-color: var(--rule); }
+  .locked .opt.is-right:hover { border-color: var(--good); }
+  .locked .opt.is-wrong:hover { border-color: var(--bad); }
+
+  .verdict { font-size: 15px; display: flex; gap: 8px; align-items: flex-start; }
+  .verdict b { flex: 0 0 auto; }
+  .verdict.ok b { color: var(--good); }
+  .verdict.no b { color: var(--bad); }
+  .verdict .why { color: var(--ink-soft); }
+
+  /* Short answer */
+  .sa-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .answer {
+    background: var(--mark-wash); border-left: 3px solid var(--mark); padding: 10px 14px; border-radius: 0 8px 8px 0;
+    font-size: 16px; line-height: 1.45;
+  }
+  .answer ul, .answer ol { margin: 4px 0 0; padding-left: 20px; }
+  .answer li { margin: 2px 0; }
+  .grade { display: flex; gap: 8px; flex-wrap: wrap; }
+  .grade .opt { padding: 8px 12px; }
+  .grade .opt.g-yes.picked { border-color: var(--good); background: var(--good-wash); }
+  .grade .opt.g-no.picked { border-color: var(--bad); background: var(--bad-wash); }
+
+  /* Answer-key mode */
+  .keymode .answer[hidden] { display: block !important; }
+  .keymode .opt.correct-key { border-color: var(--mark); background: var(--mark-wash); }
+  .keymode .opt.correct-key .key { background: var(--mark); border-color: var(--mark); color: #1B2A41; }
+
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--ink-faint); font-size: 13.5px; }
+  footer p { margin: 6px 0; }
+
+  /* Name field */
+  .who { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-soft); }
+  .who input { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule-strong); border-radius: 8px; padding: 6px 10px; width: 9ch; }
+  .who input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+
+  /* Past rounds */
+  .rounds-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; flex-wrap: wrap; }
+  .rounds-head h2 { font-size: 22px; font-weight: 700; }
+  .rounds-empty { color: var(--ink-faint); padding: 18px 0; font-size: 15.5px; }
+  .round { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding-block: 14px; border-bottom: 1px solid var(--rule); align-items: start; }
+  .round .r-top { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+  .round .r-name { font-weight: 700; }
+  .round .r-date { color: var(--ink-soft); font-size: 14.5px; }
+  .round .r-score { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums; text-align: right; line-height: 1.1; }
+  .round .r-score small { display: block; font-family: "Source Sans 3", sans-serif; font-weight: 600; font-size: 13px; color: var(--ink-soft); }
+  .round .r-missed { grid-column: 1 / -1; font-size: 15px; color: var(--ink-soft); }
+  .round details summary { cursor: pointer; color: var(--teal-ink); font-weight: 600; }
+  .round details ul { margin: 6px 0 0; padding-left: 20px; }
+  .round details li { margin: 3px 0; color: var(--ink); }
+  .round .r-actions { grid-column: 1 / -1; display: flex; gap: 8px; }
+  .round .r-actions .btn { font-size: 13px; padding: 4px 9px; }
+  .log-box { margin-top: 18px; padding: 14px 16px; border: 1px dashed var(--rule-strong); border-radius: 10px; display: grid; gap: 8px; }
+  .log-box label { font-weight: 600; font-size: 15px; }
+  .log-box p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+  .log-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .log-row input { flex: 1 1 240px; font: inherit; font-size: 14px; color: var(--ink); background: var(--card); border: 1px solid var(--rule-strong); border-radius: 8px; padding: 8px 10px; }
+  .log-msg { font-size: 14px; min-height: 1.2em; }
+  .log-msg.ok { color: var(--good); } .log-msg.no { color: var(--bad); }
+  .trend { display: flex; gap: 6px; align-items: flex-end; height: 44px; margin-top: 12px; }
+  .trend i { flex: 0 0 18px; background: var(--teal); border-radius: 3px 3px 0 0; opacity: .85; position: relative; }
+  .trend i.g { background: var(--plum); }
+  .trend i span { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--ink-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Finish-round dialog */
+  .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(10, 16, 24, .55); display: grid; place-items: center; padding: 16px; }
+  .modal-bg[hidden] { display: none; }
+  .modal { background: var(--card); color: var(--ink); border-radius: 14px; width: min(640px, 100%); max-height: 92vh; overflow: auto; padding: 22px 24px 20px; box-shadow: 0 20px 60px rgba(0,0,0,.25); display: grid; gap: 14px; }
+  .modal h2 { font-size: 24px; }
+  .modal .m-score { display: flex; align-items: baseline; gap: 10px; }
+  .modal .m-score b { font-family: "Bricolage Grotesque", sans-serif; font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .modal .m-score span { color: var(--ink-soft); }
+  .modal textarea { width: 100%; min-height: 150px; font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; resize: vertical; }
+  .modal .m-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .modal .m-note { font-size: 14px; color: var(--ink-soft); margin: 0; }
+  .modal .m-msg { font-size: 14px; color: var(--good); min-height: 1.2em; }
+
+  /* Presenter mode — one question, big type, for screen sharing */
+  body.presenting { overflow: hidden; }
+  .present {
+    position: fixed; inset: 0; z-index: 50; background: var(--paper); color: var(--ink);
+    display: grid; grid-template-rows: auto 1fr auto; padding: clamp(16px, 3vw, 36px) clamp(16px, 5vw, 72px);
+  }
+  .present[hidden], .btn[hidden] { display: none; }
+  .p-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .p-top .eyebrow { font-size: clamp(13px, 1.3vw, 17px); }
+  .p-top .eyebrow.is-ext { color: var(--plum); }
+  .p-top .p-deck { color: var(--ink-faint); font-weight: 600; font-size: clamp(13px, 1.3vw, 17px); }
+  .p-score { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: clamp(18px, 2vw, 26px); font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 12px; }
+  .p-score .btn { font-size: clamp(13px, 1.2vw, 16px); }
+  .p-body { display: grid; align-content: center; gap: clamp(18px, 3vh, 36px); max-width: 1200px; width: 100%; margin: 0 auto; min-height: 0; overflow: auto; }
+  .p-stem { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; font-weight: 500; font-size: clamp(26px, 3.6vw, 48px); line-height: 1.2; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+  .p-opts { display: grid; gap: clamp(8px, 1.4vh, 14px); }
+  .p-opts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p-opts .opt { font-size: clamp(19px, 2.2vw, 30px); padding: clamp(12px, 1.8vh, 18px) clamp(14px, 1.6vw, 22px); border-radius: 12px; gap: 14px; }
+  .p-opts .opt .key { width: 1.35em; height: 1.35em; font-size: .7em; border-radius: 8px; }
+  .p-answer { font-size: clamp(19px, 2.1vw, 28px); padding: clamp(14px, 2vh, 22px) clamp(18px, 2vw, 28px); }
+  .p-answer .lead { font-weight: 700; display: block; margin-bottom: 4px; }
+  .p-answer ol, .p-answer ul { columns: 1; }
+  @media (min-width: 900px) { .p-answer ol.two, .p-answer ul.two { columns: 2; column-gap: 40px; } }
+  .p-verdict { font-size: clamp(19px, 2.1vw, 28px); }
+  .p-verdict.ok b { color: var(--good); } .p-verdict.no b { color: var(--bad); }
+  .p-verdict .why { color: var(--ink-soft); }
+  .p-wait { color: var(--ink-faint); font-size: clamp(17px, 1.8vw, 24px); font-style: italic; }
+  .p-body .ref { font-size: clamp(13px, 1.2vw, 15px); }
+  .p-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 12px; }
+  .p-nav .btn { font-size: clamp(15px, 1.4vw, 19px); padding: 10px 18px; }
+  .p-keys { color: var(--ink-faint); font-size: clamp(12px, 1.1vw, 14px); }
+  .p-keys kbd { font-family: inherit; border: 1px solid var(--rule-strong); border-radius: 4px; padding: 0 5px; margin: 0 2px; background: var(--card); }
+  .p-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--rule); }
+  .p-progress i { display: block; height: 100%; background: var(--teal); transition: width .2s; }
+
+  @media (max-width: 480px) {
+    .q { grid-template-columns: 34px 1fr; }
+    .tools { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">NRSG106 · Health Assessment · AdventHealth University</div>
+      <h1>NRSG106 Quiz Bank</h1>
+      <p class="sub">Multiple choice and short answer sets built from each week's slides, plus a clearly marked “Beyond the Slides” section drawn from outside nursing sources. Tap an answer to check it, or turn on the answer key to read aloud.</p>
+    </div>
+  </header>
+
+  <div class="decks" role="tablist" aria-label="Choose a presentation" id="decks"></div>
+
+  <div class="toolbar">
+    <div class="score"><b id="score-num">0 / 0</b><span id="score-txt">answered</span></div>
+    <div class="bar" aria-hidden="true"><i class="g" id="bar-g" style="width:0%"></i><i class="b" id="bar-b" style="width:0%"></i></div>
+    <div class="tools">
+      <label class="who">Answering as <input id="who" type="text" placeholder="name" maxlength="24" autocomplete="off"></label>
+      <button class="btn primary" id="present-btn">Present one at a time</button>
+      <button class="btn" id="key-toggle" aria-pressed="false"><span class="dot"></span>Answer key</button>
+      <button class="btn" id="finish-btn">Finish round</button>
+      <button class="btn ghost" id="reset-btn">Clear without saving</button>
+    </div>
+  </div>
+
+  <main id="quiz"></main>
+
+  <section id="rounds"></section>
+
+  <footer>
+    <p>Slide references point to the slide number in the matching PowerPoint so she can go back and re-read anything she missed. Answers and past rounds are saved in this browser only — use <b>Finish round</b> to get a summary and code you can text to someone else, and <b>Log a round</b> to add theirs to your history.</p>
+    <p>“Beyond the Slides” questions were not taken from the class presentations. They come from published nursing references (CDC, American Heart Association, NCSBN, StatPearls/NCBI, and open nursing textbooks from OpenStax and Pressbooks) chosen to match the slide topics. Where a source differs from the slides, the slide value is treated as the class answer and the difference is pointed out.</p>
+  </footer>
+</div>
+
+<div class="present" id="present" hidden role="dialog" aria-label="Presenter mode">
+  <div class="p-top">
+    <div>
+      <div class="eyebrow" id="p-section"></div>
+      <div class="p-deck" id="p-deck"></div>
+    </div>
+    <div class="p-score"><span id="p-score"></span><button class="btn" id="p-exit">Exit (Esc)</button></div>
+  </div>
+  <div class="p-body" id="p-body"></div>
+  <div class="p-nav">
+    <button class="btn" id="p-prev">← Previous</button>
+    <span class="p-keys"><kbd>←</kbd><kbd>→</kbd> move · <kbd>A</kbd>–<kbd>D</kbd> her answer · <kbd>Space</kbd> reveal / next · <kbd>Y</kbd>/<kbd>N</kbd> grade short answer</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="p-reveal">Reveal answer (Space)</button>
+      <button class="btn primary" id="p-next">Next →</button>
+    </div>
+  </div>
+  <div class="p-progress" aria-hidden="true"><i id="p-bar" style="width:0%"></i></div>
+</div>
+
+<div class="modal-bg" id="finish" hidden role="dialog" aria-label="Finish round">
+  <div class="modal">
+    <h2 id="f-title">Round finished</h2>
+    <div class="m-score"><b id="f-score"></b><span id="f-sub"></span></div>
+    <p class="m-note">Copy or share this summary — the code at the bottom lets someone else add this round to their history with <b>Log a round</b>.</p>
+    <textarea id="f-text" readonly></textarea>
+    <div class="m-actions">
+      <button class="btn" id="f-copy">Copy summary</button>
+      <button class="btn" id="f-share">Share…</button>
+      <button class="btn primary" id="f-save">Save round &amp; start fresh</button>
+      <button class="btn ghost" id="f-cancel">Back</button>
+    </div>
+    <div class="m-msg" id="f-msg"></div>
+  </div>
+</div>
+
+<script>
+const DECKS = {"final2":{"title":"Final Exam 2","short":"Final Exam 2 · All weeks · 100 questions","mc":[{"q":"A client recovering from strep throat reports that the sore throat and fever have subsided and energy is slowly returning. Which stage of infection is this?","o":["Incubation period","Prodromal stage","Convalescent period","Full (acute) stage"],"a":2,"ref":"Week 1 Funds Ch 25 · Slide 13","why":"In the convalescent period the acute symptoms subside and the person recovers. The full (acute) stage is when specific signs and symptoms are present."},{"q":"During the abdominal exam, the client's abdominal muscles are tense. Which positioning change will help the client relax?","o":["Have the client raise both arms above the head","Keep the legs fully straight and flat","Raise the head of the bed to high Fowler's","Slightly flex the legs with a pillow or rolled blanket under the knees"],"a":3,"ref":"Week 7 Ch 13 & 23 · Slide 27","why":"The slide positions the client supine with legs slightly flexed over a pillow under the knees and arms at the sides or across the chest. Arms over the head tense the abdominal wall."},{"q":"Which spermatic cord finding is expected?","o":["Lumpy, like a bag of worms","Smooth, nontender, ropelike, and uniform on both sides","Hard and fixed on one side","Absent on one side"],"a":1,"ref":"Week 7 Ch 26 & 27 · Slide 10","why":"The normal spermatic cord and vas deferens feel uniform on both sides, smooth, nontender and ropelike. Enlarged scrotal veins are a varicocele."},{"q":"While inspecting the anterior thorax of a child with a respiratory infection, which finding needs follow-up?","o":["Intercostal retractions with each breath","Ribs sloping downward from the sternum","Even, quiet breathing at rest","A sternum in midline without depression"],"a":0,"ref":"Week 4 Ch 19-20 · Slide 15","why":"Retractions of the intercostal spaces are listed as abnormal and suggest increased work of breathing. The other findings describe a normal chest."},{"q":"A 68-year-old client reports a weaker urine stream, bone pain and unexplained weight loss. Which condition do these findings suggest?","o":["Epididymitis","Benign prostatic hyperplasia alone","Hydrocele","Prostate cancer"],"a":3,"ref":"Week 7 Ch 26 & 27 · Slides 14-15","why":"Decreased stream with bone pain and unexplained weight loss are listed signs of prostate cancer. BPH causes urinary difficulty but not bone pain or weight loss."},{"q":"A client asks why osteoporosis is often found only after a fracture. Based on the slides, the nurse explains that bone loss:","o":["Occurs silently and progressively","Always causes severe pain early","Only occurs in men","Is always visible on inspection"],"a":0,"ref":"Week 11 Ch 24 · Slide 28","why":"The slide states bone loss occurs silently and progressively, so the first sign is often a fracture of the spine, wrist or hip."},{"q":"At the end of a health history interview, which statement by the nurse best fits the summary and closing phase?","o":["\"Let me tell you why I am here and how long this will take.\"","\"Tell me about the reason you came in today.\"","\"Is there anything else you are concerned about or would like to ask?\"","\"I reviewed your chart before coming in to see you.\""],"a":2,"ref":"Week 1 Ch 1-4 · Slides 16, 23","why":"The closing phase summarizes, validates problems and goals, and asks whether the client has other concerns or questions. Explaining the purpose belongs to the introductory phase."},{"q":"To assess the right middle lobe, where should the nurse auscultate?","o":["Over the posterior chest near T3","Over the right anterior chest between about the 4th and 6th ribs","Over the left anterior chest below the clavicle","Over the posterior chest at the level of T10"],"a":1,"ref":"Week 4 Ch 19-20 · Slides 8-9","why":"The right lung has three lobes, and the right middle lobe lies anteriorly and laterally below the horizontal fissure at the 4th rib. Posteriorly the nurse hears mostly the upper and lower lobes."},{"q":"A client says, \"Only women with a family history of breast cancer need to worry about it.\" What is the nurse's best response?","o":["\"Anyone can develop breast cancer; only about 5% to 10% of cases are thought to be hereditary.\"","\"That's correct; breast cancer is almost always inherited.\"","\"Only clients with the BRCA genes need to report breast changes.\"","\"Breast cancer is rare, so routine screening is not needed.\""],"a":0,"ref":"Week 4 Ch 19-20 · Slide 38","why":"The slides teach that all individuals can develop breast cancer and only 5% to 10% of cases are thought to be hereditary. Clients should report any change in breast size, shape or consistency regardless of family history."},{"q":"During the confrontation test, the client covers the left eye. What does the nurse do?","o":["Covers own left eye and stands 20 feet away","Keeps both eyes open and stands behind the client","Shines a penlight into the uncovered eye","Covers own right eye and sits about 2 feet away at eye level"],"a":3,"ref":"Week 8 Ch 15-18 · Slide 24","why":"The nurse sits about 2 ft away at eye level and covers the opposite eye (right) so the two uncovered eyes face each other. 20 feet is for the Snellen chart."},{"q":"What makes a synovial joint, such as the knee, able to move smoothly?","o":["It is held fixed by fibrous tissue","It has a space between the bones filled with synovial fluid that lubricates movement","It has no space between the bones","It is joined by cartilage only"],"a":1,"ref":"Week 11 Ch 24 · Slide 10","why":"Synovial joints contain a fluid-filled space that provides lubrication. Fibrous joints such as skull sutures are immovable."},{"q":"A client who is anxious about surgery is breathing deeply and rapidly. Which term describes this respiratory finding?","o":["Apnea","Hypoventilation","Hyperventilation","Bradypnea"],"a":2,"ref":"Week 2 Ch 5, 8, 9, 11 · Slide 21","why":"Hyperventilation is deep, rapid breathing. Hypoventilation is the opposite, slow and shallow breathing."},{"q":"A client says, \"I just can't sleep anymore.\" The nurse responds, \"You are having trouble sleeping?\" Which communication technique is the nurse using?","o":["Inferring","Rephrasing","Providing information","Laundry list"],"a":1,"ref":"Week 1 Ch 1-4 · Slide 19","why":"Rephrasing restates the client's message to check that the nurse understood it. Inferring would go beyond the words to draw a conclusion about their meaning."},{"q":"A client with peptic ulcer disease reports burning pain that is worse on an empty stomach, fatigue, nausea, and vomit that looks like coffee grounds. Which finding is the priority to report?","o":["Coffee-ground emesis","Fatigue","Nausea","Pain worse on an empty stomach"],"a":0,"ref":"Week 7 Ch 13 & 23 · Slide 40","why":"Coffee-ground emesis points to GI bleeding, which is the most serious finding. The other symptoms are typical of PUD but do not signal bleeding."},{"q":"While inspecting the anterior chest, the nurse sees a strong lifting movement over the precordium. How should this finding be interpreted?","o":["A normal apical impulse","Expected movement from breathing","A heave, which is abnormal","A jugular venous pulse"],"a":2,"ref":"Week 5 Ch 21-22 · Slide 17","why":"Visible pulsations, lifts (slight movement) and heaves (strong movement) on the anterior chest are abnormal. The normal apical impulse is a small, localized pulse at the 5th ICS, not a strong heave."},{"q":"A nurse palpates a client's pedal pulse and finds it weak and diminished. How should the nurse document the amplitude?","o":["0","1+","2+","3+"],"a":1,"ref":"Week 2 Ch 5, 8, 9, 11 · Slide 18","why":"On the amplitude scale, 1+ is weak or diminished. 2+ is normal, 3+ is strong and 0 is absent."},{"q":"During a breast examination, the nurse notes a small, pigmented, nipple-like spot below the left breast along the milk line, with no discharge. How should the nurse interpret this?","o":["Gynecomastia","Paget disease of the breast","A sign of metastatic breast disease","A supernumerary nipple, a normal variation"],"a":3,"ref":"Week 4 Ch 19-20 · Slides 26, 31","why":"Supernumerary nipples can remain along the milk line and are a normal finding. Paget disease appears as red, scaly, crusty areas on the areola."},{"q":"After lymph is filtered by the lymph nodes, where does the fluid go to re-enter the venous system?","o":["Into the right lymphatic duct or the thoracic duct","Into the pulmonary veins","Directly into the left ventricle","Into the capillary beds of the skin"],"a":0,"ref":"Week 5 Ch 21-22 · Slide 31","why":"Filtered lymph travels to either the right lymphatic duct or the thoracic duct, which return it to the venous system. Lymph does not enter the heart chambers or pulmonary veins directly."},{"q":"In the Rinne test, which result points to CONDUCTIVE hearing loss?","o":["Air conduction is heard longer than bone conduction","The client sways with eyes closed","The sound lateralizes to the good ear","Bone conduction is heard longer than, or as long as, air conduction"],"a":3,"ref":"Week 8 Ch 15-18 · Slide 42","why":"With conductive loss, BC is heard longer than or equal to AC. AC longer than BC is the normal Rinne result."},{"q":"A clinic wants clients to answer violence screening questions on a tablet. According to the slides, this is:","o":["Not allowed, because screening must be oral","Only allowed for children","Acceptable, because screening may be oral, written or computer-generated","Allowed only after a police report is filed"],"a":2,"ref":"Week 10 Ch 10 · Slide 12","why":"The slide states screening may be done orally, in writing, or through computer-generated questions. Limiting it to oral screening is not supported."},{"q":"A client's upper arm circumference measures 30 cm. Based on the slides, about how wide should the blood pressure cuff bladder be?","o":["6 cm","12 cm","24 cm","30 cm"],"a":1,"ref":"Week 2 Ch 5, 8, 9, 11 · Slides 24-25","why":"Cuff width should be 40% of arm circumference: 0.40 x 30 cm = 12 cm. 24 cm is 80% of circumference, which is how much of the arm the bladder length should encircle, not its width."},{"q":"Which statement best describes what the diaphragm does during inhalation?","o":["It presses the abdominal organs downward and forward","It rises and recoils to its resting position","It relaxes while the internal intercostals pull the ribs down","It stays still while only the ribs move"],"a":0,"ref":"Week 4 Ch 19-20 · Slide 10","why":"During inhalation the diaphragm contracts and presses the abdominal organs down and forward, enlarging the chest. Rising and recoiling to rest is what it does during exhalation."},{"q":"During the ankle and foot exam, the nurse asks the client to rotate the foot outward. According to the slides, this is:","o":["Inversion","Plantar flexion","Abduction","Dorsiflexion"],"a":2,"ref":"Week 11 Ch 24 · Slide 27","why":"The slide lists rotating the foot outward as abduction and inward as adduction. Turning the sole outward is eversion, not abduction."},{"q":"A client's legs swell by evening and the client has varicose veins. Which explanation best describes chronic venous insufficiency?","o":["Plaque narrows the arteries and reduces oxygen delivery to the legs","The left ventricle pumps blood into the veins under high pressure","The lymph nodes in the groin trap too much fluid","Damaged, weak vein valves let blood flow backward and pool in the legs and feet"],"a":3,"ref":"Week 5 Ch 21-22 · Slides 28, 33","why":"In venous insufficiency, damaged valves allow blood to flow backward and pool instead of returning to the heart. Plaque narrowing arteries describes arterial insufficiency (PAD)."},{"q":"For the cardinal fields of gaze test, how does the nurse hold and move the object?","o":["About 12 inches from the face, moved through the six cardinal positions in a clockwise direction","About 2 feet away, moved straight toward the nose","About 20 feet away on a chart","Touching the client's nose, then moved to the ear"],"a":0,"ref":"Week 8 Ch 15-18 · Slide 25","why":"The object is held about 12 in from the face and moved clockwise through the six cardinal positions. Moving toward the nose tests accommodation."},{"q":"Which action by a student shows correct stethoscope use before auscultating a client?","o":["Using the smaller circle to hear high-pitched lung sounds","Listening through the client's gown to preserve modesty","Pressing the bell firmly to hear low-pitched sounds","Angling the earpieces toward the nose and warming the diaphragm and bell"],"a":3,"ref":"Week 1 Ch 1-4 · Slide 40","why":"Earpieces angle toward the nose and the diaphragm and bell are warmed first; the body part is exposed, not covered. The bell (smaller circle) is used lightly for low-pitched sounds."},{"q":"A nurse teaches a client about medical asepsis at home. Which client statement shows understanding?","o":["\"I'll thaw raw chicken on the counter and use the same cutting board for salad.\"","\"Unpasteurized milk is fine as long as it is cold.\"","\"I'll keep my refrigerator at 40°F or below and use my own toothbrush and razor.\"","\"I only need to wash fruits and vegetables if they look dirty.\""],"a":2,"ref":"Week 1 Funds Ch 25 · Slide 28","why":"The teaching includes keeping food refrigerated at 40°F (4°C) or below and using individual care items rather than sharing. Reusing a cutting board after raw poultry without washing spreads pathogens."},{"q":"A runner is sweating heavily during a race on a hot day. Which glands are mainly producing this watery sweat to cool the body?","o":["Apocrine glands","Eccrine glands","Sebaceous glands","Lymph glands"],"a":1,"ref":"Week 4 Ch 14 · Slides 6-7","why":"Eccrine glands produce watery sweat over the entire skin for thermoregulation. Apocrine glands secrete thicker, fatty sweat into hair follicles of the axillae, perineum and areolae and cause body odor."},{"q":"A nurse needs to palpate a deep abdominal organ covered by thick muscle. Which technique is correct?","o":["Place the nondominant hand on top of the dominant hand and depress 2.5 to 5 cm","Use the dorsal surface of one hand and press 1 to 2 cm","Use the dominant hand alone and depress the skin less than 1 cm","Tap the area with the finger pads to produce sound waves"],"a":0,"ref":"Week 1 Ch 1-4 · Slide 36","why":"Deep palpation places the nondominant hand over the dominant hand and depresses 2.5 to 5 cm for deep structures. Under 1 cm is light palpation, used for surface findings."},{"q":"An unconscious client's head is arched back with the back hyperextended, and the arms and legs are extended. This is:","o":["Decorticate posturing","Decerebrate posturing","Parkinsonian posture","Spastic hemiparesis"],"a":1,"ref":"Week 9 Ch 6 & 25 · Slide 36","why":"Decerebrate posturing is extension of the arms and legs with the head and back arched. In decorticate posturing the arms are drawn in toward the core."},{"q":"How does the nurse test the SENSORY part of CN V (Trigeminal)?","o":["Asks the client to identify a scent with one nostril blocked","Asks the client to clench the teeth while palpating the jaw muscles","With the client's eyes closed, touches the forehead, cheeks and chin with the sharp or dull end of a paper clip","Asks the client to smile and puff out the cheeks"],"a":2,"ref":"Week 9 Ch 6 & 25 · Slide 27","why":"CN V sensory testing uses sharp and dull touch on the forehead, cheeks and chin with eyes closed. Clenching the teeth tests the MOTOR part of CN V."},{"q":"Four days after an indwelling urinary catheter was inserted in the hospital, a client develops a urinary tract infection. Which healthcare-associated infection is this?","o":["Central line-associated bloodstream infection (CLABSI)","Clostridioides difficile infection","Surgical site infection (SSI)","Catheter-associated urinary tract infection (CAUTI)"],"a":3,"ref":"Week 1 Funds Ch 25 · Slide 20","why":"A UTI linked to an indwelling urinary catheter acquired in the hospital is a CAUTI. CLABSI involves a central line and the bloodstream, not the urinary tract."},{"q":"A client with a severe brain injury has a significantly disorganized breathing pattern with irregular and varying depths of respiration. Which pattern is this, and what does it indicate?","o":["Kussmaul respirations, a response to diabetic ketoacidosis","Air trapping from chronic obstructive pulmonary disease","Ataxic respirations, a more extreme form of Biot respirations indicating respiratory compromise","Tachypnea, a normal response to fever"],"a":2,"ref":"Week 4 Ch 19-20 · Slide 17","why":"Ataxic breathing is significantly disorganized with irregular, varying depths and indicates respiratory compromise. Kussmaul breathing is regular, rapid, deep and labored."},{"q":"On palpation, a client's testes are ovoid, equal in size, smooth, firm, rubbery and mobile, and the client says they are a bit tender to pressure. How should the nurse document this?","o":["Possible testicular torsion","Normal testes","Suspected cryptorchidism","Possible testicular cancer"],"a":1,"ref":"Week 7 Ch 26 & 27 · Slide 10","why":"Normal testes are smooth, firm, rubbery, mobile and rather tender to pressure. A painless nodule, not mild tenderness, is the finding that suggests cancer."},{"q":"Which is an appropriate client goal in the planning step for infection prevention and control?","o":["The nurse will place the client in airborne isolation.","The nurse will wear gloves for all client contact.","The client will receive antibiotics for every fever.","The client will demonstrate effective hand hygiene."],"a":3,"ref":"Week 1 Funds Ch 25 · Slide 15","why":"Planning goals are client outcomes such as demonstrating effective hand hygiene or identifying signs of infection. Statements about what the nurse will do are interventions, not client goals."},{"q":"Which statement by a nursing student shows correct understanding of medical asepsis?","o":["\"Medical asepsis reduces the number and transfer of pathogens, such as through hand hygiene and gloves.\"","\"Medical asepsis is needed only when inserting a urinary catheter.\"","\"Medical asepsis keeps an area completely free of all microorganisms.\"","\"Medical asepsis is another name for sterile technique.\""],"a":0,"ref":"Week 1 Funds Ch 25 · Slide 17","why":"Medical asepsis (clean technique) reduces the number and transfer of pathogens. Keeping objects free of all microorganisms is surgical asepsis (sterile technique)."},{"q":"A client has a chronic cough, hoarseness, a sore throat and asthma that has been getting worse. Which digestive condition may be behind these symptoms?","o":["Peptic ulcer disease","Gastroesophageal reflux disease","Appendicitis","Cholecystitis"],"a":1,"ref":"Week 7 Ch 13 & 23 · Slide 43","why":"GERD can cause chronic cough, hoarseness, sore throat and a lump sensation, and may worsen asthma. PUD causes gnawing abdominal pain, not airway symptoms."},{"q":"A nurse on a cardiac unit uses a form that focuses only on the cardiovascular system for a client's specific problem. Which type of assessment form is this?","o":["Initial assessment form","Flowchart for frequent reassessment","Admission database","Focused or specialty area assessment form"],"a":3,"ref":"Week 1 Ch 1-4 · Slide 50","why":"Focused or specialty forms concentrate on one major body area for specific problems. The initial form (admission database) covers the whole client at entry."},{"q":"Asking the client to place the hands behind the back tests which shoulder movement?","o":["Internal rotation","External rotation","Abduction","Hyperextension"],"a":0,"ref":"Week 11 Ch 24 · Slide 21","why":"Hands behind the back is internal rotation. Hands behind the head with elbows flexed is external rotation."},{"q":"A client has a solid, deep mass in the subcutaneous tissue that measures 3 cm. Which primary lesion does this size match?","o":["Papule","Nodule","Tumor","Plaque"],"a":2,"ref":"Week 4 Ch 14 · Slide 26","why":"A tumor is a deep solid mass larger than 2 cm. A nodule is firm and deep but measures 0.5 to 2 cm."},{"q":"A nurse is giving a verbal handoff report at shift change. Which action best helps prevent communication errors?","o":["Leaving a recorded voicemail summary for the oncoming nurse","Giving report from memory without any written documentation","Communicating face to face and allowing the oncoming nurse to ask questions","Keeping the report short by skipping the background information"],"a":2,"ref":"Week 1 Ch 1-4 · Slide 51","why":"The guidelines are to communicate face to face, allow questions, provide documentation and validate received information. A voicemail allows no questions and no validation."},{"q":"A visitor collapses in the hallway and is not responding. Which approach to assessment is appropriate?","o":["Obtain a complete health history before examining the client","Complete the nursing admission database","Begin a head-to-toe examination starting with inspection of the skin","Perform a rapid assessment focused on life-threatening problems"],"a":3,"ref":"Week 1 Ch 1-4 · Slide 12","why":"An emergency assessment is rapid, aimed at prompt treatment, with preventing death as the only concern. A full history or head-to-toe exam would waste critical time."},{"q":"During a skin assessment, which mole finding should the nurse refer for follow-up?","o":["A mole with jagged, notched borders and more than one color","A round mole with even borders that has been the same for years","A small, single-colored mole with matching halves","A flat freckle on the cheek after sun exposure"],"a":0,"ref":"Week 4 Ch 14 · Slide 34","why":"Irregular borders (B) and multiple colors (C) are warning signs on the ABCDE checklist for melanoma. A symmetric, even, single-colored, unchanging mole is an ordinary mole."},{"q":"Using the bell of the stethoscope over the abdominal aorta, the nurse hears a low-pitched, murmur-like sound. What should the nurse do?","o":["Document normoactive bowel sounds","Document it as a bruit, an abnormal vascular sound that needs follow-up","Percuss the area to confirm tympany","Record expected borborygmus"],"a":1,"ref":"Week 7 Ch 13 & 23 · Slide 31","why":"A low-pitched, murmur-like sound over an artery is a bruit, which is abnormal. Bowel sounds are clicks and gurgles heard with the diaphragm."},{"q":"The nurse sees ripple-like waves moving across the abdomen from the left upper quadrant toward the right lower quadrant. How should this be interpreted?","o":["Normal striae","Normal aortic pulsation","Increased peristaltic waves, an abnormal finding to report","Expected abdominal contour"],"a":2,"ref":"Week 7 Ch 13 & 23 · Slide 28","why":"Increased peristaltic waves moving LUQ to RLQ are listed as abnormal. Aortic pulsation is a slight beat in the epigastrium, not a moving ripple."},{"q":"To test lateral bending of the cervical spine, the nurse asks the client to:","o":["Touch the chin to the chest","Turn the head to the right and left","Look up at the ceiling","Touch each ear to the shoulder on the same side"],"a":3,"ref":"Week 11 Ch 24 · Slide 18","why":"Lateral bending is ear to shoulder on the same side. Turning the head right and left tests rotation; chin to chest is flexion."},{"q":"A client who did not finish high school scores 22 on the SLUMS exam. How is this score interpreted?","o":["Normal","Mild neurocognitive disorder","Dementia","Cannot be scored without a high school education"],"a":1,"ref":"Week 9 Ch 6 & 25 · Slide 25","why":"For less than high school education, 20 to 24 is mild neurocognitive disorder. With a high school education, 22 would also fall in that range (21 to 26)."},{"q":"Where should the nurse palpate the popliteal pulse?","o":["Behind the knee","On the great toe side of the top of the foot","Behind the medial malleolus","Just under the inguinal ligament"],"a":0,"ref":"Week 5 Ch 21-22 · Slide 25","why":"The popliteal pulse is palpated behind the knee. The femoral pulse is under the inguinal ligament, and the posterior tibial is behind the medial malleolus."},{"q":"What are the functions of the paranasal sinuses listed on the slides?","o":["Produce saliva and begin digestion","Decrease the weight of the skull and act as resonance chambers during speech","House the receptors for smell","Equalize pressure in the middle ear"],"a":1,"ref":"Week 8 Ch 15-18 · Slide 47","why":"The sinuses lighten the skull and act as resonance chambers for speech. Smell receptors (CN I) are in the upper nasal cavity, and the eustachian tube serves the middle ear."},{"q":"On a nutritional assessment, a client's hemoglobin is low. According to the slides, this may indicate:","o":["Anemia or a nutritional disorder","A risk factor for heart disease from high fat intake","Overhydration only","A normal, expected result"],"a":0,"ref":"Week 7 Ch 13 & 23 · Slide 13","why":"Low hemoglobin or protein levels may indicate anemia or nutritional disorders. High cholesterol and triglycerides are the values linked to risk factors."},{"q":"During the general survey, the nurse notes that a 45-year-old client looks much older than the stated age. Which general survey component does this observation address?","o":["Level of consciousness","Physical development and body build","Apparent age compared to reported age","Posture and gait"],"a":2,"ref":"Week 2 Ch 5, 8, 9, 11 · Slide 13","why":"Comparing apparent age with reported age is its own component of the general survey and can hint at chronic illness or hard living. Body build describes size and development, not apparent age."},{"q":"Which traumatic brain injury prevention area best addresses the risk of adults over 65?","o":["Protective sports equipment","Child safety","Vehicle safety","Fall prevention"],"a":3,"ref":"Week 8 Ch 15-18 · Slide 18","why":"Adults over 65 are a high-risk group, and fall prevention is the listed prevention area that fits them best. Child safety targets the newborn to 4 group."},{"q":"A client has an old appendectomy scar and a recent surgical incision. Which finding needs follow-up?","o":["The new incision is red, inflamed and not healing","The old scar is minimally raised","The old scar is pale and smooth","Both scars are free of rash"],"a":0,"ref":"Week 7 Ch 13 & 23 · Slide 28","why":"Nonhealing wounds, redness and inflammation are abnormal. Pale, smooth, minimally raised old scars are normal."},{"q":"When the nurse touches the posterior pharynx with a tongue depressor, the client has no gag reflex. Which cranial nerves does this finding involve?","o":["CN V and VII","CN XI and XII","CN III and IV","CN IX and X"],"a":3,"ref":"Week 9 Ch 6 & 25 · Slide 28","why":"The gag reflex is tested with CN IX (Glossopharyngeal) and CN X (Vagus). CN XI and XII cover the shoulders, neck and tongue."},{"q":"A client who works in a loud factory says, \"I hear a constant ringing in my ears.\" The nurse documents this as:","o":["Vertigo","Otitis media","Tinnitus","Cerumen impaction"],"a":2,"ref":"Week 8 Ch 15-18 · Slide 37","why":"Ringing in the ears is tinnitus. Vertigo is a spinning sensation linked to the inner ear."},{"q":"During the whisper test, the client cannot repeat \"football\" the first time but repeats it correctly on the second try. How should the nurse interpret this?","o":["Hearing loss, because the first try failed","No hearing loss shown, since the client repeated the word within 2 tries","The test is invalid","Conductive hearing loss in that ear"],"a":1,"ref":"Week 8 Ch 15-18 · Slide 41","why":"The whisper test is abnormal only when the client cannot repeat the word after 2 tries. Repeating it on the second try is within normal."},{"q":"Which client statement shows correct understanding of breast self-examination?","o":["\"I only need to look in the mirror; feeling the breast is not necessary.\"","\"I'll lie down with a small pillow under my head and my right arm under my head, then feel my right breast with my left finger pads.\"","\"I'll skip the area under my armpit because it is not breast tissue.\"","\"I'll use my palm and press lightly only over the nipple.\""],"a":1,"ref":"Week 4 Ch 19-20 · Slide 37","why":"Step 3 of BSE is lying down with the arm under the head and using the opposite hand's finger pads over the whole breast with varying pressure. The steps also include feeling under the armpit."},{"q":"A client with a viral upper respiratory infection asks the nurse for antibiotics. Which response by the nurse is accurate?","o":["\"Viral infections are treated with antiparasitic medications.\"","\"Antibiotics will clear the virus within a few days.\"","\"You will need an antifungal medication instead.\"","\"Antibiotics do not treat viruses, though some antivirals can shorten certain viral infections.\""],"a":3,"ref":"Week 1 Funds Ch 25 · Slide 4","why":"The slides state antibiotics do not treat viruses and some antivirals decrease the severity and duration of viral infections. Antifungals and antiparasitics treat fungi and parasites."},{"q":"A client is difficult to arouse and needs vigorous shaking or shouting, and constant stimulation, to cooperate. This level of consciousness is:","o":["Obtunded","Stuporous","Lethargic","Comatose"],"a":0,"ref":"Week 9 Ch 6 & 25 · Slide 21","why":"Obtunded clients need vigorous shaking or shouting and constant stimulation. Stuporous clients respond ONLY to vigorous shaking or painful stimuli."},{"q":"Which item is specifically asked about in the PAST health history for the head and neck?","o":["How often the client flosses","Last eye exam","Radiation to the neck or chest","24-hour diet recall"],"a":2,"ref":"Week 8 Ch 15-18 · Slide 10","why":"Past history for the head and neck covers previous problems, surgeries, thyroid issues and radiation to the neck or chest. The other items belong to other histories."},{"q":"A client is on contact precautions for norovirus. Which action by a nurse needs correction?","o":["Wearing a gown and gloves when providing care","Limiting the client's movement out of the room","Carrying the unit's shared stethoscope from room to room without cleaning it","Keeping a dedicated blood pressure cuff in the client's room"],"a":2,"ref":"Week 1 Funds Ch 25 · Slide 27","why":"Contact precautions require supplies and equipment for one client only, cleaned and disinfected before reuse. A shared stethoscope moved between rooms can carry the organism to other clients."},{"q":"Which vessel is NOT one of the great vessels of the heart?","o":["Carotid artery","Pulmonary artery","Aorta","Superior vena cava"],"a":0,"ref":"Week 5 Ch 21-22 · Slide 6","why":"The great vessels are the superior and inferior vena cava, pulmonary artery, pulmonary veins and aorta. The carotid artery is a neck vessel."},{"q":"Which statement about the HITS screening tool is accurate?","o":["It is only for pregnant women","It can be given to both women and men","It is only for clients over 65","It is a calendar with 20 yes/no questions"],"a":1,"ref":"Week 10 Ch 10 · Slide 13","why":"HITS can be administered to both women and men. The calendar with 20 yes/no questions is the Danger Assessment."},{"q":"What is the normal liver span when percussed at the midsternal line?","o":["6 to 12 cm","4 to 8 cm","1 to 2 cm","10 to 15 cm"],"a":1,"ref":"Week 7 Ch 13 & 23 · Slide 33","why":"At the midsternal line the normal liver span is 4 to 8 cm. 6 to 12 cm is the normal span at the midclavicular line."},{"q":"How does the nurse perform DEEP palpation of the abdomen?","o":["With the ulnar edge of the hand, tapping each quadrant","With the fingertips, compressing about 1 cm in a dipping motion","Starting over the area the client says hurts most","With the palmar surface of the fingers, using two hands to compress to about 5 to 6 cm"],"a":3,"ref":"Week 7 Ch 13 & 23 · Slide 34","why":"Deep palpation uses the palmar surface of the fingers and two hands to a depth of 5 to 6 cm. Fingertips to 1 cm is light palpation."},{"q":"During a female exam, the nurse sees part of the rectum, covered by vaginal mucosa, protruding into the vagina. This is a:","o":["Cystocele","Uterine prolapse","Rectocele","Hemorrhoid"],"a":2,"ref":"Week 7 Ch 26 & 27 · Slide 22","why":"A rectocele is the rectum covered by vaginal mucosa protruding into the vagina. A cystocele is the bladder doing the same."},{"q":"Which family history item is part of the neurologic health history on the slides?","o":["Gout","Hemorrhoids","Peptic ulcer disease","Huntington disease"],"a":3,"ref":"Week 9 Ch 6 & 25 · Slide 18","why":"Neuro family history asks about high blood pressure, stroke, Alzheimer disease, dementia, epilepsy, brain cancer and Huntington disease. Gout belongs to the musculoskeletal history."},{"q":"What is the role of the capillaries in the peripheral vascular system?","o":["They connect arterioles and venules and maintain balance between the vascular and interstitial spaces","They carry oxygenated blood from the left ventricle under high pressure","They return blood to the heart through the vena cava using one-way valves","They filter lymph to destroy microorganisms"],"a":0,"ref":"Week 5 Ch 21-22 · Slide 30","why":"Capillaries link arterioles and venules and keep the vascular and interstitial spaces in equilibrium through fluid exchange. Filtering lymph is the job of the lymph nodes."},{"q":"Which family history finding is relevant to a male genitalia, prostate and rectal assessment?","o":["A sister with seasonal allergies","A cousin with asthma","A grandmother with cataracts","A father who had colon polyps"],"a":3,"ref":"Week 7 Ch 26 & 27 · Slide 5","why":"The family history asks about polyps and colon, rectal, testicular or prostate cancer. The other conditions are not part of this history."},{"q":"A 78-year-old woman notices coarse dark hairs growing on her chin. How should the nurse interpret this finding?","o":["An expected age-related change involving terminal hair growth","A sign of arterial insufficiency","An early sign of skin cancer","Vellus hair growth caused by poor hygiene"],"a":0,"ref":"Week 4 Ch 14 · Slides 8, 21","why":"The slides list terminal hair growth on the chin of older women among expected age-related changes. Vellus hair is short, pale and fine, not coarse and dark."},{"q":"During a skin assessment, the nurse sees several round, circular marks on a client's back. The client explains that a family member placed heated glass jars on the skin to treat a cold. What is the nurse's best action?","o":["Report the marks immediately as signs of abuse","Recognize this as cupping, a culture-based treatment, and ask about it without judgment","Tell the client the practice is harmful and must stop","Document the marks as coining from rubbing a coin on the skin"],"a":1,"ref":"Week 2 Ch 5, 8, 9, 11 · Slides 37-38","why":"Cupping uses heated glass jars on the skin; recognizing it avoids mislabeling a cultural practice. Coining involves rubbing ointment into the skin with a spoon or coin, which is a different treatment."},{"q":"A child with chickenpox has many tiny, raised, serous-filled lesions smaller than 0.5 cm. Which primary lesion is this?","o":["Bulla","Pustule","Vesicle","Wheal"],"a":2,"ref":"Week 4 Ch 14 · Slide 25","why":"A vesicle is an elevated, serous-filled lesion under 0.5 cm, as seen in chickenpox. A bulla is the same type of lesion but larger than 0.5 cm."},{"q":"Which assessment purpose can the nurse accomplish with percussion?","o":["Measuring skin moisture","Hearing bowel sounds","Eliciting reflexes","Observing the client's gait"],"a":2,"ref":"Week 1 Ch 1-4 · Slide 37","why":"Percussion uses are eliciting pain, determining location, size, shape and density, detecting masses, and eliciting reflexes. Bowel sounds are heard by auscultation, and moisture is felt by palpation."},{"q":"A client has a solid, round, coin-shaped skin lesion. Which configuration should the nurse document?","o":["Linear","Nummular","Confluent","Annular"],"a":1,"ref":"Week 4 Ch 14 · Slide 32","why":"Nummular means coin-shaped, a solid round patch. Annular lesions are ring-shaped with central clearing, like a donut, rather than solid."},{"q":"A client is visibly nervous about being examined. Which approach is best when beginning the physical examination?","o":["Begin with less intrusive procedures and describe each step as it is done","Perform the exam quietly so the client is not distracted","Approach the client from the left side and have them change positions without explanation","Start with the most uncomfortable procedure so it is finished early"],"a":0,"ref":"Week 1 Ch 1-4 · Slide 30","why":"The slides direct the nurse to explain the exam throughout and begin with less intrusive procedures. They also say to approach from the right side and to explain why position changes are needed."},{"q":"The nurse asks, \"What would you do if you were driving and the police were behind you with lights and sirens?\" Which cognitive ability is being assessed?","o":["Abstract reasoning","Remote memory","Concentration","Judgment"],"a":3,"ref":"Week 9 Ch 6 & 25 · Slide 23","why":"This scenario question assesses judgment. Abstract reasoning is tested with a question like how an apple and an orange are alike and different."},{"q":"When percussing the spleen, where does the nurse begin?","o":["At the right lower quadrant in the midclavicular line, moving upward","Over the twelfth rib with blunt percussion","Posterior to the left midaxillary line, moving downward from resonance to dullness","At the umbilicus, moving to the left"],"a":2,"ref":"Week 7 Ch 13 & 23 · Slide 33","why":"The spleen is percussed posterior to the left MAL moving down from resonance to dullness; it is normally about 7 cm wide. Blunt percussion over the twelfth rib checks the kidneys at the CVA."},{"q":"A client with pancreatitis reports pain at the top of the left shoulder. The nurse recognizes this as:","o":["Parietal pain localized over the pancreas","A normal musculoskeletal finding","Visceral pain from the bladder","Referred pain from the pancreas or spleen"],"a":3,"ref":"Week 7 Ch 13 & 23 · Slide 26","why":"The referred pain diagram shows pain from the pancreas or spleen felt at the shoulder area. Parietal pain stays localized at its source."},{"q":"According to the slides, which tool can traffickers use to recruit and control victims?","o":["Digital technology","Only face-to-face contact","Only written contracts","Only family members"],"a":0,"ref":"Week 10 Ch 10 · Slide 10","why":"The slide notes the use of digital technology for recruitment and control. Trafficking is exploitation through force, fraud or coercion and is not limited to in-person contact."},{"q":"Which nurse behavior best reflects the critical thinking criteria for making clinical judgments?","o":["Deciding on the client's problem from a first impression to save time","Reflecting on thoughts and using rationale and research before reaching a judgment","Ignoring environmental influences because they are outside nursing","Relying only on what other staff members believe about the client"],"a":1,"ref":"Week 2 Ch 5, 8, 9, 11 · Slide 6","why":"The criteria include keeping an open mind, using rationale and research, and reflecting before judging. The nurse should also be aware of others' influence rather than relying on it."},{"q":"A client's skin and sclera have a yellow tint. Which term should the nurse use to document the skin color?","o":["Pallor","Cyanosis","Jaundice","Erythema"],"a":2,"ref":"Week 4 Ch 14 · Slide 16","why":"Jaundice is the yellow abnormal color. Erythema is red, pallor is pale and cyanosis is blue."},{"q":"A client is newly diagnosed with hypothyroidism. Which finding would the nurse expect?","o":["Racing heart and palpitations","Exophthalmos","Insomnia","Slow heart rate"],"a":3,"ref":"Week 8 Ch 15-18 · Slides 15-16","why":"In hypothyroidism everything slows down, including the heart rate. Palpitations, exophthalmos and insomnia are hyperthyroid findings."},{"q":"A 50-year-old warehouse worker who lifts heavy boxes, eats little fiber, and sits on the toilet for long periods asks how to prevent hemorrhoids. Which teaching best fits the slides?","o":["Increase fiber, avoid straining, and avoid sitting on the toilet for long periods","Limit fluids so stools are firmer","Avoid all exercise","Strain harder to finish bowel movements quickly"],"a":0,"ref":"Week 7 Ch 26 & 27 · Slide 24","why":"Straining, prolonged toilet sitting, low-fiber diet and heavy lifting raise pressure in the hemorrhoidal venous plexus. Firmer stools and more straining would worsen the risk."},{"q":"Which client has the MOST risk factors for cervical cancer listed on the slides?","o":["A 30-year-old nonsmoker with no history of HPV","A client who smokes, had a chlamydia infection, and was 19 at her first full-term pregnancy","A 40-year-old who had her first child at 28","A 25-year-old with a diet high in fruits and vegetables"],"a":1,"ref":"Week 7 Ch 26 & 27 · Slide 25","why":"Smoking, chlamydia and being younger than 20 at first full-term pregnancy are all listed risks. A diet high in fruits and vegetables is protective, not a risk."},{"q":"A 70-year-old man has a hard, irregularly shaped nodule beneath the areola of one breast. What is the nurse's best interpretation?","o":["An abnormal finding that needs follow-up","Gynecomastia, which is always expected with aging","Normal male breast tissue that needs no action","A fibroadenoma, which is benign in men"],"a":0,"ref":"Week 4 Ch 19-20 · Slide 36","why":"The slides list irregularly shaped, hard nodules in the male breast as abnormal. Gynecomastia is a smooth, firm, movable disc of glandular tissue, not a hard irregular nodule."},{"q":"A client has an irregular rhythm. The nurse counts an apical rate of 96 beats/min and a radial rate of 84 beats/min. What is the pulse deficit?","o":["12 beats/min","84 beats/min","90 beats/min","180 beats/min"],"a":0,"ref":"Week 5 Ch 21-22 · Slide 18","why":"With an irregular rhythm, the nurse compares apical and radial rates; the deficit is the difference, 96 - 84 = 12. Averaging or adding the rates does not give the deficit."},{"q":"With the client supine, the nurse asks the client to bend the knee and turn the leg inward. This tests which hip movement?","o":["Abduction","Adduction","Extension","Internal rotation"],"a":3,"ref":"Week 11 Ch 24 · Slide 25","why":"Bending the knee and turning the leg inward is internal rotation of the hip. Moving the extended leg toward the midline is adduction."},{"q":"The nurse palpates a few centimeters behind the tip of the mandible. Which lymph node is being assessed?","o":["Tonsillar","Submental","Submandibular","Preauricular"],"a":1,"ref":"Week 8 Ch 15-18 · Slide 14","why":"Submental nodes are a few centimeters behind the tip of the mandible. Submandibular nodes are on the medial border of the mandible."},{"q":"The nurse uses a blunt instrument to write a number on the palm of the client's hand and asks the client to name it with eyes closed. This tests:","o":["Light touch","Stereognosis","Graphesthesia","Proprioception"],"a":2,"ref":"Week 9 Ch 6 & 25 · Slide 30","why":"Identifying a number written on the palm is graphesthesia. Stereognosis is naming an object placed in the hand."},{"q":"An older adult living with an exploitative caregiver has worsening diabetes, weight loss, and trouble sleeping. The slides list these as:","o":["Psychological effects of elder abuse","Normal changes of aging","Indicators of bullying","Physical effects of elder abuse"],"a":3,"ref":"Week 10 Ch 10 · Slide 9","why":"Nutrition issues, sleep disturbances and exacerbation of existing conditions are physical effects of elder abuse. Calling them normal aging misses the abuse."},{"q":"After falling against a table, a client has a raised, swollen, purple area on the thigh caused by a collection of blood. Which vascular lesion is this?","o":["Petechiae","Hematoma","Purpura","Ecchymosis"],"a":1,"ref":"Week 4 Ch 14 · Slide 31","why":"A hematoma is a localized collection of blood that creates an elevated ecchymosis after trauma. An ecchymosis is a flat bruise without the raised collection of blood."},{"q":"While inflating a blood pressure cuff, the nurse feels the client's radial pulse disappear at 130 mm Hg. To what pressure should the nurse inflate the cuff before deflating?","o":["130 mm Hg","140 mm Hg","160 mm Hg","200 mm Hg"],"a":2,"ref":"Week 2 Ch 5, 8, 9, 11 · Slide 24","why":"After the radial pulse disappears, the cuff is inflated an additional 30 mm Hg, so 130 + 30 = 160. Stopping at 130 risks missing the true systolic pressure."},{"q":"A nurse cannot feel a client's apical impulse with the client lying supine. What should the nurse do?","o":["Document that the apical impulse is absent","Have the client roll onto the left side and palpate again","Palpate at the 2nd intercostal space, right sternal border","Use deep bimanual palpation over the sternum"],"a":1,"ref":"Week 5 Ch 21-22 · Slide 17","why":"The apical impulse at the 5th ICS, left midclavicular line may be easier to feel in the left lateral position. The 2nd ICS right sternal border is the aortic area, not the apex."},{"q":"A stroke caused by the rupture or leakage of a blood vessel in the brain is:","o":["Ischemic","A transient ischemic attack","Hemorrhagic","Embolic"],"a":2,"ref":"Week 9 Ch 6 & 25 · Slide 37","why":"Hemorrhagic stroke is rupture or leakage of blood. Ischemic stroke, including embolic, is blockage by a clot."},{"q":"A nurse is about to irrigate a client's draining wound, and splashing is likely. The client has no known infection. Under standard precautions, what should the nurse wear?","o":["Gloves only, because the client has no known infection","No PPE, because standard precautions apply only to isolated clients","A fitted respirator and negative pressure room","Gown, gloves, mask and eye protection"],"a":3,"ref":"Week 1 Funds Ch 25 · Slide 23","why":"Standard precautions apply to all clients and call for PPE during care likely to generate splashes or sprays of body fluids. A respirator and negative pressure are airborne precautions, not standard ones."},{"q":"A child using the Wong-Baker FACES scale points to face 3, \"Hurts even more.\" Using the scale's alternative 0 to 10 coding, what score should the nurse record?","o":["3","4","6","8"],"a":2,"ref":"Week 2 Ch 5, 8, 9, 11 · Slide 31","why":"In the alternative coding each face doubles (0, 2, 4, 6, 8, 10), so face 3 equals 6. Recording 3 confuses the face number with the 0 to 10 code."},{"q":"A client reports \"seeing two of everything.\" The nurse documents this as:","o":["Diplopia","Nystagmus","Presbyopia","Myopia"],"a":0,"ref":"Week 8 Ch 15-18 · Slide 22","why":"Diplopia is double vision. Nystagmus is an oscillating eye movement seen on exam, not something the client sees."},{"q":"The nurse sees clear vesicles surrounded by a red, indurated base on the client's lip. This is most consistent with:","o":["Gingivitis","Canker sore","Thrush","Herpes simplex type 1 (cold sore)"],"a":3,"ref":"Week 8 Ch 15-18 · Slide 51","why":"Cold sores are clear vesicles on a red, indurated base. Canker sores are painful ulcers INSIDE the mouth that do not occur on the lip surface."},{"q":"After a stressful event passes, which part of the nervous system restores and maintains normal body functions?","o":["Parasympathetic nervous system","Sympathetic nervous system","Somatic nervous system","Central nervous system only"],"a":0,"ref":"Week 9 Ch 6 & 25 · Slide 16","why":"The parasympathetic system (rest and digest) restores and maintains normal function. The sympathetic system is the fight-or-flight system active during stress."},{"q":"Which technique is correct for measuring a temporal arterial temperature?","o":["Place the probe in the posterior sublingual pocket","Slide the probe from the center of the forehead to the hairline behind the ear","Insert the lubricated probe 1 inch toward the umbilicus","Pull the pinna up and back and aim toward the jaw line"],"a":1,"ref":"Week 2 Ch 5, 8, 9, 11 · Slide 16","why":"The temporal artery probe slides from the center of the forehead to the hairline behind the ear. Pulling the pinna up and back is the tympanic method."}],"sa":[],"ext":[]}};
+
+const DECK_ORDER = ["final2"];
+const LS_KEY = "nrsg106-quiz-bank-v4";
+let state = load();
+let deck = DECKS[state.deck] ? state.deck : DECK_ORDER[0];
+let keyMode = false;
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { return {}; }
+}
+function save() {
+  try { state.deck = deck; localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function ans(d) { state[d] = state[d] || {}; return state[d]; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+/* Sections for a deck: each item carries its own kind ("mc" | "sa") and a stable id */
+function sections(d) {
+  const D = DECKS[d];
+  return [
+    { key: "mc", title: "Multiple Choice", hint: "Pick one answer.", items: D.mc.map((it, i) => ({ ...it, kind: "mc", id: "mc" + i })) },
+    { key: "sa", title: "Short Answer", hint: "Let her answer out loud, reveal, then mark it.", items: D.sa.map((it, i) => ({ ...it, kind: "sa", id: "sa" + i })) },
+    { key: "ex", title: "Beyond the Slides", hint: "Outside sources — not from the class deck", ext: true, items: (D.ext || []).map((it, i) => ({ ...it, id: "ex" + i })) }
+  ];
+}
+function allItems(d) { return sections(d).flatMap(s => s.items.map(it => ({ ...it, secTitle: s.title, ext: !!s.ext }))); }
+function isRight(item, got) { return item.kind === "sa" ? got === true : got === item.a; }
+
+function refLine(item) {
+  return item.src ? `<div class="ref src">${esc(item.src)}</div>` : `<div class="ref">${esc(item.ref || "")}</div>`;
+}
+
+function renderDeckTabs() {
+  document.getElementById("decks").innerHTML = DECK_ORDER.map(d => `
+    <button class="deck-tab" role="tab" id="tab-${d}" aria-selected="${String(d === deck)}" data-deck="${d}">
+      <span class="eyebrow">${esc(DECKS[d].short)}</span>
+      <strong>${esc(DECKS[d].title.replace(/\s*\(.*\)$/, ""))}</strong>
+      <small id="count-${d}"></small>
+    </button>`).join("");
+  document.querySelectorAll(".deck-tab").forEach(t => t.addEventListener("click", () => {
+    deck = t.dataset.deck; save(); render(); window.scrollTo({ top: 0 });
+  }));
+}
+
+function render() {
+  const A = ans(deck);
+  const main = document.getElementById("quiz");
+  document.querySelectorAll(".deck-tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.deck === deck)));
+  let n = 0;
+  const parts = [];
+  const letters = "ABCD";
+
+  sections(deck).forEach(sec => {
+    if (!sec.items.length) return;
+    parts.push(`<section class="${sec.ext ? "ext" : ""}"><div class="sec-head"><h2>${sec.title}</h2><span class="hint">${sec.hint}</span><span class="sec-tally" id="tally-${sec.key}"></span></div>
+      ${sec.ext ? `<div class="ext-note"><b>Heads up:</b> the questions below were <b>not</b> taken from the class slides. They come from published nursing references on the same topics — the kind of related material that could show up on an exam. Each one names its source.</div>` : ""}</section>`);
+
+    sec.items.forEach(item => {
+      n++; const id = item.id; const got = A[id];
+      if (item.kind === "mc") {
+        const locked = got !== undefined;
+        const cls = locked ? (got === item.a ? "right" : "wrong") : "";
+        const opts = item.o.map((o, k) => {
+          let c = "opt";
+          if (locked) { if (k === item.a) c += " is-right"; else if (k === got) c += " is-wrong"; else c += " dim"; }
+          if (keyMode && k === item.a) c += " correct-key";
+          return `<button class="${c}" data-q="${id}" data-v="${k}" ${locked ? "disabled" : ""}><span class="key">${letters[k]}</span><span>${esc(o)}</span></button>`;
+        }).join("");
+        parts.push(`<div class="q ${cls} ${locked ? "locked" : ""}" id="q-${id}">
+          <div class="num">${n}</div>
+          <div class="body">
+            <p class="stem">${esc(item.q)}</p>
+            <div class="opts">${opts}</div>
+            ${locked ? verdict(got === item.a, item.why) : ""}
+            ${refLine(item)}
+          </div></div>`);
+      } else {
+        const revealed = (state.revealed && state.revealed[deck + id]) || got !== undefined;
+        const cls = got === undefined ? "" : (got ? "right" : "wrong");
+        const tag = item.ordered ? "ol" : "ul";
+        const list = `<${tag}>${item.a.map(x => `<li>${esc(x)}</li>`).join("")}</${tag}>`;
+        parts.push(`<div class="q ${cls}" id="q-${id}">
+          <div class="num">${n}</div>
+          <div class="body">
+            <p class="stem">${esc(item.q)}</p>
+            <div class="sa-row">
+              ${revealed ? "" : `<button class="btn" data-reveal="${id}">Reveal answer</button>`}
+              <div class="grade">
+                <button class="opt g-yes ${got === true ? "picked" : ""}" data-q="${id}" data-v="yes"><span class="key">✓</span><span>She got it</span></button>
+                <button class="opt g-no ${got === false ? "picked" : ""}" data-q="${id}" data-v="no"><span class="key">✕</span><span>Missed it</span></button>
+              </div>
+            </div>
+            <div class="answer" ${revealed ? "" : "hidden"}>${list}</div>
+            ${refLine(item)}
+          </div></div>`);
+      }
+    });
+  });
+
+  main.innerHTML = parts.join("");
+  main.classList.toggle("keymode", keyMode);
+  updateScore();
+  renderRounds();
+}
+
+function verdict(ok, why) {
+  return `<div class="verdict ${ok ? "ok" : "no"}"><b>${ok ? "Correct." : "Not quite."}</b>${why ? `<span class="why">${esc(why)}</span>` : ""}</div>`;
+}
+
+function updateScore() {
+  const A = ans(deck);
+  let right = 0, wrong = 0, total = 0;
+  sections(deck).forEach(sec => {
+    let r = 0, d = 0;
+    sec.items.forEach(it => { total++; const g = A[it.id]; if (g === undefined) return; d++; if (isRight(it, g)) { r++; right++; } else wrong++; });
+    const el = document.getElementById("tally-" + sec.key);
+    if (el) el.textContent = d ? `${r} of ${d} · ${sec.items.length} questions` : `${sec.items.length} questions`;
+  });
+  const done = right + wrong;
+  document.getElementById("score-num").textContent = `${right} / ${done}`;
+  document.getElementById("score-txt").textContent = done ? `correct · ${total - done} left` : `answered of ${total}`;
+  document.getElementById("bar-g").style.width = (right / total * 100) + "%";
+  document.getElementById("bar-b").style.width = (wrong / total * 100) + "%";
+  DECK_ORDER.forEach(d => {
+    const DD = DECKS[d]; const ext = (DD.ext || []).length;
+    const t = DD.mc.length + DD.sa.length + ext;
+    const a = Object.keys(ans(d)).length;
+    const el = document.getElementById("count-" + d);
+    if (el) el.textContent = `${t} questions · ${DD.mc.length} MC, ${DD.sa.length ? DD.sa.length + " short answer, " : ""}${ext} beyond the slides${a ? ` · ${a} answered` : ""}`;
+  });
+}
+
+document.getElementById("quiz").addEventListener("click", e => {
+  const rev = e.target.closest("[data-reveal]");
+  if (rev) {
+    state.revealed = state.revealed || {}; state.revealed[deck + rev.dataset.reveal] = true; save();
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+    return;
+  }
+  const b = e.target.closest("button[data-q]");
+  if (!b || b.disabled) return;
+  const id = b.dataset.q, v = b.dataset.v;
+  const A = ans(deck);
+  const item = allItems(deck).find(x => x.id === id);
+  if (!item) return;
+  if (item.kind === "mc") A[id] = Number(v); else A[id] = v === "yes";
+  save();
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+});
+
+document.getElementById("key-toggle").addEventListener("click", function () {
+  keyMode = !keyMode; this.classList.toggle("on", keyMode); this.setAttribute("aria-pressed", String(keyMode));
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+});
+
+let armedClear = 0;
+document.getElementById("reset-btn").addEventListener("click", function () {
+  if (Object.keys(ans(deck)).length && Date.now() - armedClear > 4000) {
+    armedClear = Date.now(); this.textContent = "Really clear? Click again";
+    setTimeout(() => { this.textContent = "Clear without saving"; }, 4000);
+    return;
+  }
+  armedClear = 0; this.textContent = "Clear without saving";
+  clearDeck(deck); render(); window.scrollTo({ top: 0 });
+});
+function clearDeck(d) {
+  state[d] = {};
+  if (state.revealed) for (const k in state.revealed) if (k.startsWith(d)) delete state.revealed[k];
+  save();
+}
+
+/* ---------- Name ---------- */
+const whoEl = document.getElementById("who");
+whoEl.value = state.who || "";
+whoEl.addEventListener("change", () => { state.who = whoEl.value.trim(); save(); });
+function whoName() { return (state.who || "").trim() || "Someone"; }
+
+/* ---------- Rounds: summary, code, history ---------- */
+const CODE_TAG = "NQB1.";
+function b64e(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function b64d(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return decodeURIComponent(escape(atob(s))); }
+
+function roundFromCurrent() {
+  const A = ans(deck); const items = allItems(deck);
+  const answers = {}; let right = 0, done = 0;
+  items.forEach(it => { const g = A[it.id]; if (g === undefined) return; answers[it.id] = g; done++; if (isRight(it, g)) right++; });
+  return { deck, name: whoName(), t: Date.now(), right, done, total: items.length, answers };
+}
+function missedList(r) {
+  const items = allItems(r.deck); const out = [];
+  items.forEach((it, i) => { const g = r.answers[it.id]; if (g !== undefined && !isRight(it, g)) out.push({ n: i + 1, q: it.q, ext: it.ext }); });
+  return out;
+}
+function fmtDate(t) { return new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); }
+function pct(r) { return r.done ? Math.round(r.right / r.done * 100) : 0; }
+
+function summaryText(r) {
+  const D = DECKS[r.deck]; const missed = missedList(r);
+  const lines = [
+    `NRSG106 Quiz — ${D.title}`,
+    `${r.name} · ${fmtDate(r.t)} · ${r.right}/${r.done} correct (${pct(r)}%)${r.done < r.total ? ` · ${r.total - r.done} unanswered` : ""}`,
+    missed.length ? `Missed (${missed.length}): ${missed.map(m => "#" + m.n).join(", ")}` : "Missed: none!",
+    ...missed.slice(0, 40).map(m => `  ${m.n}. ${m.q.length > 90 ? m.q.slice(0, 87) + "…" : m.q}`),
+    "",
+    "Code: " + CODE_TAG + b64e(JSON.stringify({ d: r.deck, n: r.name, t: r.t, a: r.answers }))
+  ];
+  return lines.join("\n");
+}
+function parseCode(text) {
+  const m = String(text).match(/NQB1\.([A-Za-z0-9_-]+)/);
+  if (!m) throw new Error("No code found — paste the whole summary or the line that starts with “Code:”.");
+  const o = JSON.parse(b64d(m[1]));
+  if (!DECKS[o.d] || typeof o.a !== "object") throw new Error("That code doesn't match this quiz.");
+  const items = allItems(o.d); let right = 0, done = 0; const answers = {};
+  items.forEach(it => { const g = o.a[it.id]; if (g === undefined) return; answers[it.id] = g; done++; if (isRight(it, g)) right++; });
+  return { deck: o.d, name: String(o.n || "Someone").slice(0, 24), t: Number(o.t) || Date.now(), right, done, total: items.length, answers, imported: true };
+}
+function saveRound(r) {
+  state.rounds = state.rounds || [];
+  r.id = r.id || (r.t + "-" + Math.random().toString(36).slice(2, 7));
+  if (state.rounds.some(x => x.t === r.t && x.name === r.name && x.deck === r.deck)) return false;
+  state.rounds.push(r); state.rounds.sort((a, b) => b.t - a.t);
+  if (state.rounds.length > 60) state.rounds.length = 60;
+  save(); return true;
+}
+
+function renderRounds() {
+  const rounds = (state.rounds || []).filter(r => r.deck === deck);
+  const el = document.getElementById("rounds");
+  const trend = rounds.slice().reverse().slice(-12);
+  el.innerHTML = `
+    <div class="rounds-head"><h2>Past rounds</h2><span class="sec-tally">${rounds.length ? `${rounds.length} saved for this set` : "nothing saved yet"}</span></div>
+    ${trend.length > 1 ? `<div class="trend" aria-label="Score trend">${trend.map(r => `<i class="${r.imported ? "g" : ""}" style="height:${Math.max(6, pct(r) * .44)}px" title="${esc(r.name)} · ${fmtDate(r.t)} · ${pct(r)}%"><span>${pct(r)}%</span></i>`).join("")}</div>` : ""}
+    ${rounds.length ? rounds.map(r => {
+      const missed = missedList(r);
+      return `<div class="round">
+        <div class="r-top"><span class="r-name">${esc(r.name)}</span><span class="r-date">${fmtDate(r.t)}${r.imported ? " · logged from a code" : ""}</span></div>
+        <div class="r-score">${r.right}/${r.done}<small>${pct(r)}% correct${r.done < r.total ? ` · ${r.total - r.done} skipped` : ""}</small></div>
+        <div class="r-missed">${missed.length ? `<details><summary>Missed ${missed.length} — show</summary><ul>${missed.map(m => `<li>#${m.n} · ${esc(m.q)}${m.ext ? " <em>(beyond the slides)</em>" : ""}</li>`).join("")}</ul></details>` : "Nothing missed."}</div>
+        <div class="r-actions"><button class="btn ghost" data-del-round="${r.id}">Remove</button></div>
+      </div>`;
+    }).join("") : `<div class="rounds-empty">When a round is finished, its score and missed questions land here. Rounds logged from someone else's code show up too.</div>`}
+    <div class="log-box">
+      <label for="log-input">Log a round from a code</label>
+      <p>Paste the summary (or just the “Code:” line) that the student texted you. Their score and missed questions are added to this list.</p>
+      <div class="log-row"><input id="log-input" type="text" placeholder="Paste here…" autocomplete="off"><button class="btn" id="log-btn">Add round</button></div>
+      <div class="log-msg" id="log-msg"></div>
+    </div>`;
+}
+
+document.getElementById("rounds").addEventListener("click", e => {
+  const del = e.target.closest("[data-del-round]");
+  if (del) { state.rounds = (state.rounds || []).filter(r => r.id !== del.dataset.delRound); save(); renderRounds(); return; }
+  if (e.target.closest("#log-btn")) {
+    const inp = document.getElementById("log-input"), msg = document.getElementById("log-msg");
+    try {
+      const r = parseCode(inp.value);
+      const added = saveRound(r);
+      if (r.deck !== deck) { deck = r.deck; save(); render(); window.scrollTo({ top: document.getElementById("rounds").offsetTop - 80 }); }
+      else renderRounds();
+      const m2 = document.getElementById("log-msg"); m2.className = "log-msg ok";
+      m2.textContent = added ? `Added ${r.name}'s round — ${r.right}/${r.done} (${pct(r)}%).` : "That round is already in the list.";
+    } catch (err) { msg.className = "log-msg no"; msg.textContent = err.message; }
+  }
+});
+
+/* Finish-round dialog */
+const fin = document.getElementById("finish");
+let pendingRound = null;
+document.getElementById("finish-btn").addEventListener("click", function () {
+  const r = roundFromCurrent();
+  if (!r.done) { this.textContent = "Answer something first"; setTimeout(() => { this.textContent = "Finish round"; }, 2500); return; }
+  pendingRound = r;
+  document.getElementById("f-title").textContent = `${r.name} — ${DECKS[r.deck].short}`;
+  document.getElementById("f-score").textContent = `${r.right} / ${r.done}`;
+  document.getElementById("f-sub").textContent = `${pct(r)}% correct${r.done < r.total ? ` · ${r.total - r.done} of ${r.total} unanswered` : ""}`;
+  document.getElementById("f-text").value = summaryText(r);
+  document.getElementById("f-msg").textContent = "";
+  document.getElementById("f-share").hidden = !navigator.share;
+  fin.hidden = false;
+});
+document.getElementById("f-cancel").addEventListener("click", () => { fin.hidden = true; });
+fin.addEventListener("click", e => { if (e.target === fin) fin.hidden = true; });
+document.getElementById("f-copy").addEventListener("click", async () => {
+  const ta = document.getElementById("f-text"), msg = document.getElementById("f-msg");
+  try { await navigator.clipboard.writeText(ta.value); msg.textContent = "Copied — paste it into a text or email."; }
+  catch (e) { ta.select(); msg.textContent = "Select the text above and copy it."; }
+});
+document.getElementById("f-share").addEventListener("click", async () => {
+  try { await navigator.share({ title: "NRSG106 quiz results", text: document.getElementById("f-text").value }); }
+  catch (e) { /* user cancelled */ }
+});
+document.getElementById("f-save").addEventListener("click", () => {
+  if (!pendingRound) return;
+  saveRound(pendingRound); clearDeck(deck); pendingRound = null; fin.hidden = true;
+  render(); window.scrollTo({ top: document.getElementById("rounds").offsetTop - 80, behavior: "smooth" });
+});
+
+renderDeckTabs();
+render();
+
+/* ---------- Presenter mode ---------- */
+const P = { on: false, i: 0, revealed: false };
+const pEl = document.getElementById("present");
+
+function startPresent() {
+  const qs = allItems(deck); const A = ans(deck);
+  let first = qs.findIndex(q => A[q.id] === undefined); if (first < 0) first = 0;
+  P.on = true; P.i = first; P.revealed = false;
+  document.body.classList.add("presenting"); pEl.hidden = false;
+  renderPresent();
+}
+function exitPresent() {
+  P.on = false; document.body.classList.remove("presenting"); pEl.hidden = true;
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+}
+
+function renderPresent() {
+  const qs = allItems(deck); const q = qs[P.i]; const A = ans(deck); const got = A[q.id];
+  const answered = got !== undefined;
+  const show = P.revealed || answered;
+  const secEl = document.getElementById("p-section");
+  const kindLabel = q.kind === "mc" ? "Multiple choice" : "Short answer";
+  secEl.textContent = q.ext ? `Beyond the Slides · ${kindLabel} · Question ${P.i + 1} of ${qs.length}` : `${q.secTitle} · Question ${P.i + 1} of ${qs.length}`;
+  secEl.classList.toggle("is-ext", !!q.ext);
+  document.getElementById("p-deck").textContent = DECKS[deck].title;
+  const letters = "ABCD";
+  let html = `<p class="p-stem">${esc(q.q)}</p>`;
+
+  if (q.kind === "mc") {
+    html += `<div class="p-opts">` + q.o.map((label, k) => {
+      let c = "opt";
+      if (show) { if (k === q.a) c += " is-right"; else if (answered && k === got) c += " is-wrong"; else c += " dim"; }
+      return `<button class="${c}" data-pv="${k}" ${answered ? "disabled" : ""}><span class="key">${letters[k]}</span><span>${esc(label)}</span></button>`;
+    }).join("") + `</div>`;
+    if (answered) html += `<div class="p-verdict ${got === q.a ? "ok" : "no"}"><b>${got === q.a ? "Correct." : "Not quite."}</b> ${q.why ? `<span class="why">${esc(q.why)}</span>` : ""}</div>`;
+    else if (show) html += `<div class="p-verdict ok"><b>Answer shown.</b> ${q.why ? `<span class="why">${esc(q.why)}</span>` : ""}</div>`;
+    else html += `<div class="p-wait">Let her answer — then press her letter to check it, or Space to reveal.</div>`;
+  } else {
+    if (show) {
+      const tag = q.ordered ? "ol" : "ul";
+      const two = q.a.length > 5 ? "two" : "";
+      html += `<div class="answer p-answer"><span class="lead">Answer</span><${tag} class="${two}">${q.a.map(x => `<li>${esc(x)}</li>`).join("")}</${tag}></div>`;
+      html += `<div class="p-opts two grade">
+        <button class="opt g-yes ${got === true ? "picked" : ""}" data-pv="yes"><span class="key">✓</span><span>She got it</span></button>
+        <button class="opt g-no ${got === false ? "picked" : ""}" data-pv="no"><span class="key">✕</span><span>Missed it</span></button>
+      </div>`;
+    } else {
+      html += `<div class="p-wait">Let her answer out loud, then press Space to reveal.</div>`;
+    }
+  }
+  html += refLine(q);
+  document.getElementById("p-body").innerHTML = html;
+
+  let right = 0, done = 0;
+  qs.forEach(x => { const g = A[x.id]; if (g === undefined) return; done++; if (isRight(x, g)) right++; });
+  document.getElementById("p-score").textContent = `${right} / ${done} correct`;
+  document.getElementById("p-bar").style.width = ((P.i + 1) / qs.length * 100) + "%";
+  document.getElementById("p-prev").disabled = P.i === 0;
+  document.getElementById("p-next").textContent = P.i === qs.length - 1 ? "Finish" : "Next →";
+  document.getElementById("p-reveal").hidden = show;
+}
+
+function pAnswer(v) {
+  const q = allItems(deck)[P.i]; const A = ans(deck);
+  if (q.kind === "mc") A[q.id] = Number(v); else A[q.id] = v === "yes";
+  save(); renderPresent();
+}
+function pMove(d) {
+  const qs = allItems(deck); const n = P.i + d;
+  if (n < 0) return;
+  if (n >= qs.length) { exitPresent(); if (Object.keys(ans(deck)).length) document.getElementById("finish-btn").click(); return; }
+  P.i = n; P.revealed = false; renderPresent();
+}
+
+document.getElementById("present-btn").addEventListener("click", startPresent);
+document.getElementById("p-exit").addEventListener("click", exitPresent);
+document.getElementById("p-prev").addEventListener("click", () => pMove(-1));
+document.getElementById("p-next").addEventListener("click", () => pMove(1));
+document.getElementById("p-reveal").addEventListener("click", () => { P.revealed = true; renderPresent(); });
+document.getElementById("p-body").addEventListener("click", e => {
+  const b = e.target.closest("button[data-pv]"); if (!b || b.disabled) return; pAnswer(b.dataset.pv);
+});
+
+document.addEventListener("keydown", e => {
+  if (!P.on) return;
+  if (e.target.matches("input, textarea")) return;
+  const q = allItems(deck)[P.i]; const A = ans(deck); const answered = A[q.id] !== undefined;
+  const k = e.key;
+  if (k === "Escape") { exitPresent(); }
+  else if (k === "ArrowRight" || k === "PageDown") { pMove(1); }
+  else if (k === "ArrowLeft" || k === "PageUp") { pMove(-1); }
+  else if (k === " " || k === "Enter") { e.preventDefault(); if (P.revealed || answered) pMove(1); else { P.revealed = true; renderPresent(); } }
+  else if (q.kind === "mc" && !answered && /^[a-d1-4]$/i.test(k)) { const idx = /\d/.test(k) ? Number(k) - 1 : "abcd".indexOf(k.toLowerCase()); if (idx < q.o.length) pAnswer(String(idx)); }
+  else if (q.kind === "sa" && (P.revealed || answered) && /^[yn]$/i.test(k)) { pAnswer(k.toLowerCase() === "y" ? "yes" : "no"); }
+  else return;
+  e.preventDefault();
+});
+</script>
+
+</body>
+</html>

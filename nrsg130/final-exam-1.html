@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NRSG130 Quiz Bank — Final Exam 1</title>
+<style>[hidden]{display:none!important} img{max-width:100%}</style>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  :root {
+    --paper: #F6F8FA;
+    --card: #FFFFFF;
+    --ink: #1B2A41;
+    --ink-soft: #4A5A70;
+    --ink-faint: #8593A6;
+    --rule: #D9DFE7;
+    --rule-strong: #B8C2CF;
+    --teal: #0F7B8A;
+    --teal-ink: #0B5F6B;
+    --teal-wash: #E3F1F3;
+    --mark: #F9D65C;
+    --mark-wash: #FFF6D2;
+    --good: #2E8B57;
+    --good-wash: #E4F3EA;
+    --bad: #C8463A;
+    --bad-wash: #FBE7E4;
+    --plum: #6B4E9B;
+    --plum-wash: #EEE9F7;
+    --focus: #0F7B8A;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #12181F;
+      --card: #1A222B;
+      --ink: #E7ECF2;
+      --ink-soft: #B3BFCD;
+      --ink-faint: #7C8A9B;
+      --rule: #2C3743;
+      --rule-strong: #3E4B5A;
+      --teal: #3FB2C1;
+      --teal-ink: #6FCBD7;
+      --teal-wash: #16323A;
+      --mark: #E8C64A;
+      --mark-wash: #3A3316;
+      --good: #4FBF7F;
+      --good-wash: #16321F;
+      --bad: #E8746A;
+      --bad-wash: #3D1F1B;
+      --plum: #B49BE0;
+      --plum-wash: #2A2138;
+      --focus: #3FB2C1;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #12181F;
+    --card: #1A222B;
+    --ink: #E7ECF2;
+    --ink-soft: #B3BFCD;
+    --ink-faint: #7C8A9B;
+    --rule: #2C3743;
+    --rule-strong: #3E4B5A;
+    --teal: #3FB2C1;
+    --teal-ink: #6FCBD7;
+    --teal-wash: #16323A;
+    --mark: #E8C64A;
+    --mark-wash: #3A3316;
+    --good: #4FBF7F;
+    --good-wash: #16321F;
+    --bad: #E8746A;
+    --bad-wash: #3D1F1B;
+    --plum: #B49BE0;
+    --plum-wash: #2A2138;
+    --focus: #3FB2C1;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    padding-block: 0 64px;
+    padding-inline: clamp(16px, 4vw, 40px);
+  }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif; text-wrap: balance; margin: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .wrap { max-width: 860px; margin: 0 auto; }
+
+  /* Header */
+  header { padding-block: 28px 20px; border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+  .eyebrow { font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-ink); font-weight: 700; }
+  h1 { font-size: clamp(28px, 4.5vw, 40px); font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; margin-top: 6px; }
+  .sub { color: var(--ink-soft); margin: 6px 0 0; max-width: 60ch; }
+
+  /* Deck tabs */
+  .decks { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+  .deck-tab {
+    flex: 1 1 240px; text-align: left; background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
+    padding: 14px 16px; display: grid; gap: 2px; transition: border-color .15s, background .15s;
+  }
+  .deck-tab .eyebrow { color: var(--ink-faint); }
+  .deck-tab strong { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; font-size: 18px; font-weight: 700; line-height: 1.2; }
+  .deck-tab small { color: var(--ink-soft); font-size: 14px; }
+  .deck-tab[aria-selected="true"] { border-color: var(--teal); background: var(--teal-wash); box-shadow: inset 0 0 0 1px var(--teal); }
+  .deck-tab[aria-selected="true"] .eyebrow { color: var(--teal-ink); }
+
+  /* Toolbar */
+  .toolbar {
+    position: sticky; top: 0; z-index: 5; background: var(--paper);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+    padding-block: 14px; border-bottom: 1px solid var(--rule); margin-top: 8px;
+  }
+  .score { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
+  .score b { font-family: "Bricolage Grotesque", sans-serif; font-size: 26px; font-weight: 700; line-height: 1; }
+  .score span { color: var(--ink-soft); font-size: 14px; }
+  .bar { flex: 1 1 160px; height: 8px; border-radius: 99px; background: var(--rule); overflow: hidden; display: flex; min-width: 120px; }
+  .bar i { display: block; height: 100%; transition: width .25s; }
+  .bar .g { background: var(--good); }
+  .bar .b { background: var(--bad); }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+  .btn { border: 1px solid var(--rule-strong); background: var(--card); border-radius: 8px; padding: 7px 12px; font-size: 14.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+  .btn:hover { border-color: var(--teal); }
+  .btn.on { background: var(--mark-wash); border-color: var(--mark); }
+  .btn .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rule-strong); }
+  .btn.on .dot { background: var(--mark); }
+  .btn.ghost { border-color: transparent; background: transparent; color: var(--ink-soft); }
+  .btn.ghost:hover { color: var(--bad); }
+  .btn.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .btn.primary:hover { background: var(--teal-ink); border-color: var(--teal-ink); }
+
+  /* Sections */
+  section { margin-top: 40px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: 22px; font-weight: 700; }
+  .sec-head .hint { color: var(--ink-soft); font-size: 14.5px; }
+  .sec-tally { font-variant-numeric: tabular-nums; color: var(--ink-soft); font-size: 14.5px; }
+  section.ext .sec-head { border-bottom-color: var(--plum); }
+  section.ext .sec-head h2 { color: var(--plum); }
+  .ext-note {
+    margin-top: 14px; padding: 12px 16px; border-radius: 10px; background: var(--plum-wash); color: var(--ink);
+    border-left: 3px solid var(--plum); font-size: 15px; line-height: 1.45;
+  }
+  .ext-note b { color: var(--plum); }
+
+  .q { display: grid; grid-template-columns: 44px 1fr; gap: 6px 14px; padding-block: 20px; border-bottom: 1px solid var(--rule); }
+  .q .num { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 18px; color: var(--ink-faint); font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .q.right .num { color: var(--good); }
+  .q.wrong .num { color: var(--bad); }
+  .q .body { display: grid; gap: 12px; min-width: 0; }
+  .q .stem { font-size: 17.5px; line-height: 1.45; margin: 0; }
+  .q .ref { font-size: 12.5px; color: var(--ink-faint); letter-spacing: .04em; text-transform: uppercase; }
+  .ref.src { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--plum); }
+  .ref.src::before { content: "Outside source · "; font-weight: 700; }
+
+  .opts { display: grid; gap: 8px; }
+  .opt {
+    text-align: left; background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+    padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; line-height: 1.35;
+    transition: border-color .12s, background .12s;
+  }
+  .opt:hover { border-color: var(--teal); }
+  .opt .key { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--rule-strong); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+  .opt.picked { border-color: var(--teal); background: var(--teal-wash); }
+  .opt.is-right { border-color: var(--good); background: var(--good-wash); }
+  .opt.is-right .key { background: var(--good); border-color: var(--good); color: #fff; }
+  .opt.is-wrong { border-color: var(--bad); background: var(--bad-wash); }
+  .opt.is-wrong .key { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .opt.dim { opacity: .6; }
+  .locked .opt { cursor: default; }
+  .locked .opt:hover { border-color: var(--rule); }
+  .locked .opt.is-right:hover { border-color: var(--good); }
+  .locked .opt.is-wrong:hover { border-color: var(--bad); }
+
+  .verdict { font-size: 15px; display: flex; gap: 8px; align-items: flex-start; }
+  .verdict b { flex: 0 0 auto; }
+  .verdict.ok b { color: var(--good); }
+  .verdict.no b { color: var(--bad); }
+  .verdict .why { color: var(--ink-soft); }
+
+  /* Short answer */
+  .sa-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .answer {
+    background: var(--mark-wash); border-left: 3px solid var(--mark); padding: 10px 14px; border-radius: 0 8px 8px 0;
+    font-size: 16px; line-height: 1.45;
+  }
+  .answer ul, .answer ol { margin: 4px 0 0; padding-left: 20px; }
+  .answer li { margin: 2px 0; }
+  .grade { display: flex; gap: 8px; flex-wrap: wrap; }
+  .grade .opt { padding: 8px 12px; }
+  .grade .opt.g-yes.picked { border-color: var(--good); background: var(--good-wash); }
+  .grade .opt.g-no.picked { border-color: var(--bad); background: var(--bad-wash); }
+
+  /* Answer-key mode */
+  .keymode .answer[hidden] { display: block !important; }
+  .keymode .opt.correct-key { border-color: var(--mark); background: var(--mark-wash); }
+  .keymode .opt.correct-key .key { background: var(--mark); border-color: var(--mark); color: #1B2A41; }
+
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--ink-faint); font-size: 13.5px; }
+  footer p { margin: 6px 0; }
+
+  /* Name field */
+  .who { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-soft); }
+  .who input { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule-strong); border-radius: 8px; padding: 6px 10px; width: 9ch; }
+  .who input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+
+  /* Past rounds */
+  .rounds-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; flex-wrap: wrap; }
+  .rounds-head h2 { font-size: 22px; font-weight: 700; }
+  .rounds-empty { color: var(--ink-faint); padding: 18px 0; font-size: 15.5px; }
+  .round { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding-block: 14px; border-bottom: 1px solid var(--rule); align-items: start; }
+  .round .r-top { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+  .round .r-name { font-weight: 700; }
+  .round .r-date { color: var(--ink-soft); font-size: 14.5px; }
+  .round .r-score { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums; text-align: right; line-height: 1.1; }
+  .round .r-score small { display: block; font-family: "Source Sans 3", sans-serif; font-weight: 600; font-size: 13px; color: var(--ink-soft); }
+  .round .r-missed { grid-column: 1 / -1; font-size: 15px; color: var(--ink-soft); }
+  .round details summary { cursor: pointer; color: var(--teal-ink); font-weight: 600; }
+  .round details ul { margin: 6px 0 0; padding-left: 20px; }
+  .round details li { margin: 3px 0; color: var(--ink); }
+  .round .r-actions { grid-column: 1 / -1; display: flex; gap: 8px; }
+  .round .r-actions .btn { font-size: 13px; padding: 4px 9px; }
+  .log-box { margin-top: 18px; padding: 14px 16px; border: 1px dashed var(--rule-strong); border-radius: 10px; display: grid; gap: 8px; }
+  .log-box label { font-weight: 600; font-size: 15px; }
+  .log-box p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+  .log-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .log-row input { flex: 1 1 240px; font: inherit; font-size: 14px; color: var(--ink); background: var(--card); border: 1px solid var(--rule-strong); border-radius: 8px; padding: 8px 10px; }
+  .log-msg { font-size: 14px; min-height: 1.2em; }
+  .log-msg.ok { color: var(--good); } .log-msg.no { color: var(--bad); }
+  .trend { display: flex; gap: 6px; align-items: flex-end; height: 44px; margin-top: 12px; }
+  .trend i { flex: 0 0 18px; background: var(--teal); border-radius: 3px 3px 0 0; opacity: .85; position: relative; }
+  .trend i.g { background: var(--plum); }
+  .trend i span { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--ink-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Finish-round dialog */
+  .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(10, 16, 24, .55); display: grid; place-items: center; padding: 16px; }
+  .modal-bg[hidden] { display: none; }
+  .modal { background: var(--card); color: var(--ink); border-radius: 14px; width: min(640px, 100%); max-height: 92vh; overflow: auto; padding: 22px 24px 20px; box-shadow: 0 20px 60px rgba(0,0,0,.25); display: grid; gap: 14px; }
+  .modal h2 { font-size: 24px; }
+  .modal .m-score { display: flex; align-items: baseline; gap: 10px; }
+  .modal .m-score b { font-family: "Bricolage Grotesque", sans-serif; font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .modal .m-score span { color: var(--ink-soft); }
+  .modal textarea { width: 100%; min-height: 150px; font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; resize: vertical; }
+  .modal .m-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .modal .m-note { font-size: 14px; color: var(--ink-soft); margin: 0; }
+  .modal .m-msg { font-size: 14px; color: var(--good); min-height: 1.2em; }
+
+  /* Presenter mode — one question, big type, for screen sharing */
+  body.presenting { overflow: hidden; }
+  .present {
+    position: fixed; inset: 0; z-index: 50; background: var(--paper); color: var(--ink);
+    display: grid; grid-template-rows: auto 1fr auto; padding: clamp(16px, 3vw, 36px) clamp(16px, 5vw, 72px);
+  }
+  .present[hidden], .btn[hidden] { display: none; }
+  .p-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .p-top .eyebrow { font-size: clamp(13px, 1.3vw, 17px); }
+  .p-top .eyebrow.is-ext { color: var(--plum); }
+  .p-top .p-deck { color: var(--ink-faint); font-weight: 600; font-size: clamp(13px, 1.3vw, 17px); }
+  .p-score { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: clamp(18px, 2vw, 26px); font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 12px; }
+  .p-score .btn { font-size: clamp(13px, 1.2vw, 16px); }
+  .p-body { display: grid; align-content: center; gap: clamp(18px, 3vh, 36px); max-width: 1200px; width: 100%; margin: 0 auto; min-height: 0; overflow: auto; }
+  .p-stem { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; font-weight: 500; font-size: clamp(26px, 3.6vw, 48px); line-height: 1.2; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+  .p-opts { display: grid; gap: clamp(8px, 1.4vh, 14px); }
+  .p-opts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p-opts .opt { font-size: clamp(19px, 2.2vw, 30px); padding: clamp(12px, 1.8vh, 18px) clamp(14px, 1.6vw, 22px); border-radius: 12px; gap: 14px; }
+  .p-opts .opt .key { width: 1.35em; height: 1.35em; font-size: .7em; border-radius: 8px; }
+  .p-answer { font-size: clamp(19px, 2.1vw, 28px); padding: clamp(14px, 2vh, 22px) clamp(18px, 2vw, 28px); }
+  .p-answer .lead { font-weight: 700; display: block; margin-bottom: 4px; }
+  .p-answer ol, .p-answer ul { columns: 1; }
+  @media (min-width: 900px) { .p-answer ol.two, .p-answer ul.two { columns: 2; column-gap: 40px; } }
+  .p-verdict { font-size: clamp(19px, 2.1vw, 28px); }
+  .p-verdict.ok b { color: var(--good); } .p-verdict.no b { color: var(--bad); }
+  .p-verdict .why { color: var(--ink-soft); }
+  .p-wait { color: var(--ink-faint); font-size: clamp(17px, 1.8vw, 24px); font-style: italic; }
+  .p-body .ref { font-size: clamp(13px, 1.2vw, 15px); }
+  .p-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 12px; }
+  .p-nav .btn { font-size: clamp(15px, 1.4vw, 19px); padding: 10px 18px; }
+  .p-keys { color: var(--ink-faint); font-size: clamp(12px, 1.1vw, 14px); }
+  .p-keys kbd { font-family: inherit; border: 1px solid var(--rule-strong); border-radius: 4px; padding: 0 5px; margin: 0 2px; background: var(--card); }
+  .p-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--rule); }
+  .p-progress i { display: block; height: 100%; background: var(--teal); transition: width .2s; }
+
+  @media (max-width: 480px) {
+    .q { grid-template-columns: 34px 1fr; }
+    .tools { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">NRSG130 · Fundamentals in Nursing · AdventHealth University</div>
+      <h1>NRSG130 Quiz Bank</h1>
+      <p class="sub">Multiple choice and short answer sets built from each week's slides, plus a clearly marked “Beyond the Slides” section drawn from outside nursing sources. Tap an answer to check it, or turn on the answer key to read aloud.</p>
+    </div>
+  </header>
+
+  <div class="decks" role="tablist" aria-label="Choose a presentation" id="decks"></div>
+
+  <div class="toolbar">
+    <div class="score"><b id="score-num">0 / 0</b><span id="score-txt">answered</span></div>
+    <div class="bar" aria-hidden="true"><i class="g" id="bar-g" style="width:0%"></i><i class="b" id="bar-b" style="width:0%"></i></div>
+    <div class="tools">
+      <label class="who">Answering as <input id="who" type="text" placeholder="name" maxlength="24" autocomplete="off"></label>
+      <button class="btn primary" id="present-btn">Present one at a time</button>
+      <button class="btn" id="key-toggle" aria-pressed="false"><span class="dot"></span>Answer key</button>
+      <button class="btn" id="finish-btn">Finish round</button>
+      <button class="btn ghost" id="reset-btn">Clear without saving</button>
+    </div>
+  </div>
+
+  <main id="quiz"></main>
+
+  <section id="rounds"></section>
+
+  <footer>
+    <p>Slide references point to the slide number in the matching PowerPoint so she can go back and re-read anything she missed. Answers and past rounds are saved in this browser only — use <b>Finish round</b> to get a summary and code you can text to someone else, and <b>Log a round</b> to add theirs to your history.</p>
+    <p>“Beyond the Slides” questions were not taken from the class presentations. They come from published nursing references (CDC, American Heart Association, NCSBN, StatPearls/NCBI, and open nursing textbooks from OpenStax and Pressbooks) chosen to match the slide topics. Where a source differs from the slides, the slide value is treated as the class answer and the difference is pointed out.</p>
+  </footer>
+</div>
+
+<div class="present" id="present" hidden role="dialog" aria-label="Presenter mode">
+  <div class="p-top">
+    <div>
+      <div class="eyebrow" id="p-section"></div>
+      <div class="p-deck" id="p-deck"></div>
+    </div>
+    <div class="p-score"><span id="p-score"></span><button class="btn" id="p-exit">Exit (Esc)</button></div>
+  </div>
+  <div class="p-body" id="p-body"></div>
+  <div class="p-nav">
+    <button class="btn" id="p-prev">← Previous</button>
+    <span class="p-keys"><kbd>←</kbd><kbd>→</kbd> move · <kbd>A</kbd>–<kbd>D</kbd> her answer · <kbd>Space</kbd> reveal / next · <kbd>Y</kbd>/<kbd>N</kbd> grade short answer</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="p-reveal">Reveal answer (Space)</button>
+      <button class="btn primary" id="p-next">Next →</button>
+    </div>
+  </div>
+  <div class="p-progress" aria-hidden="true"><i id="p-bar" style="width:0%"></i></div>
+</div>
+
+<div class="modal-bg" id="finish" hidden role="dialog" aria-label="Finish round">
+  <div class="modal">
+    <h2 id="f-title">Round finished</h2>
+    <div class="m-score"><b id="f-score"></b><span id="f-sub"></span></div>
+    <p class="m-note">Copy or share this summary — the code at the bottom lets someone else add this round to their history with <b>Log a round</b>.</p>
+    <textarea id="f-text" readonly></textarea>
+    <div class="m-actions">
+      <button class="btn" id="f-copy">Copy summary</button>
+      <button class="btn" id="f-share">Share…</button>
+      <button class="btn primary" id="f-save">Save round &amp; start fresh</button>
+      <button class="btn ghost" id="f-cancel">Back</button>
+    </div>
+    <div class="m-msg" id="f-msg"></div>
+  </div>
+</div>
+
+<script>
+const DECKS = {"final1":{"title":"Final Exam 1","short":"Final Exam 1 · Fundamentals + dosage · 100 questions","mc":[{"q":"Which entry is written correctly on an incident report?","o":["\"I think the night aide forgot to put the call light within reach.\"","\"Client found on floor beside bed at 0215. Client stated, 'I slipped.' Bed in low position. Provider notified at 0220.\"","\"The client fell because the family distracted the staff.\"","\"Fall was probably caused by the new sleeping pill.\""],"a":1,"ref":"Stress, Legal & Ethics · Slide 33","why":"Incident reports hold just the facts: date, time, place, persons, equipment and action taken. The other entries are guesses or blame."},{"q":"A client's ABG shows pH 7.30, PaCO2 40, HCO3 18. What is the interpretation?","o":["Metabolic acidosis","Respiratory acidosis","Respiratory alkalosis","Metabolic alkalosis"],"a":0,"ref":"Fluids & Electrolytes · Slides 30-32","why":"The pH is below 7.35 (acidosis), the PaCO2 is normal and the HCO3 is below 22, so the bicarbonate is the problem: metabolic acidosis. Respiratory acidosis would show a PaCO2 above 45."},{"q":"An older adult says, 'I take the little white pill in the morning and the big white pill at night.' Which teaching is most important?","o":["Have the client set alarms for exact clock times instead of daily activities","Tell the client to keep using pill size to tell them apart","Teach the names of the drugs rather than identifying them by color or size","Suggest putting all the pills in one bottle to make it simpler"],"a":2,"ref":"Oral Medications · Slide 13","why":"Older adults should learn drug names, because color and size are unreliable and change between manufacturers. The slide links doses to daily activities, not specific clock times."},{"q":"Which client statement shows understanding of UTI prevention?","o":["I hold my urine as long as I can so my bladder gets stronger.","I will drink less water so I do not have to go so often.","I will use a douche after intercourse to stay clean.","I will take showers instead of baths and wear loose-fitting clothes."],"a":3,"ref":"Urinary & Bowel Elimination · Slide 39","why":"The prevention list includes showers instead of baths, loose clothing, 8 to 10 glasses of water a day, voiding as soon as the urge comes, and avoiding douches."},{"q":"A client with hypovolemia says, \"I get dizzy when I stand up.\" Which nursing action is the priority?","o":["Encourage the client to walk alone to build strength","Restrict oral fluids until the dizziness stops","Help the client change position slowly and stay with the client when getting up","Ask the provider for a diuretic"],"a":2,"ref":"Fluids & Electrolytes · Slides 15-17","why":"Dizziness and low blood pressure are signs of fluid volume deficit, so preventing a fall is the safety priority. Restricting fluids or giving a diuretic would make the deficit worse."},{"q":"A nurse faces an ethical problem and has just identified what the problem is. What is the next step in making an ethical decision?","o":["Implement the decision","Evaluate the decision","Assess the situation again","Plan by identifying and weighing the alternatives"],"a":3,"ref":"Stress, Legal & Ethics · Slide 42","why":"The steps run assess, diagnose (identify the problem), plan (weigh alternatives), implement and evaluate. Acting before weighing alternatives skips the planning step."},{"q":"A client is extremely drowsy, barely follows commands, needs vigorous stimulation to wake, and stays awake for only a few minutes. Which level of consciousness should the nurse document?","o":["Obtundation","Lethargy","Stupor","Confusion"],"a":0,"ref":"Sensory (NRSG130) · Slide 3","why":"Obtundation means extreme drowsiness, minimal response, and vigorous stimulation to wake. A lethargic client is still oriented x3 and wakes to voice or gentle shaking; stupor is deeper, with only groans and brief waking."},{"q":"The nurse picks up a multidose bottle of oral liquid medication whose label is torn and partly unreadable. What should the nurse do?","o":["Give it if the color matches what the client usually receives","Do not give it, and obtain a properly labeled supply","Ask another nurse to identify the drug by its smell","Write a new label by hand from memory"],"a":1,"ref":"Oral Medications · Slide 9","why":"The slide is clear: do not give a medication if the label is removed or unreadable. Color, smell or memory cannot confirm the right drug and strength."},{"q":"The nurse finds that a client with dementia has been holding the morning pills in the cheek and spitting them out later. How should the nurse interpret this?","o":["It is expected, so extra pills should be left at the bedside","Pocketing is a contraindication to oral medications and should be reported","It shows the client prefers buccal medications","It is not a concern as long as the client drinks water"],"a":1,"ref":"Oral Medications · Slide 7","why":"The slide lists pocketing with dysphagia, sedation and NPO status as contraindications to the oral route. The client is not getting the dose, so the provider needs to know so another form or route can be considered."},{"q":"A client with renal failure who takes an ACE inhibitor has a potassium level of 6.2 mEq/L. Which assessment is the priority?","o":["Skin turgor","Bowel sounds","Heart rate and rhythm","Pupil response"],"a":2,"ref":"Fluids & Electrolytes · Slide 24","why":"Hyperkalemia causes cardiac abnormalities and can lead to cardiac arrest, so the heart comes first. Muscle weakness can occur too, but the life threat is the rhythm."},{"q":"A client on a bowel program usually feels the urge to defecate after breakfast. Why should the nurse schedule toileting at that time?","o":["Mass peristalsis often follows a meal, so timing care with this natural urge helps evacuation","The external anal sphincter cannot relax at other times of day","Stool reaches the rectum only once every 48 hours","Eating stops peristalsis, so the bowel is quiet then"],"a":0,"ref":"Urinary & Bowel Elimination · Slide 7","why":"Mass peristaltic sweeps often occur after food is eaten, producing the urge to defecate, and the slide says timing interventions with this urge is helpful."},{"q":"A client has had a nasogastric tube to suction for three days and now reports leg cramps and muscle weakness. Which lab value does the nurse check first?","o":["Sodium","Calcium","Magnesium","Potassium"],"a":3,"ref":"Fluids & Electrolytes · Slide 23","why":"Gastric suction is a cause of hypokalemia, and muscle weakness and leg cramps are its signs. Sodium loss also happens with GI loss, but these muscle findings point to potassium."},{"q":"A right-handed client needs a peripheral IV for less than 24 hours. Which site is best?","o":["Right antecubital vein","Left foot","Back of the left hand","Back of the right hand"],"a":2,"ref":"Fluids & Electrolytes · Slide 43","why":"The nondominant arm is preferred, and the hands are used for short-term IVs of less than 24 hours. The antecubital vein dislodges with elbow flexion, and leg veins are for emergencies only."},{"q":"A client who sweated heavily while working outdoors has a sodium of 128 mEq/L, is lethargic and has muscle twitching. Which precaution does the nurse put in place?","o":["Seizure precautions","Contact isolation","Bleeding precautions","Fluid restriction sign only"],"a":0,"ref":"Fluids & Electrolytes · Slide 25","why":"Hyponatremia (below 135) can progress to seizures, coma and death, so seizure precautions protect the client. Bleeding and isolation precautions do not fit a sodium problem."},{"q":"Which client should NOT receive a hypertonic (Fleet-type) small-volume enema?","o":["A client with mild constipation and normal fluid status","A client who is dehydrated","A client who needs a bowel prep and has no restrictions","A client who can hold the solution for 5 minutes"],"a":1,"ref":"Urinary & Bowel Elimination · Slide 25","why":"Hypertonic solution draws fluid from the interstitial space into the colon, so Table 39.4 says to avoid it in clients who are dehydrated or for whom sodium retention is a concern."},{"q":"In which setting would the nurse most expect continuous capnography waveforms to be used?","o":["A school health screening","A well-child visit in a clinic","A home visit for a client with arthritis","A client under anesthesia in the operating room"],"a":3,"ref":"Oxygenation · Slide 13","why":"The slide lists anesthesia, intensive care and the emergency department as the places capnography is used to monitor carbon dioxide. Routine outpatient visits do not need continuous CO2 monitoring."},{"q":"Four clients have had diarrhea for 24 hours. Which client is at greatest risk for fluid volume deficit?","o":["A 25-year-old adult","A 16-year-old teen","A 40-year-old adult","A 6-month-old infant"],"a":3,"ref":"Fluids & Electrolytes · Slide 4","why":"Infants have more body fluid and more ECF than adults, so they lose fluid quickly and are prone to deficit and electrolyte imbalance. The older clients have a smaller share of body water in the ECF."},{"q":"A client has a fever of 103°F and is breathing 28 times a minute. Which type of fluid loss increases that the nurse cannot measure on the I&O record?","o":["Insensible loss through the skin and lungs","Sensible loss through urine","Sensible loss through wound drainage","Third spacing into the abdomen"],"a":0,"ref":"Fluids & Electrolytes · Slide 8","why":"Evaporation from the skin and water vapor from the lungs are insensible losses: they cannot be measured or seen. Urine and wound drainage are sensible losses that can be measured."},{"q":"A client's stool looks brown and normal, but the fecal occult blood (guaiac) test is positive. The nurse explains that this means:","o":["The client has melena","The stool contains blood that cannot be seen","The test is negative because no blood is visible","The client has a paralytic ileus"],"a":1,"ref":"Urinary & Bowel Elimination · Slide 11","why":"Occult means hidden: blood is present but not visible. Melena is thick, black stool that can be seen."},{"q":"After giving three medications through a feeding tube with water flushes before, between and after, what else must the nurse do?","o":["Reconnect the tube to suction right away","Leave the flush water off the record because it is not nutrition","Record the flush water and liquid medications on the intake and output record","Lower the head of the bed flat to help absorption"],"a":2,"ref":"Oral Medications · Slide 15","why":"Water and liquid medication given by tube count as intake and are documented on the I&O record. If the tube is on suction, it stays clamped 20 to 30 minutes, and the head of the bed stays elevated."},{"q":"A client with fluid volume excess is receiving furosemide (Lasix). Which finding needs follow-up?","o":["Urine output has increased","Weight is down 1 kg since yesterday","Serum sodium is 140 mEq/L","Serum potassium is 3.1 mEq/L"],"a":3,"ref":"Fluids & Electrolytes · Slides 13, 21 and 23","why":"Diuretics can drop potassium, and 3.1 is below the 3.5 to 5 range, which risks weakness and dysrhythmia. More urine and weight loss are the expected results of the diuretic, and sodium 140 is normal."},{"q":"A client on a fluid restriction asks for a large pitcher of ice water at the bedside. Which response is best?","o":["\"I'll leave the pitcher here so you can help yourself.\"","\"I'll bring a small cup and some ice chips, and I can help you with mouth care and lip moisturizer.\"","\"You can't have anything to drink today.\"","\"Drink as much as you like; we'll adjust tomorrow.\""],"a":1,"ref":"Fluids & Electrolytes · Slide 27","why":"The slide's measures are small containers, ice chips, oral hygiene and lip moisturizer, with the water pitcher removed. Refusing all fluid is not what a restriction means."},{"q":"A client who is angry about a new diagnosis tells the nurse, \"You're the one who is upset, not me.\" Which defense mechanism is this?","o":["Projection","Regression","Suppression","Compensation"],"a":0,"ref":"Stress, Legal & Ethics · Slide 16","why":"Projection is attributing your own feelings or faults to another person. Suppression is consciously pushing feelings away, and regression is returning to younger behavior."},{"q":"The nurse teaches a client how to protect vision. Which client statement shows a need for more teaching?","o":["I will wear eye shields when I work with toxic chemicals.","I will make sure I have good lighting when I read.","I will use over-the-counter eye drops whenever my eyes feel tired.","I will have an eye examination every year."],"a":2,"ref":"Sensory (NRSG130) · Slide 10","why":"The class vision teaching says not to use non-prescription eye drops. Eye shields around toxic substances, adequate light, and an annual eye exam are all correct teaching points."},{"q":"A client says, 'Just leave my pills on the tray. I'll take them after my shower.' What should the nurse do?","o":["Leave them and check back in 30 minutes","Leave them and document them as given","Keep the medications and return to give them after the shower","Ask the roommate to make sure they are taken"],"a":2,"ref":"Oral Medications · Slide 6","why":"Medications are never left at the bedside for the client to take later, and the nurse stays until they are taken. Documenting them as given before they are taken is also an error."},{"q":"A client has had vomiting for three days and has dark, concentrated urine. Which urine specific gravity does the nurse expect?","o":["1.002","1.010","1.015","1.035"],"a":3,"ref":"Fluids & Electrolytes · Slides 15, 17 and 18","why":"Normal specific gravity is 1.005 to 1.030; a dehydrated client concentrates urine, so the value rises above normal. A low value such as 1.002 fits dilute urine, as seen in fluid volume excess."},{"q":"A competent adult client refuses a blood transfusion for religious reasons after the risks are explained. The nurse supports the decision. Which principle guides the nurse?","o":["Nonmaleficence","Autonomy","Fidelity","Justice"],"a":1,"ref":"Stress, Legal & Ethics · Slide 40","why":"Autonomy is respecting a patient's right to make their own health care decisions. Nonmaleficence (avoid harm) might pull the other way, but the competent client's choice is respected."},{"q":"The nurse observes a new graduate caring for a confused older adult. Which action needs correction?","o":["Pointing out each mistake the client made this morning so it is not repeated","Updating the patient room board with today's date and the nurse's name","Seating the client in a chair for each meal","Speaking calmly and directly while facing the client"],"a":0,"ref":"Sensory (NRSG130) · Slide 11","why":"Nurses verbally reinforce the client's strengths rather than weaknesses. A current room board, routine tasks such as sitting up for meals, and calm face-to-face speech all help orient a confused client."},{"q":"Which event occurs when parasympathetic stimulation triggers defecation?","o":["The internal anal sphincter relaxes and the colon contracts","The external anal sphincter contracts and the colon relaxes","The medulla stops the defecation reflex","The rectum empties into the sigmoid colon"],"a":0,"ref":"Urinary & Bowel Elimination · Slide 8","why":"Parasympathetic stimulation relaxes the internal sphincter and contracts the colon, moving the fecal mass into the rectum. The external sphincter is the one under voluntary control."},{"q":"Which instruction teaches pelvic floor (Kegel) exercises correctly?","o":["Tighten the abdominal muscles for 1 minute once a day","Stop urine midstream every time you void","Contract the pelvic muscles for 5 to 10 seconds, relax for 10 seconds, and repeat many times a day for months","Do the exercises for 1 week; if leaking continues, they do not work"],"a":2,"ref":"Urinary & Bowel Elimination · Slide 38","why":"The method is to contract 5 to 10 seconds and relax 10 seconds, with multiple repetitions several times a day; improvement takes months. Stopping the stream only identifies the muscles."},{"q":"A client dislikes the strong taste of an oily liquid medication. Which nursing action helps mask the taste?","o":["Warm the oil to room temperature before giving it","Store the oily medication in the refrigerator","Give it with only a small sip of water","Skip oral hygiene afterward so the taste fades faster"],"a":1,"ref":"Oral Medications · Slide 11","why":"Cold oil is less aromatic than oil at room temperature, so refrigeration helps. The slide also recommends generous fluids, if allowed, and oral hygiene right after the dose."},{"q":"During a focused sensory assessment, the nurse asks the client to close the eyes and say when something is felt on the arm. Which sense is being checked?","o":["Gustatory","Kinesthesia","Stereognosis","Tactile"],"a":3,"ref":"Sensory (NRSG130) · Slide 7","why":"Saying when touch is felt tests tactile sensation. Stereognosis would require naming an object by touch, and kinesthesia is awareness of body part position and movement."},{"q":"A hospital unit wants to follow the NHS 10 sensory principles shown in class. Which change fits those principles?","o":["Use louder alarms so staff respond faster","Assess each client's sensory needs on admission","Add bright fluorescent lighting to every room","Use strong air fresheners to cover hospital odors"],"a":1,"ref":"Sensory (NRSG130) · Slide 13","why":"The principles include assessing everyone's sensory need on admission, swapping alarms for silent ones, replacing fluorescent lighting, and considering the impact of smells. Louder alarms, fluorescent light and strong scents all add sensory stress."},{"q":"A nurse gives the same quality of care and attention to an uninsured client as to an insured client in the next room. Which ethical principle does this show?","o":["Fidelity","Autonomy","Beneficence","Justice"],"a":3,"ref":"Stress, Legal & Ethics · Slide 40","why":"Justice means giving each person their due and acting fairly. Fidelity is keeping promises, which is not the issue here."},{"q":"After a hard exam, a nursing student chooses to go for a run to clear her head. How does the nurse classify this?","o":["A coping mechanism","Repression","A defense mechanism","Regression"],"a":0,"ref":"Stress, Legal & Ethics · Slides 16 and 22","why":"Coping mechanisms are behaviors a person uses to decrease stress and anxiety, and exercise is a healthy one. Defense mechanisms such as repression are unconscious, not chosen."},{"q":"A client cuts a finger, and within hours the area is red, warm and swollen. Which response is this?","o":["General adaptation syndrome, alarm reaction","Local adaptation syndrome, reflex pain response","Local adaptation syndrome, inflammatory response","General adaptation syndrome, exhaustion"],"a":2,"ref":"Stress, Legal & Ethics · Slide 10","why":"The inflammatory response is a local response to injury that prevents the spread of infection and promotes healing. The reflex pain response is the rapid, automatic pulling away from the cause."},{"q":"Compare Ms. Larsen's current CBC with her prior results. Which change best supports an acute bacterial infection?","o":["Hemoglobin rose from 12.8 to 13.3","Platelets fell from 298 to 217","Band forms rose from 1% to 5%, now above normal","Neutrophils rose from 75% to 92%, now above normal"],"a":3,"ref":"Oxygenation · Slide 28","why":"Neutrophils at 92% are high (normal 42 to 72) along with the WBC of 14.5, which points to bacterial infection. Bands of 5% are still within normal, just barely, and the hemoglobin and platelet values are normal."},{"q":"A client wakes in the hospital after a motor vehicle crash, blind and in restraints. Which care plan element reflects the class discussion of this case?","o":["Keep the restraints on until discharge to prevent falls","Delay all teaching until the client accepts the vision loss","Evaluate restraint use regularly and plan to discontinue them when appropriate","Avoid talking about the vision loss so the client is not upset"],"a":2,"ref":"Sensory (NRSG130) · Slide 12","why":"The class answer includes appropriate use of restraints with ongoing evaluation to discontinue them, plus support for the emotional impact of the loss and continual teaching. Avoiding the topic or delaying teaching ignores those needs."},{"q":"When giving a large-volume cleansing enema to an adult, the nurse should:","o":["Use cold solution to stimulate peristalsis","Use solution at or slightly above body temperature, given over 5 to 10 minutes","Place the client in right Sims' position","Hang the container 30 inches above the client"],"a":1,"ref":"Urinary & Bowel Elimination · Slide 27","why":"A large-volume enema is 500 to 1,000 mL, at or just above body temperature, no higher than 18 inches, given over 5 to 10 minutes with the client in left Sims' position."},{"q":"A client on oxygen by nasal cannula for three days has a small nosebleed and says the inside of the nose feels dry. How does the nurse interpret this?","o":["An expected effect of oxygen drying the nasal mucosa","An early sign of hypoxia","A sign of oxygen toxicity in the lungs","A sign that the cannula is delivering too little oxygen"],"a":0,"ref":"Oxygenation · Slide 19","why":"The slide warns that oxygen can dry the nasal mucosa and cause bleeding and even infection. It is not a sign of hypoxia, which shows as anxiety, tachycardia and low SpO2."},{"q":"A postoperative client is learning to use an incentive spirometer. Which statement shows a need for more teaching?","o":["\"I will breathe in slowly and deeply without using my nose.\"","\"I will blow into the mouthpiece as hard and fast as I can.\"","\"I will count to 3 before I breathe out.\"","\"I will do this 5 to 10 times every 1 to 2 hours.\""],"a":1,"ref":"Oxygenation · Slide 18","why":"An incentive spirometer is used on inspiration: a slow, deep breath in to fully inflate the lungs. Blowing out hard is the wrong direction; the other statements match the slide."},{"q":"A nurse does not follow the fall-prevention policy, and the client falls and fractures a hip that requires surgery. The fracture and the surgery represent which element of liability?","o":["Duty","Breach of duty","Causation","Damages"],"a":3,"ref":"Stress, Legal & Ethics · Slide 31","why":"Damages is the harm and its extent, here the fracture and surgery. Not following the policy is the breach, and the link between the breach and the fall is causation."},{"q":"A child's hearing and vision tests are normal, but the child is overwhelmed by everyday noise and clothing textures because the brain does not organize sensory messages well. This is best described as:","o":["Sensory processing disorder","Sensory deficit","Sensory deprivation","Impaired kinesthetic functioning"],"a":0,"ref":"Sensory (NRSG125) · Slide 14","why":"Sensory processing disorder is difficulty in how the brain organizes and uses sensory information. A deficit means a sense organ or function is impaired or absent, but this child's senses test normal."},{"q":"While auscultating a client with fluid volume excess, the nurse hears intermittent sounds at both lung bases as air moves through fluid-filled airways. What does the nurse document?","o":["Wheezes","Bronchial breath sounds","Crackles","Bronchovesicular breath sounds"],"a":2,"ref":"Oxygenation · Slide 10","why":"Crackles are intermittent sounds of air moving through airways that contain fluid, which fits fluid buildup. Wheezes are continuous sounds from narrowed airways, not fluid."},{"q":"An older adult has weakened intestinal walls and a history of diverticulitis. Which teaching fits the age-related strategies in class?","o":["Take a stimulant laxative every day","Do not ignore the urge to have a bowel movement, and exercise regularly","Limit fluids to avoid incontinence","Follow a low-fiber diet to rest the bowel"],"a":1,"ref":"Urinary & Bowel Elimination · Slide 14","why":"For weakened walls and diverticulitis, the table lists a high-fiber diet, adequate fluids, regular exercise, and not ignoring the urge. Regular laxative use is discouraged."},{"q":"A competent client says he is leaving the hospital against medical advice. Without an order, the nurse applies restraints to keep him in bed. Which tort has the nurse committed?","o":["Defamation of character","Failure to communicate","Invasion of privacy","False imprisonment"],"a":3,"ref":"Stress, Legal & Ethics · Slide 30","why":"Holding a competent person against their will is false imprisonment, an intentional tort. Failure to communicate is an unintentional tort and does not describe a deliberate act."},{"q":"A long-term care resident sits each day in a hallway where the same radio station plays all day, but staff rarely talk with him. He has become drowsy, bored, and irritable. The nurse recognizes this as:","o":["Sensory deprivation from repetitious input without meaning","A sensory processing disorder","An expected age-related change that needs no action","Sensory overload caused by the radio"],"a":0,"ref":"Sensory (NRSG125) · Slide 10","why":"Deprivation includes repetitious input that has no meaning, not only too little input, and long-term care is a listed risk setting. Constant sound is not overload here, because it is monotonous rather than excessive and uncontrollable."},{"q":"The nurse has finished assessing Ms. Larsen and has decided her primary problem is airway and breathing. In ADPIE, what is the nurse's next step?","o":["Implement: carry out the interventions","Assess: gather more abnormal findings","Plan: set the nursing priorities that will guide care","Evaluate: decide whether the actions worked"],"a":2,"ref":"Oxygenation · Slides 29-32","why":"Diagnosis/analysis (naming the problem) is followed by planning, where the nurse sets priorities such as airway, breathing and cardiovascular first. Implementation comes after the plan exists."},{"q":"A client was just told of a cancer diagnosis. The client is hypertensive, breathing fast, tense and extremely alert. Which stage of the general adaptation syndrome is this, and how does it affect teaching?","o":["Alarm reaction; keep information brief and return for teaching when the client is calmer","Exhaustion; teaching should be skipped entirely","Resistance; this is the best time for detailed teaching","Alarm reaction; begin the full teaching plan now while the client is alert"],"a":0,"ref":"Stress, Legal & Ethics · Slide 11","why":"Fight or flight signs (hypertension, fast breathing, muscle tension, high alertness) mean the alarm stage, and a client in alarm is not ready to absorb teaching. The slide asks you to name the stage and judge whether the client can receive teaching."},{"q":"In the case study, a 62-year-old client recovering from a motor vehicle crash has decreased urinary frequency, and the nurse finds a distended bladder. Which problem is most likely?","o":["Total incontinence","Stress incontinence","Fluid volume excess","Urinary retention"],"a":3,"ref":"Urinary & Bowel Elimination · Slides 50, 52","why":"Infrequent voiding with a distended bladder points to urine being retained. Stress incontinence causes leakage with coughing or sneezing, not a full bladder."},{"q":"While assessing bowel elimination, the nurse asks whether the client has seen blood in the stool. According to the assessment guide, what else may the nurse need to ask?","o":["Whether the client has had a recent eye exam","Whether the client is color blind","Whether the client exercises daily","Whether the client uses a night light"],"a":1,"ref":"Urinary & Bowel Elimination · Slide 16","why":"The guide notes that the nurse may need to ask about color blindness, because a color-blind client may not recognize blood or color changes in stool."},{"q":"An adult client who has trouble swallowing is ordered 15 mL of an oral liquid, drawn up in an oral syringe. Which plan is safest?","o":["Have the client tilt the head back and give all 15 mL at once","Give the full 15 mL slowly onto the center of the tongue","Sit the client upright and give it in about three portions of 5 mL between the gum and cheek, waiting for each swallow","Mix it into a full glass of water so it goes down faster"],"a":2,"ref":"Oral Medications · Slides 7, 9","why":"Most adults tolerate about 5 mL at a time, given slowly between the gum and cheek with the client upright, which lowers aspiration risk. Tilting the head back opens the airway to aspiration, and diluting it in a full glass means the dose may not all be taken."},{"q":"A provider wants to view only the sigmoid colon, rectum, and anal canal. Which procedure will the nurse prepare the client for?","o":["EGD","Colonoscopy","Sigmoidoscopy","Upper endoscopy"],"a":2,"ref":"Urinary & Bowel Elimination · Slide 11","why":"Sigmoidoscopy views the sigmoid colon, rectum and anal canal. A colonoscopy views the whole large intestine and rectum, and an EGD views the esophagus, stomach and duodenum."},{"q":"Which client is most ready to learn about a new medication?","o":["A client who is alert, asks questions and is able to focus on the nurse's explanation","A client who can talk only about when he can go home","A client whose every action is aimed at getting relief","A client who is shaking, out of control and terrified"],"a":0,"ref":"Stress, Legal & Ethics · Slide 15","why":"Mild anxiety increases alertness, perception and the ability to focus, so it is the best time to teach. Narrowed focus is moderate anxiety, relief-seeking is severe, and loss of control is panic."},{"q":"A client is anxious, wheezing and coughing, with bluish lips, and says, \"I can't catch my breath.\" Oxygen is prescribed. What is the nurse's first action?","o":["Draw blood for a complete blood count","Place the client in a comfortable upright position, make sure the airway is open and start the prescribed oxygen","Complete a full head-to-toe assessment","Teach the client how to use an incentive spirometer"],"a":1,"ref":"Oxygenation · Slide 21","why":"The slide's emergent actions for respiratory distress are a comfortable position, an open airway and prescribed oxygen: airway and breathing come first. Labs, teaching and a full assessment wait until the client is breathing."},{"q":"Which action during oral medication preparation follows Skill 30-1?","o":["Open all unit-dose packages at the medication cart to save time","Prepare medications for two clients together when they share a room","Pour liquids with the label facing away from the palm","Keep unit-dose packages sealed until at the bedside"],"a":3,"ref":"Oral Medications · Slide 10","why":"Packages stay closed until the bedside, medications are gathered for one client at a time, and the label is held in the palm when pouring so drips do not obscure it."},{"q":"A newly licensed nurse wants to know whether a task is legally within the RN scope in her state. Which source defines it?","o":["The state's Nurse Practice Act","The hospital's mission statement","The ANA Standards of Practice","The ANA Code of Ethics"],"a":0,"ref":"Stress, Legal & Ethics · Slide 24","why":"Each state's Nurse Practice Act is the legal requirement that defines the scope of practice and lists violations. The ANA standards and code are written by nurses and are voluntary professional controls, not state law."},{"q":"A client with bowel incontinence has reddened perianal skin. After cleaning the skin, what should the nurse do next?","o":["Leave the skin open to air without any product","Apply a protective skin barrier as directed","Put the client in moisture-proof undergarments before trying other measures","Restrict the client's fluid intake"],"a":1,"ref":"Urinary & Bowel Elimination · Slide 29","why":"Keeping skin clean and dry and applying a protective barrier helps prevent impaired skin integrity. Pads and moisture-proof garments are used only after other measures have been tried."},{"q":"A client with fluid volume excess has a hematocrit of 28%. What does the nurse do?","o":["Encourage extra oral fluids","Recheck it in one week","Report the value to the provider","Take no action because a low hematocrit is expected"],"a":2,"ref":"Fluids & Electrolytes · Slide 14","why":"The slide says to report a hematocrit below 30%. A diluted, low hematocrit is common in fluid volume excess, but that does not mean the nurse ignores a value under the reporting threshold."},{"q":"A client has had diarrhea for 3 days. After making sure fluid balance is maintained, what is the next step in the slide's plan?","o":["Give an enema to clear the bowel","Start a high-fiber diet with bran","Restrict all fluids until the stools firm up","Determine whether the diarrhea is acute or chronic and treat the cause"],"a":3,"ref":"Urinary & Bowel Elimination · Slide 20","why":"The plan is to maintain fluid balance, determine the cause (acute or chronic), treat it (infection, inflammatory disease, drug effect, food poisoning) and educate. Restricting fluids would worsen the fluid loss."},{"q":"According to the student handbook covered in class, in later trimesters a nursing student may give medications only after:","o":["The nurse watches from the doorway","The patient gives permission","Passing the dosage calculation exam","Completing one clinical day on the unit"],"a":2,"ref":"Stress, Legal & Ethics · Slides 25-26","why":"The handbook says students may not give medication until they pass the dosage calculation exam, and acting outside scope can mean being asked to leave the program. Patient or nurse permission does not change a student's scope."},{"q":"A client stopped taking a prescribed medication because it costs too much and the dosing schedule is confusing. Which nursing diagnosis fits best?","o":["Ineffective health management of medication regimen","Disturbed body image","Risk for aspiration","Constipation"],"a":0,"ref":"Oral Medications · Slide 4","why":"The slide lists ineffective health management of the regimen related to cost, confusion, complexity, adverse effects, motivation or visual impairment. Risk for aspiration relates to impaired swallowing."},{"q":"A parent asks how to help a child who struggles to regulate sensory needs. Which suggestion matches the class handout?","o":["Change the daily routine often so the child learns to handle surprises","Use long, detailed explanations when the child is upset","Choose activities that use only the five basic senses","Establish predictable routines and include sensory breaks in the day"],"a":3,"ref":"Sensory (NRSG130) · Slide 13","why":"The handout lists predictable routines, sensory breaks, and using only a few calm words. It also reminds parents there are more than five senses, so limiting activities to five is wrong."},{"q":"A new nurse is starting a blood transfusion. Which action needs correction?","o":["Verifying the blood with another RN at the bedside in front of the client","Checking the blood alone at the nurses' station before taking it to the room","Confirming that the prescriber obtained informed consent","Teaching the client the signs of a reaction to report"],"a":1,"ref":"Fluids & Electrolytes · Slide 54","why":"Blood must be verified by two trained practitioners in front of the client using two identifiers. Checking it alone away from the client skips both safety steps."},{"q":"Which segment of the small intestine is the longest, at about 12 feet?","o":["Ileum","Jejunum","Duodenum","Sigmoid colon"],"a":0,"ref":"Urinary & Bowel Elimination · Slide 5","why":"The ileum is about 12 feet, the jejunum about 8 feet, and the duodenum only the first 8 to 10 inches. The sigmoid colon is part of the large intestine."},{"q":"A client returns from a thoracentesis. Which finding at the puncture site should the nurse report right away?","o":["A dry, intact dressing","The client asks when the fluid results will be back","The client says breathing feels easier","Blood steadily soaking through the dressing"],"a":3,"ref":"Oxygenation · Slide 14","why":"Bleeding and infection are the risks of thoracentesis listed on the slide, so ongoing bleeding needs to be reported. Easier breathing is the expected benefit of symptom relief."},{"q":"A client with pneumonia has a productive cough with copious sputum. A cough suppressant is listed as needed. Why would the nurse question giving it?","o":["It thickens the secretions","It depresses the cough reflex the client needs to clear secretions","It narrows the airways","It numbs the throat and causes aspiration"],"a":1,"ref":"Oxygenation · Slide 22","why":"Cough suppressants depress the cough reflex, and a client with copious sputum needs to cough it out. Thinning secretions is the job of an expectorant, not a suppressant."},{"q":"The class smell infographic states that 7 in 10 people with smell loss do not know it until they are tested. What does this mean for the nurse's assessment?","o":["Smell loss needs attention only if the client reports it","Smell testing is needed only for children","Smell should be tested directly, for example by asking the client to close the eyes and name a scent","Any smell loss proves the client has a brain disorder"],"a":2,"ref":"Sensory (NRSG130) · Slides 7, 10","why":"Because most people are unaware of their own smell loss, the nurse checks it directly instead of relying on the client's report. Smell loss is linked with brain disorders, but it does not prove one is present."},{"q":"The nurse reviews respiratory rates on four clients. Which finding needs follow-up?","o":["An infant breathing 44 times a minute","A school-age child breathing 28 times a minute with a slightly irregular pattern","An older adult breathing 20 times a minute","An older adult breathing 32 times a minute"],"a":3,"ref":"Oxygenation · Slide 7","why":"The older adult range on the slide is 16 to 24, so 32 is high. An infant at 44 is inside 30 to 60, and irregular breathing at 20 to 40 is expected in children."},{"q":"A client with a complete spinal cord injury does not feel a pinprick on the foot, even though the skin receptors in the foot are intact. Which condition for a sensory experience is missing?","o":["A stimulus must be present","The nerve impulse must be conducted along a nervous pathway to the brain","A receptor or sense organ must receive the stimulus","The client must be in a state of sensoristasis"],"a":1,"ref":"Sensory (NRSG125) · Slide 5","why":"The stimulus and the receptor are both present, but the injured cord cannot carry the impulse to the brain. All four conditions (stimulus, receptor, pathway, brain translation) must be met for a sensation to occur."},{"q":"A client asks why the aspirin ordered has an enteric coating. The nurse's best answer is that the coating:","o":["Keeps an irritating drug from dissolving in the stomach so it is absorbed in the small intestine","Allows the tablet to be crushed and mixed in food","Makes the tablet dissolve quickly in the mouth","Releases the drug slowly over 24 hours"],"a":0,"ref":"Oral Medications · Slide 8","why":"Enteric coating is used when the active ingredient irritates the stomach mucosa; the tablet is absorbed after it leaves the stomach. Crushing it destroys that protection, and slow release is the job of extended-release forms."},{"q":"During a home medication history, the nurse asks, 'Can you show me the medications you have on hand, and where do you keep them?' Which factor is the nurse assessing?","o":["Medication schedule","Attitude toward drugs","Storage","Response to medications"],"a":2,"ref":"Oral Medications · Slide 3","why":"Questions about where medications are kept, how long they are kept, and showing what is on hand assess storage. Attitude questions ask how the client feels about taking medications."},{"q":"A client having a panic attack breathes 32 times a minute and reports numbness and tingling in the fingers. Which ABG does the nurse expect?","o":["pH 7.32, PaCO2 40, HCO3 18","pH 7.30, PaCO2 52, HCO3 24","pH 7.48, PaCO2 30, HCO3 24","pH 7.49, PaCO2 40, HCO3 30"],"a":2,"ref":"Fluids & Electrolytes · Slides 31 and 38","why":"Hyperventilation blows off CO2, so the pH rises and the PaCO2 falls: respiratory alkalosis, with numbness and tingling. A high HCO3 with normal PaCO2 would be metabolic alkalosis."},{"q":"A client taking phenazopyridine for bladder discomfort is upset that the urine is orange. What should the nurse explain?","o":["Orange urine means the client is bleeding and must stop the drug","The client has a urinary tract infection that is getting worse","Orange urine always means dehydration","This drug is known to change urine color, and the change is expected"],"a":3,"ref":"Urinary & Bowel Elimination · Slide 35","why":"The class chart lists phenazopyridine among drugs that turn urine orange or red. Medications are one of the factors that affect urine and micturition."},{"q":"A client is prescribed 5% dextrose in 0.9% saline. Based on the class slide, what happens to the client's cells?","o":["They shrink as water moves out into the vessels","They stay the same size","They swell as water moves in","They burst within minutes"],"a":0,"ref":"Fluids & Electrolytes · Slides 40-41","why":"The slide lists D5 in 0.9% saline as hypertonic, which pulls water out of the cells into the intravascular space, so cells shrink. Swelling happens with a hypotonic fluid such as 0.45% saline."},{"q":"A client's order reads levothyroxine 0.075 mg po daily. The unit dose package is labeled in micrograms. How many mcg is the ordered dose?","o":["7.5 mcg","75 mcg","750 mcg","0.000075 mcg"],"a":1,"ref":"Med Math · Slide 5","why":"0.075 mg x 1000 mcg/1 mg = 75 mcg (bigger to smaller unit: multiply by 1000). 7.5 and 750 come from moving the decimal 2 or 4 places, and 0.000075 divides when it should multiply."},{"q":"A client weighs 176 lb. The heparin protocol orders an IV bolus of 80 units/kg, and the vial is labeled 5000 units/mL. What is the bolus dose, and how many mL do you draw up? (Round mL of 1 or more to tenths.)","o":["6400 units; 1.3 mL","14,080 units; 2.8 mL","6400 units; 0.78 mL","6400 units; 1.28 mL"],"a":0,"ref":"Med Math · Slides 14 & 26","why":"176 / 2.2 = 80 kg; 80 units/kg x 80 kg = 6400 units; 6400 / 5000 x 1 mL = 1.28, rounded to 1.3 mL. 14,080 units multiplied by pounds instead of kilograms, and 0.78 mL is the inverted fraction (5000/6400)."},{"q":"A client is ordered lactulose 30 mL po daily and will take it at home with a measuring spoon. How many tablespoons should the client measure?","o":["6 tbsp","1 tbsp","0.5 tbsp","2 tbsp"],"a":3,"ref":"Med Math · Slides 6 & 8","why":"30 mL x 1 tbsp/15 mL = 2 tbsp. 6 tbsp used the teaspoon factor (5 mL), and 1 tbsp confused a tablespoon with a fluid ounce (30 mL)."},{"q":"During lunch a client drinks 6 oz of apple juice and 1.5 cups of tea. Using 1 oz = 30 mL and 1 cup = 240 mL, how many mL do you record as intake?","o":["450 mL","360 mL","540 mL","7.5 mL"],"a":2,"ref":"Med Math · Slides 6 & 8","why":"6 oz x 30 mL = 180 mL; 1.5 cups x 240 mL = 360 mL; 180 + 360 = 540 mL. 450 mL used 15 mL per ounce (a tablespoon), and 360 mL left out the juice."},{"q":"A client weighs 163 lb. What is the weight in kilograms, rounded to tenths?","o":["358.6 kg","74.1 kg","74.0 kg","81.5 kg"],"a":1,"ref":"Med Math · Slide 6","why":"163 lb / 2.2 lb per kg = 74.09, rounded to 74.1 kg. 358.6 multiplied by 2.2 instead of dividing, and 74.0 dropped the hundredths instead of rounding up."},{"q":"A child weighs 33 lb. The order is amoxicillin 40 mg/kg/day po, divided every 12 hours. How many mg does the child receive per dose?","o":["300 mg","600 mg","660 mg","150 mg"],"a":0,"ref":"Med Math · Slides 6 & 26","why":"33 / 2.2 = 15 kg; 40 mg/kg/day x 15 kg = 600 mg/day; divided q12h (2 doses) = 300 mg per dose. 600 mg is the whole day's total, and 660 mg used pounds instead of kilograms."},{"q":"Order: metoprolol tartrate 37.5 mg po bid. On hand: 25 mg scored tablets. How many tablets do you give?","o":["0.67 tablet","2 tablets","0.15 tablet","1.5 tablets"],"a":3,"ref":"Med Math · Slides 10 & 11","why":"D/H x S = 37.5 / 25 x 1 tablet = 1.5 tablets. 0.67 tablet is the inverted fraction (25/37.5), and 2 tablets would give 50 mg."},{"q":"Order: digoxin 0.25 mg po daily. The tablets on hand are labeled 125 mcg each. How many tablets do you give?","o":["0.002 tablet","0.5 tablet","2 tablets","20 tablets"],"a":2,"ref":"Med Math · Slide 12","why":"Convert first: 0.25 mg = 250 mcg; 250 / 125 x 1 tablet = 2 tablets. 0.002 tablet divided 0.25 by 125 without converting, and 0.5 tablet is the inverted fraction."},{"q":"Order: acetaminophen 650 mg po q6h prn pain. Supply: liquid labeled 160 mg/5 mL. How many mL do you give? (Round to tenths.)","o":["4.1 mL","20.3 mL","1.2 mL","21 mL"],"a":1,"ref":"Med Math · Slides 3 & 13","why":"650 / 160 x 5 mL = 20.31, rounded to 20.3 mL. 4.1 mL forgot that the supply is 5 mL, not 1 mL, and 1.2 mL is the inverted fraction (160/650 x 5)."},{"q":"Order: potassium chloride 20 mEq po. Supply: oral solution 40 mEq/15 mL. The client will measure the dose at home with a teaspoon. How many teaspoons?","o":["1.5 tsp","0.5 tsp","7.5 tsp","6 tsp"],"a":0,"ref":"Med Math · Slides 6 & 13","why":"20 / 40 x 15 mL = 7.5 mL; 7.5 mL / 5 mL per tsp = 1.5 tsp. 0.5 tsp used the tablespoon factor (15 mL), and 7.5 tsp never converted mL to teaspoons."},{"q":"A client with nausea has an order for ondansetron 6 mg IV push. The vial is labeled 4 mg/2 mL. How many mL do you draw up?","o":["1.5 mL","1.3 mL","12 mL","3 mL"],"a":3,"ref":"Med Math · Slide 15","why":"D/H x S = 6 / 4 x 2 mL = 3 mL. 1.5 mL used a supply of 1 mL when the label says 2 mL, and 1.3 mL is the inverted fraction (4/6 x 2)."},{"q":"Order: hydromorphone 0.5 mg IV q3h prn severe pain. Supply: 2 mg/mL. How many mL do you give? (Round a volume under 1 mL to hundredths.)","o":["4 mL","0.3 mL","0.25 mL","1 mL"],"a":2,"ref":"Med Math · Slide 15","why":"0.5 / 2 x 1 mL = 0.25 mL, drawn up in a 1 mL syringe. 4 mL is the inverted fraction (2/0.5), and 0.3 mL rounded to tenths when the dose is under 1 mL."},{"q":"Order: heparin 7500 units subcutaneous q12h. The multidose vial is labeled 10,000 units/mL. How many mL do you inject? (Round a volume under 1 mL to hundredths.)","o":["1.33 mL","0.75 mL","0.075 mL","7.5 mL"],"a":1,"ref":"Med Math · Slide 14","why":"D/H x S = 7500 / 10,000 x 1 mL = 0.75 mL. 1.33 mL is the inverted fraction, and 0.075 and 7.5 mL are decimal slips: read the heparin strength every time."},{"q":"Order: cefazolin 750 mg IM q8h. Supply: 1 g powder; add 2.5 mL sterile water to yield 330 mg/mL. How many mL do you give? (Round mL of 1 or more to tenths.)","o":["2.3 mL","0.44 mL","1.9 mL","2.27 mL"],"a":0,"ref":"Med Math · Slides 22 & 23","why":"Use the concentration the reconstitution makes: 750 / 330 x 1 mL = 2.27, rounded to 2.3 mL. 1.9 mL used the 2.5 mL of diluent as if it held 1000 mg, and 2.27 mL rounded to hundredths instead of tenths."},{"q":"Order: nafcillin 1.5 g IV q6h. The pharmacy label on the reconstituted vial reads 250 mg/mL. How many mL do you withdraw to add to the IV bag?","o":["0.006 mL","0.17 mL","0.6 mL","6 mL"],"a":3,"ref":"Med Math · Slides 22 & 23","why":"Convert first: 1.5 g = 1500 mg; 1500 / 250 x 1 mL = 6 mL. 0.006 mL never converted grams to mg, and 0.6 mL used 1 g = 100 mg instead of 1000 mg."},{"q":"Order: 1000 mL 0.9% NaCl IV over 12 hours. Available: infusion pump. What rate do you set? (Round to the nearest whole number.)","o":["1.4 mL/hour","84 mL/hour","83 mL/hour","0.012 mL/hour"],"a":2,"ref":"Med Math · Slide 17","why":"Total mL / hours = 1000 / 12 = 83.3, rounded to 83 mL/hour. 1.4 mL/hour divided by minutes (720) when pumps run in mL per hour, and 84 rounded up when 83.3 rounds down."},{"q":"Order: 750 mL lactated Ringer's IV from 0800 to 1400. Available: infusion pump. What rate do you set? (Round to the nearest whole number.)","o":["107 mL/hour","125 mL/hour","94 mL/hour","2.1 mL/hour"],"a":1,"ref":"Med Math · Slide 17","why":"0800 to 1400 is 6 hours; 750 / 6 = 125 mL/hour. 107 counted 7 hours and 94 counted 8 hours, and 2.1 divided by minutes instead of hours."},{"q":"Order: 1000 mL D5W IV at 80 mL/hour by gravity. The tubing drop factor is 15 gtt/mL. What is the drip rate? (Round to the nearest whole number.)","o":["20 gtt/min","1200 gtt/min","320 gtt/min","80 gtt/min"],"a":0,"ref":"Med Math · Slide 16","why":"mL x DF / minutes = 80 x 15 / 60 = 20 gtt/min. 1200 forgot to divide by 60 minutes, and 320 put the drop factor and minutes in the wrong places (80 x 60 / 15)."},{"q":"Order: 500 mL 0.9% NaCl IV over 3 hours by gravity. The tubing drop factor is 20 gtt/mL. What is the drip rate? (Round to the nearest whole number.)","o":["3333 gtt/min","55 gtt/min","167 gtt/min","56 gtt/min"],"a":3,"ref":"Med Math · Slides 16 & 20","why":"3 hours = 180 minutes; 500 x 20 / 180 = 55.6, rounded to 56 gtt/min. 3333 divided by 3 hours instead of 180 minutes, and 55 dropped the decimal instead of rounding up."},{"q":"A 1000 mL bag of LR is infusing at 90 mL/hour. How long will it run? (Round to tenths, then convert to hours and minutes.)","o":["11.1 hours (11 hours 10 minutes)","0.09 hours","11.1 hours (11 hours 6 minutes)","11 hours"],"a":2,"ref":"Med Math · Slides 18 & 19","why":"1000 / 90 = 11.11, rounded to 11.1 hours; 0.1 hour x 60 = 6 minutes. Reading 0.1 hour as 10 minutes is the classic error, and 0.09 hours is the inverted fraction (90/1000)."},{"q":"At 2130 you hang 250 mL of 0.9% NaCl to run at 40 mL/hour. At what time will it finish (24-hour time)?","o":["0325 the next day","0345 the next day","1545","2745"],"a":1,"ref":"Med Math · Slide 19","why":"250 / 40 = 6.25 hours = 6 hours 15 minutes (0.25 x 60); 2130 + 6:15 = 0345. 0325 read 0.25 hour as 25 minutes, and 2745 did not roll past 2400 to the next day."},{"q":"Order: metronidazole 500 mg IVPB in 100 mL NS over 60 minutes. The secondary tubing drop factor is 20 gtt/mL. What is the drip rate? (Round to the nearest whole number.)","o":["33 gtt/min","2000 gtt/min","100 gtt/min","34 gtt/min"],"a":0,"ref":"Med Math · Slides 21 & 23","why":"mL x DF / minutes = 100 x 20 / 60 = 33.3, rounded to 33 gtt/min. 2000 forgot to divide by minutes, and 34 rounded up when 33.3 rounds down."},{"q":"Order: cefuroxime 1.5 g IVPB in 100 mL D5W. The package insert gives no infusion time, so you use the adult general rule. The tubing drop factor is 10 gtt/mL. What is the drip rate? (Round to the nearest whole number.)","o":["33 gtt/min","1000 gtt/min","100 gtt/min","17 gtt/min"],"a":3,"ref":"Med Math · Slide 21","why":"Adult rule: 30 minutes per 50 mL, so 100 mL runs 60 minutes; 100 x 10 / 60 = 16.7, rounded to 17 gtt/min. 33 used 30 minutes for the whole 100 mL, and 1000 never divided by minutes."},{"q":"Order: 3/4 strength tube feeding at 45 mL/hour; the total volume will equal 360 mL. How much formula and how much water go into the bag?","o":["90 mL formula and 270 mL water","180 mL formula and 180 mL water","270 mL formula and 90 mL water","240 mL formula and 120 mL water"],"a":2,"ref":"Med Math · Slide 25","why":"Formula = strength x total = 3/4 x 360 = 270 mL; water = 360 minus 270 = 90 mL. Swapping the two gives 1/4 strength, and 180 and 180 is 1/2 strength."},{"q":"A client weighs 80 kg. The heparin protocol starts the infusion at 18 units/kg/hour, and the bag is heparin 25,000 units in 250 mL D5W. What pump rate do you set? (Do not round the heparin rate.)","o":["28.8 mL/hour","14.4 mL/hour","31.68 mL/hour","14 mL/hour"],"a":1,"ref":"Med Math · Slide 26","why":"18 x 80 = 1440 units/hour; the bag holds 25,000 / 250 = 100 units/mL; 1440 / 100 = 14.4 mL/hour. 28.8 used 50 units/mL from the 500 mL bag on the slide, not this bag, and 14 rounded a heparin rate."}],"sa":[],"ext":[]}};
+
+const DECK_ORDER = ["final1"];
+const LS_KEY = "nrsg130-quiz-bank-v1";
+let state = load();
+let deck = DECKS[state.deck] ? state.deck : DECK_ORDER[0];
+let keyMode = false;
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { return {}; }
+}
+function save() {
+  try { state.deck = deck; localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function ans(d) { state[d] = state[d] || {}; return state[d]; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+/* Sections for a deck: each item carries its own kind ("mc" | "sa") and a stable id */
+function sections(d) {
+  const D = DECKS[d];
+  return [
+    { key: "mc", title: "Multiple Choice", hint: "Pick one answer.", items: D.mc.map((it, i) => ({ ...it, kind: "mc", id: "mc" + i })) },
+    { key: "sa", title: "Short Answer", hint: "Let her answer out loud, reveal, then mark it.", items: D.sa.map((it, i) => ({ ...it, kind: "sa", id: "sa" + i })) },
+    { key: "ex", title: "Beyond the Slides", hint: "Outside sources — not from the class deck", ext: true, items: (D.ext || []).map((it, i) => ({ ...it, id: "ex" + i })) }
+  ];
+}
+function allItems(d) { return sections(d).flatMap(s => s.items.map(it => ({ ...it, secTitle: s.title, ext: !!s.ext }))); }
+function isRight(item, got) { return item.kind === "sa" ? got === true : got === item.a; }
+
+function refLine(item) {
+  return item.src ? `<div class="ref src">${esc(item.src)}</div>` : `<div class="ref">${esc(item.ref || "")}</div>`;
+}
+
+function renderDeckTabs() {
+  document.getElementById("decks").innerHTML = DECK_ORDER.map(d => `
+    <button class="deck-tab" role="tab" id="tab-${d}" aria-selected="${String(d === deck)}" data-deck="${d}">
+      <span class="eyebrow">${esc(DECKS[d].short)}</span>
+      <strong>${esc(DECKS[d].title.replace(/\s*\(.*\)$/, ""))}</strong>
+      <small id="count-${d}"></small>
+    </button>`).join("");
+  document.querySelectorAll(".deck-tab").forEach(t => t.addEventListener("click", () => {
+    deck = t.dataset.deck; save(); render(); window.scrollTo({ top: 0 });
+  }));
+}
+
+function render() {
+  const A = ans(deck);
+  const main = document.getElementById("quiz");
+  document.querySelectorAll(".deck-tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.deck === deck)));
+  let n = 0;
+  const parts = [];
+  const letters = "ABCD";
+
+  sections(deck).forEach(sec => {
+    if (!sec.items.length) return;
+    parts.push(`<section class="${sec.ext ? "ext" : ""}"><div class="sec-head"><h2>${sec.title}</h2><span class="hint">${sec.hint}</span><span class="sec-tally" id="tally-${sec.key}"></span></div>
+      ${sec.ext ? `<div class="ext-note"><b>Heads up:</b> the questions below were <b>not</b> taken from the class slides. They come from published nursing references on the same topics — the kind of related material that could show up on an exam. Each one names its source.</div>` : ""}</section>`);
+
+    sec.items.forEach(item => {
+      n++; const id = item.id; const got = A[id];
+      if (item.kind === "mc") {
+        const locked = got !== undefined;
+        const cls = locked ? (got === item.a ? "right" : "wrong") : "";
+        const opts = item.o.map((o, k) => {
+          let c = "opt";
+          if (locked) { if (k === item.a) c += " is-right"; else if (k === got) c += " is-wrong"; else c += " dim"; }
+          if (keyMode && k === item.a) c += " correct-key";
+          return `<button class="${c}" data-q="${id}" data-v="${k}" ${locked ? "disabled" : ""}><span class="key">${letters[k]}</span><span>${esc(o)}</span></button>`;
+        }).join("");
+        parts.push(`<div class="q ${cls} ${locked ? "locked" : ""}" id="q-${id}">
+          <div class="num">${n}</div>
+          <div class="body">
+            <p class="stem">${esc(item.q)}</p>
+            <div class="opts">${opts}</div>
+            ${locked ? verdict(got === item.a, item.why) : ""}
+            ${refLine(item)}
+          </div></div>`);
+      } else {
+        const revealed = (state.revealed && state.revealed[deck + id]) || got !== undefined;
+        const cls = got === undefined ? "" : (got ? "right" : "wrong");
+        const tag = item.ordered ? "ol" : "ul";
+        const list = `<${tag}>${item.a.map(x => `<li>${esc(x)}</li>`).join("")}</${tag}>`;
+        parts.push(`<div class="q ${cls}" id="q-${id}">
+          <div class="num">${n}</div>
+          <div class="body">
+            <p class="stem">${esc(item.q)}</p>
+            <div class="sa-row">
+              ${revealed ? "" : `<button class="btn" data-reveal="${id}">Reveal answer</button>`}
+              <div class="grade">
+                <button class="opt g-yes ${got === true ? "picked" : ""}" data-q="${id}" data-v="yes"><span class="key">✓</span><span>She got it</span></button>
+                <button class="opt g-no ${got === false ? "picked" : ""}" data-q="${id}" data-v="no"><span class="key">✕</span><span>Missed it</span></button>
+              </div>
+            </div>
+            <div class="answer" ${revealed ? "" : "hidden"}>${list}</div>
+            ${refLine(item)}
+          </div></div>`);
+      }
+    });
+  });
+
+  main.innerHTML = parts.join("");
+  main.classList.toggle("keymode", keyMode);
+  updateScore();
+  renderRounds();
+}
+
+function verdict(ok, why) {
+  return `<div class="verdict ${ok ? "ok" : "no"}"><b>${ok ? "Correct." : "Not quite."}</b>${why ? `<span class="why">${esc(why)}</span>` : ""}</div>`;
+}
+
+function updateScore() {
+  const A = ans(deck);
+  let right = 0, wrong = 0, total = 0;
+  sections(deck).forEach(sec => {
+    let r = 0, d = 0;
+    sec.items.forEach(it => { total++; const g = A[it.id]; if (g === undefined) return; d++; if (isRight(it, g)) { r++; right++; } else wrong++; });
+    const el = document.getElementById("tally-" + sec.key);
+    if (el) el.textContent = d ? `${r} of ${d} · ${sec.items.length} questions` : `${sec.items.length} questions`;
+  });
+  const done = right + wrong;
+  document.getElementById("score-num").textContent = `${right} / ${done}`;
+  document.getElementById("score-txt").textContent = done ? `correct · ${total - done} left` : `answered of ${total}`;
+  document.getElementById("bar-g").style.width = (right / total * 100) + "%";
+  document.getElementById("bar-b").style.width = (wrong / total * 100) + "%";
+  DECK_ORDER.forEach(d => {
+    const DD = DECKS[d]; const ext = (DD.ext || []).length;
+    const t = DD.mc.length + DD.sa.length + ext;
+    const a = Object.keys(ans(d)).length;
+    const el = document.getElementById("count-" + d);
+    if (el) el.textContent = `${t} questions · ${DD.mc.length} MC, ${DD.sa.length ? DD.sa.length + " short answer, " : ""}${ext} beyond the slides${a ? ` · ${a} answered` : ""}`;
+  });
+}
+
+document.getElementById("quiz").addEventListener("click", e => {
+  const rev = e.target.closest("[data-reveal]");
+  if (rev) {
+    state.revealed = state.revealed || {}; state.revealed[deck + rev.dataset.reveal] = true; save();
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+    return;
+  }
+  const b = e.target.closest("button[data-q]");
+  if (!b || b.disabled) return;
+  const id = b.dataset.q, v = b.dataset.v;
+  const A = ans(deck);
+  const item = allItems(deck).find(x => x.id === id);
+  if (!item) return;
+  if (item.kind === "mc") A[id] = Number(v); else A[id] = v === "yes";
+  save();
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+});
+
+document.getElementById("key-toggle").addEventListener("click", function () {
+  keyMode = !keyMode; this.classList.toggle("on", keyMode); this.setAttribute("aria-pressed", String(keyMode));
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+});
+
+let armedClear = 0;
+document.getElementById("reset-btn").addEventListener("click", function () {
+  if (Object.keys(ans(deck)).length && Date.now() - armedClear > 4000) {
+    armedClear = Date.now(); this.textContent = "Really clear? Click again";
+    setTimeout(() => { this.textContent = "Clear without saving"; }, 4000);
+    return;
+  }
+  armedClear = 0; this.textContent = "Clear without saving";
+  clearDeck(deck); render(); window.scrollTo({ top: 0 });
+});
+function clearDeck(d) {
+  state[d] = {};
+  if (state.revealed) for (const k in state.revealed) if (k.startsWith(d)) delete state.revealed[k];
+  save();
+}
+
+/* ---------- Name ---------- */
+const whoEl = document.getElementById("who");
+whoEl.value = state.who || "";
+whoEl.addEventListener("change", () => { state.who = whoEl.value.trim(); save(); });
+function whoName() { return (state.who || "").trim() || "Someone"; }
+
+/* ---------- Rounds: summary, code, history ---------- */
+const CODE_TAG = "NQB1.";
+function b64e(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function b64d(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return decodeURIComponent(escape(atob(s))); }
+
+function roundFromCurrent() {
+  const A = ans(deck); const items = allItems(deck);
+  const answers = {}; let right = 0, done = 0;
+  items.forEach(it => { const g = A[it.id]; if (g === undefined) return; answers[it.id] = g; done++; if (isRight(it, g)) right++; });
+  return { deck, name: whoName(), t: Date.now(), right, done, total: items.length, answers };
+}
+function missedList(r) {
+  const items = allItems(r.deck); const out = [];
+  items.forEach((it, i) => { const g = r.answers[it.id]; if (g !== undefined && !isRight(it, g)) out.push({ n: i + 1, q: it.q, ext: it.ext }); });
+  return out;
+}
+function fmtDate(t) { return new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); }
+function pct(r) { return r.done ? Math.round(r.right / r.done * 100) : 0; }
+
+function summaryText(r) {
+  const D = DECKS[r.deck]; const missed = missedList(r);
+  const lines = [
+    `NRSG130 Quiz — ${D.title}`,
+    `${r.name} · ${fmtDate(r.t)} · ${r.right}/${r.done} correct (${pct(r)}%)${r.done < r.total ? ` · ${r.total - r.done} unanswered` : ""}`,
+    missed.length ? `Missed (${missed.length}): ${missed.map(m => "#" + m.n).join(", ")}` : "Missed: none!",
+    ...missed.slice(0, 40).map(m => `  ${m.n}. ${m.q.length > 90 ? m.q.slice(0, 87) + "…" : m.q}`),
+    "",
+    "Code: " + CODE_TAG + b64e(JSON.stringify({ d: r.deck, n: r.name, t: r.t, a: r.answers }))
+  ];
+  return lines.join("\n");
+}
+function parseCode(text) {
+  const m = String(text).match(/NQB1\.([A-Za-z0-9_-]+)/);
+  if (!m) throw new Error("No code found — paste the whole summary or the line that starts with “Code:”.");
+  const o = JSON.parse(b64d(m[1]));
+  if (!DECKS[o.d] || typeof o.a !== "object") throw new Error("That code doesn't match this quiz.");
+  const items = allItems(o.d); let right = 0, done = 0; const answers = {};
+  items.forEach(it => { const g = o.a[it.id]; if (g === undefined) return; answers[it.id] = g; done++; if (isRight(it, g)) right++; });
+  return { deck: o.d, name: String(o.n || "Someone").slice(0, 24), t: Number(o.t) || Date.now(), right, done, total: items.length, answers, imported: true };
+}
+function saveRound(r) {
+  state.rounds = state.rounds || [];
+  r.id = r.id || (r.t + "-" + Math.random().toString(36).slice(2, 7));
+  if (state.rounds.some(x => x.t === r.t && x.name === r.name && x.deck === r.deck)) return false;
+  state.rounds.push(r); state.rounds.sort((a, b) => b.t - a.t);
+  if (state.rounds.length > 60) state.rounds.length = 60;
+  save(); return true;
+}
+
+function renderRounds() {
+  const rounds = (state.rounds || []).filter(r => r.deck === deck);
+  const el = document.getElementById("rounds");
+  const trend = rounds.slice().reverse().slice(-12);
+  el.innerHTML = `
+    <div class="rounds-head"><h2>Past rounds</h2><span class="sec-tally">${rounds.length ? `${rounds.length} saved for this set` : "nothing saved yet"}</span></div>
+    ${trend.length > 1 ? `<div class="trend" aria-label="Score trend">${trend.map(r => `<i class="${r.imported ? "g" : ""}" style="height:${Math.max(6, pct(r) * .44)}px" title="${esc(r.name)} · ${fmtDate(r.t)} · ${pct(r)}%"><span>${pct(r)}%</span></i>`).join("")}</div>` : ""}
+    ${rounds.length ? rounds.map(r => {
+      const missed = missedList(r);
+      return `<div class="round">
+        <div class="r-top"><span class="r-name">${esc(r.name)}</span><span class="r-date">${fmtDate(r.t)}${r.imported ? " · logged from a code" : ""}</span></div>
+        <div class="r-score">${r.right}/${r.done}<small>${pct(r)}% correct${r.done < r.total ? ` · ${r.total - r.done} skipped` : ""}</small></div>
+        <div class="r-missed">${missed.length ? `<details><summary>Missed ${missed.length} — show</summary><ul>${missed.map(m => `<li>#${m.n} · ${esc(m.q)}${m.ext ? " <em>(beyond the slides)</em>" : ""}</li>`).join("")}</ul></details>` : "Nothing missed."}</div>
+        <div class="r-actions"><button class="btn ghost" data-del-round="${r.id}">Remove</button></div>
+      </div>`;
+    }).join("") : `<div class="rounds-empty">When a round is finished, its score and missed questions land here. Rounds logged from someone else's code show up too.</div>`}
+    <div class="log-box">
+      <label for="log-input">Log a round from a code</label>
+      <p>Paste the summary (or just the “Code:” line) that the student texted you. Their score and missed questions are added to this list.</p>
+      <div class="log-row"><input id="log-input" type="text" placeholder="Paste here…" autocomplete="off"><button class="btn" id="log-btn">Add round</button></div>
+      <div class="log-msg" id="log-msg"></div>
+    </div>`;
+}
+
+document.getElementById("rounds").addEventListener("click", e => {
+  const del = e.target.closest("[data-del-round]");
+  if (del) { state.rounds = (state.rounds || []).filter(r => r.id !== del.dataset.delRound); save(); renderRounds(); return; }
+  if (e.target.closest("#log-btn")) {
+    const inp = document.getElementById("log-input"), msg = document.getElementById("log-msg");
+    try {
+      const r = parseCode(inp.value);
+      const added = saveRound(r);
+      if (r.deck !== deck) { deck = r.deck; save(); render(); window.scrollTo({ top: document.getElementById("rounds").offsetTop - 80 }); }
+      else renderRounds();
+      const m2 = document.getElementById("log-msg"); m2.className = "log-msg ok";
+      m2.textContent = added ? `Added ${r.name}'s round — ${r.right}/${r.done} (${pct(r)}%).` : "That round is already in the list.";
+    } catch (err) { msg.className = "log-msg no"; msg.textContent = err.message; }
+  }
+});
+
+/* Finish-round dialog */
+const fin = document.getElementById("finish");
+let pendingRound = null;
+document.getElementById("finish-btn").addEventListener("click", function () {
+  const r = roundFromCurrent();
+  if (!r.done) { this.textContent = "Answer something first"; setTimeout(() => { this.textContent = "Finish round"; }, 2500); return; }
+  pendingRound = r;
+  document.getElementById("f-title").textContent = `${r.name} — ${DECKS[r.deck].short}`;
+  document.getElementById("f-score").textContent = `${r.right} / ${r.done}`;
+  document.getElementById("f-sub").textContent = `${pct(r)}% correct${r.done < r.total ? ` · ${r.total - r.done} of ${r.total} unanswered` : ""}`;
+  document.getElementById("f-text").value = summaryText(r);
+  document.getElementById("f-msg").textContent = "";
+  document.getElementById("f-share").hidden = !navigator.share;
+  fin.hidden = false;
+});
+document.getElementById("f-cancel").addEventListener("click", () => { fin.hidden = true; });
+fin.addEventListener("click", e => { if (e.target === fin) fin.hidden = true; });
+document.getElementById("f-copy").addEventListener("click", async () => {
+  const ta = document.getElementById("f-text"), msg = document.getElementById("f-msg");
+  try { await navigator.clipboard.writeText(ta.value); msg.textContent = "Copied — paste it into a text or email."; }
+  catch (e) { ta.select(); msg.textContent = "Select the text above and copy it."; }
+});
+document.getElementById("f-share").addEventListener("click", async () => {
+  try { await navigator.share({ title: "NRSG130 quiz results", text: document.getElementById("f-text").value }); }
+  catch (e) { /* user cancelled */ }
+});
+document.getElementById("f-save").addEventListener("click", () => {
+  if (!pendingRound) return;
+  saveRound(pendingRound); clearDeck(deck); pendingRound = null; fin.hidden = true;
+  render(); window.scrollTo({ top: document.getElementById("rounds").offsetTop - 80, behavior: "smooth" });
+});
+
+renderDeckTabs();
+render();
+
+/* ---------- Presenter mode ---------- */
+const P = { on: false, i: 0, revealed: false };
+const pEl = document.getElementById("present");
+
+function startPresent() {
+  const qs = allItems(deck); const A = ans(deck);
+  let first = qs.findIndex(q => A[q.id] === undefined); if (first < 0) first = 0;
+  P.on = true; P.i = first; P.revealed = false;
+  document.body.classList.add("presenting"); pEl.hidden = false;
+  renderPresent();
+}
+function exitPresent() {
+  P.on = false; document.body.classList.remove("presenting"); pEl.hidden = true;
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+}
+
+function renderPresent() {
+  const qs = allItems(deck); const q = qs[P.i]; const A = ans(deck); const got = A[q.id];
+  const answered = got !== undefined;
+  const show = P.revealed || answered;
+  const secEl = document.getElementById("p-section");
+  const kindLabel = q.kind === "mc" ? "Multiple choice" : "Short answer";
+  secEl.textContent = q.ext ? `Beyond the Slides · ${kindLabel} · Question ${P.i + 1} of ${qs.length}` : `${q.secTitle} · Question ${P.i + 1} of ${qs.length}`;
+  secEl.classList.toggle("is-ext", !!q.ext);
+  document.getElementById("p-deck").textContent = DECKS[deck].title;
+  const letters = "ABCD";
+  let html = `<p class="p-stem">${esc(q.q)}</p>`;
+
+  if (q.kind === "mc") {
+    html += `<div class="p-opts">` + q.o.map((label, k) => {
+      let c = "opt";
+      if (show) { if (k === q.a) c += " is-right"; else if (answered && k === got) c += " is-wrong"; else c += " dim"; }
+      return `<button class="${c}" data-pv="${k}" ${answered ? "disabled" : ""}><span class="key">${letters[k]}</span><span>${esc(label)}</span></button>`;
+    }).join("") + `</div>`;
+    if (answered) html += `<div class="p-verdict ${got === q.a ? "ok" : "no"}"><b>${got === q.a ? "Correct." : "Not quite."}</b> ${q.why ? `<span class="why">${esc(q.why)}</span>` : ""}</div>`;
+    else if (show) html += `<div class="p-verdict ok"><b>Answer shown.</b> ${q.why ? `<span class="why">${esc(q.why)}</span>` : ""}</div>`;
+    else html += `<div class="p-wait">Let her answer — then press her letter to check it, or Space to reveal.</div>`;
+  } else {
+    if (show) {
+      const tag = q.ordered ? "ol" : "ul";
+      const two = q.a.length > 5 ? "two" : "";
+      html += `<div class="answer p-answer"><span class="lead">Answer</span><${tag} class="${two}">${q.a.map(x => `<li>${esc(x)}</li>`).join("")}</${tag}></div>`;
+      html += `<div class="p-opts two grade">
+        <button class="opt g-yes ${got === true ? "picked" : ""}" data-pv="yes"><span class="key">✓</span><span>She got it</span></button>
+        <button class="opt g-no ${got === false ? "picked" : ""}" data-pv="no"><span class="key">✕</span><span>Missed it</span></button>
+      </div>`;
+    } else {
+      html += `<div class="p-wait">Let her answer out loud, then press Space to reveal.</div>`;
+    }
+  }
+  html += refLine(q);
+  document.getElementById("p-body").innerHTML = html;
+
+  let right = 0, done = 0;
+  qs.forEach(x => { const g = A[x.id]; if (g === undefined) return; done++; if (isRight(x, g)) right++; });
+  document.getElementById("p-score").textContent = `${right} / ${done} correct`;
+  document.getElementById("p-bar").style.width = ((P.i + 1) / qs.length * 100) + "%";
+  document.getElementById("p-prev").disabled = P.i === 0;
+  document.getElementById("p-next").textContent = P.i === qs.length - 1 ? "Finish" : "Next →";
+  document.getElementById("p-reveal").hidden = show;
+}
+
+function pAnswer(v) {
+  const q = allItems(deck)[P.i]; const A = ans(deck);
+  if (q.kind === "mc") A[q.id] = Number(v); else A[q.id] = v === "yes";
+  save(); renderPresent();
+}
+function pMove(d) {
+  const qs = allItems(deck); const n = P.i + d;
+  if (n < 0) return;
+  if (n >= qs.length) { exitPresent(); if (Object.keys(ans(deck)).length) document.getElementById("finish-btn").click(); return; }
+  P.i = n; P.revealed = false; renderPresent();
+}
+
+document.getElementById("present-btn").addEventListener("click", startPresent);
+document.getElementById("p-exit").addEventListener("click", exitPresent);
+document.getElementById("p-prev").addEventListener("click", () => pMove(-1));
+document.getElementById("p-next").addEventListener("click", () => pMove(1));
+document.getElementById("p-reveal").addEventListener("click", () => { P.revealed = true; renderPresent(); });
+document.getElementById("p-body").addEventListener("click", e => {
+  const b = e.target.closest("button[data-pv]"); if (!b || b.disabled) return; pAnswer(b.dataset.pv);
+});
+
+document.addEventListener("keydown", e => {
+  if (!P.on) return;
+  if (e.target.matches("input, textarea")) return;
+  const q = allItems(deck)[P.i]; const A = ans(deck); const answered = A[q.id] !== undefined;
+  const k = e.key;
+  if (k === "Escape") { exitPresent(); }
+  else if (k === "ArrowRight" || k === "PageDown") { pMove(1); }
+  else if (k === "ArrowLeft" || k === "PageUp") { pMove(-1); }
+  else if (k === " " || k === "Enter") { e.preventDefault(); if (P.revealed || answered) pMove(1); else { P.revealed = true; renderPresent(); } }
+  else if (q.kind === "mc" && !answered && /^[a-d1-4]$/i.test(k)) { const idx = /\d/.test(k) ? Number(k) - 1 : "abcd".indexOf(k.toLowerCase()); if (idx < q.o.length) pAnswer(String(idx)); }
+  else if (q.kind === "sa" && (P.revealed || answered) && /^[yn]$/i.test(k)) { pAnswer(k.toLowerCase() === "y" ? "yes" : "no"); }
+  else return;
+  e.preventDefault();
+});
+</script>
+
+</body>
+</html>
